@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Geometry Dash - Hero Skins & UFO Edition</title>
+    <title>Geometry Dash - Multiplayer, Custom Cube, Lava, Mountain, Boss Chase & Phoenix</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&display=swap');
 
@@ -44,7 +44,6 @@
             height: 100%;
         }
 
-        /* OVERLAYS */
         .overlay {
             position: absolute;
             inset: 0;
@@ -52,11 +51,19 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: rgba(6, 7, 20, 0.88);
+            background: rgba(6, 7, 20, 0.94);
             backdrop-filter: blur(8px);
             z-index: 10;
-            padding: 16px;
+            padding: 12px;
             overflow-y: auto;
+        }
+
+        #setting-modal {
+            z-index: 20;
+        }
+
+        #creator-modal {
+            z-index: 22;
         }
 
         .hidden {
@@ -64,21 +71,35 @@
         }
 
         h1 {
-            font-size: clamp(1.6rem, 4.5vw, 3.3rem);
+            font-size: clamp(1.3rem, 3.5vw, 2.3rem);
             color: #fff;
             text-transform: uppercase;
             letter-spacing: 3px;
             text-shadow: 0 0 12px #00f3ff, 0 0 25px #00f3ff, 0 0 45px #ff007f;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             text-align: center;
         }
 
         .subtitle {
             color: #9ba5d6;
-            font-size: clamp(0.75rem, 1.6vw, 0.95rem);
-            margin-bottom: 16px;
-            letter-spacing: 2px;
+            font-size: clamp(0.58rem, 1.25vw, 0.74rem);
+            margin-bottom: 7px;
+            letter-spacing: 1px;
             text-align: center;
+        }
+
+        .gem-pill {
+            background: rgba(0, 255, 102, 0.14);
+            border: 2px solid #00ff66;
+            color: #7dffb3;
+            padding: 5px 14px;
+            border-radius: 25px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            box-shadow: 0 0 16px rgba(0, 255, 102, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         /* BƯỚC 1: CHỌN THIẾT BỊ */
@@ -129,19 +150,19 @@
             line-height: 1.4;
         }
 
-        /* BƯỚC 2: SẢNH CHÍNH (LOBBY) */
+        /* SẢNH CHỜ CHÍNH (LOBBY) */
         .lobby-panel {
-            background: rgba(15, 18, 42, 0.92);
+            background: rgba(15, 18, 42, 0.95);
             border: 2px solid rgba(0, 243, 255, 0.35);
             border-radius: 20px;
-            padding: 16px 22px;
+            padding: 10px 14px;
             width: 100%;
-            max-width: 920px;
+            max-width: 1160px;
             display: flex;
             flex-direction: column;
-            gap: 13px;
+            gap: 6px;
             box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
-            margin-bottom: 16px;
+            margin-bottom: 8px;
         }
 
         .lobby-top-bar {
@@ -149,21 +170,22 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 8px;
+            padding-bottom: 6px;
             flex-wrap: wrap;
             gap: 8px;
         }
 
         .device-badge {
-            background: rgba(0, 243, 255, 0.15);
+            background: rgba(0, 243, 255, 0.14);
             border: 1px solid #00f3ff;
             color: #00f3ff;
-            padding: 5px 12px;
+            padding: 4px 11px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .change-device-btn {
@@ -173,33 +195,88 @@
             text-decoration: underline;
             cursor: pointer;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.62rem;
+        }
+
+        .top-action-btn {
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 800;
+            transition: transform 0.15s;
+        }
+
+        .top-action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .create-open-btn {
+            background: linear-gradient(45deg, #00ff66, #00c3ff);
+            color: #050510;
+            box-shadow: 0 0 14px rgba(0, 255, 102, 0.45);
         }
 
         .section-label {
-            font-size: 0.78rem;
+            font-size: 0.62rem;
             color: #00f3ff;
-            letter-spacing: 1.2px;
-            margin-bottom: 6px;
+            letter-spacing: 0.7px;
+            margin-bottom: 3px;
             text-transform: uppercase;
         }
 
-        /* Skin & Ship Grids */
         .skin-grid {
             display: grid;
             grid-template-columns: repeat(9, 1fr);
+            gap: 5px;
+            max-height: 98px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .gear-row {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr 1.4fr;
             gap: 8px;
+        }
+
+        .mini-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .mini-grid-6 {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 4px;
+        }
+
+        .mini-grid-7 {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
         }
 
         .ship-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 980px) {
             .skin-grid {
                 grid-template-columns: repeat(5, 1fr);
+                max-height: 140px;
+            }
+            .gear-row {
+                grid-template-columns: 1fr;
+            }
+            .ship-grid {
+                grid-template-columns: repeat(4, 1fr);
             }
         }
 
@@ -207,78 +284,111 @@
             .skin-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
-            .ship-grid {
+            .mini-grid-4, .mini-grid-6, .mini-grid-7, .ship-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        .skin-item, .ship-item {
+        .sel-item {
             background: rgba(255, 255, 255, 0.04);
             border: 2px solid #353d63;
-            border-radius: 10px;
-            padding: 7px 5px;
+            border-radius: 9px;
+            padding: 4px 3px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
+            gap: 2px;
             cursor: pointer;
-            transition: all 0.16s ease;
+            transition: all 0.15s ease;
         }
 
-        .skin-item:hover, .ship-item:hover {
+        .sel-item:hover {
             border-color: #8895cf;
         }
 
-        .skin-item.active, .ship-item.active {
+        .sel-item.active {
             border-color: #00ff66;
             background: rgba(0, 255, 102, 0.16);
-            box-shadow: 0 0 14px rgba(0, 255, 102, 0.35);
-            transform: scale(1.04);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
+            transform: scale(1.03);
         }
 
-        .skin-item span, .ship-item span {
-            font-size: 0.64rem;
+        .sel-item span {
+            font-size: 0.54rem;
             color: #d8dffb;
             text-align: center;
+            line-height: 1.15;
+        }
+
+        .free-tag {
+            font-size: 0.5rem;
+            color: #00ff66;
+            font-weight: 800;
         }
 
         .lobby-bottom-row {
             display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 14px;
+            grid-template-columns: 0.95fr 1.35fr 1.15fr 0.9fr;
+            gap: 7px;
         }
 
-        @media (max-width: 700px) {
+        @media (max-width: 980px) {
+            .lobby-bottom-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
             .lobby-bottom-row {
                 grid-template-columns: 1fr;
             }
         }
 
-        /* Difficulty Selector */
-        .diff-grid {
+        .mode-2p-grid, .terrain-grid, .diff-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
         }
 
-        .diff-btn {
+        .terrain-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .diff-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .mode-btn, .terrain-btn, .diff-btn {
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid #353d63;
             color: #b0b9e0;
-            padding: 9px 6px;
+            padding: 6px 4px;
             border-radius: 10px;
             cursor: pointer;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.62rem;
             font-weight: 800;
             transition: all 0.2s ease;
             text-align: center;
         }
 
+        .mode-btn.active {
+            border-color: #00f3ff;
+            background: rgba(0, 243, 255, 0.18);
+            color: #00f3ff;
+        }
+
+        .terrain-btn.active {
+            border-color: #ff9100;
+            background: rgba(255, 145, 0, 0.22);
+            color: #ffea00;
+            box-shadow: 0 0 12px rgba(255, 145, 0, 0.35);
+        }
+
         .diff-btn small {
             display: block;
             font-family: sans-serif;
-            font-size: 0.66rem;
+            font-size: 0.52rem;
             font-weight: normal;
             margin-top: 2px;
             opacity: 0.85;
@@ -302,13 +412,12 @@
             color: #ff0055;
         }
 
-        /* Volume Slider */
         .volume-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             background: rgba(0, 0, 0, 0.35);
-            padding: 10px 14px;
+            padding: 7px 10px;
             border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -322,18 +431,17 @@
 
         .volume-val {
             color: #00f3ff;
-            font-size: 0.8rem;
-            min-width: 42px;
+            font-size: 0.68rem;
+            min-width: 34px;
             text-align: right;
         }
 
-        /* Start Button */
         .start-btn {
             background: linear-gradient(45deg, #00f3ff, #00ff66);
             border: none;
             color: #050510;
-            padding: 14px 70px;
-            font-size: 1.45rem;
+            padding: 10px 60px;
+            font-size: 1.2rem;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
             border-radius: 50px;
@@ -348,14 +456,115 @@
             box-shadow: 0 0 45px rgba(0, 243, 255, 0.85);
         }
 
-        .start-btn:active {
-            transform: scale(0.95);
+        /* MODALS */
+        .modal-wide-box {
+            background: #0d1129;
+            border: 2px solid #00e5ff;
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px rgba(0, 229, 255, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 10px;
+        }
+
+        .close-modal-btn {
+            background: rgba(255, 0, 85, 0.2);
+            border: 2px solid #ff0055;
+            color: #ff6b9d;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .creator-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 720px) {
+            .creator-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .creator-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #paint-canvas {
+            width: 180px;
+            height: 180px;
+            background: #10162b;
+            border: 2px solid #00f3ff;
+            border-radius: 12px;
+            margin: 0 auto;
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        .neon-input {
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 2px solid #384270;
+            background: rgba(5, 7, 20, 0.9);
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            outline: none;
+        }
+
+        .creator-btn {
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-buy {
+            background: linear-gradient(45deg, #00e5ff, #00ff66);
+            color: #050510;
+        }
+
+        .btn-equip {
+            background: rgba(0, 255, 102, 0.18);
+            border: 1px solid #00ff66;
+            color: #00ff66;
         }
 
         /* IN-GAME HUD */
         #hud {
             position: absolute;
-            top: 18px;
+            top: 16px;
             left: 20px;
             right: 20px;
             display: flex;
@@ -369,31 +578,31 @@
         .hud-left {
             display: flex;
             flex-direction: column;
-            gap: 3px;
+            gap: 2px;
         }
 
         .hud-map-badge {
             color: #00ff66;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             font-weight: 800;
             text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
         }
 
         .hud-mode-badge {
             color: #ff00aa;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             letter-spacing: 1px;
         }
 
         .hud-attempt {
             color: #fff;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             opacity: 0.85;
         }
 
         .progress-wrapper {
-            width: 36%;
+            width: 34%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -415,16 +624,22 @@
             box-shadow: 0 0 10px #00ff66;
         }
 
+        .hud-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         #setting-btn {
             pointer-events: auto;
             background: rgba(15, 18, 42, 0.85);
             border: 2px solid #00f3ff;
             color: #fff;
-            padding: 9px 16px;
+            padding: 8px 15px;
             border-radius: 10px;
             cursor: pointer;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: bold;
             box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
             transition: all 0.2s;
@@ -435,7 +650,6 @@
             transform: scale(1.05);
         }
 
-        /* SETTING MODAL */
         .modal-box {
             background: #0d1026;
             border: 2px solid #00f3ff;
@@ -482,7 +696,6 @@
             color: #ff4d88;
         }
 
-        /* MOBILE JUMP BUTTON */
         #mobile-controls {
             position: absolute;
             bottom: 30px;
@@ -513,25 +726,24 @@
             transform: scale(0.92);
         }
 
-        /* TOAST */
         #toast-banner {
             position: absolute;
             top: 78px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0, 255, 102, 0.2);
+            background: rgba(0, 255, 102, 0.22);
             border: 1px solid #00ff66;
             color: #00ff66;
             padding: 8px 22px;
             border-radius: 25px;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             font-weight: bold;
-            letter-spacing: 1.5px;
+            letter-spacing: 1px;
             box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
             opacity: 0;
             transition: opacity 0.25s ease;
             pointer-events: none;
-            z-index: 8;
+            z-index: 25;
             white-space: nowrap;
         }
     </style>
@@ -553,7 +765,10 @@
                 <div id="progress-bar"></div>
             </div>
         </div>
-        <button id="setting-btn" onclick="openSettings()">⚙️ SETTING</button>
+        <div class="hud-right">
+            <div class="gem-pill">✨ 100% FREE</div>
+            <button id="setting-btn" onclick="openSettings()">⚙️ SETTING</button>
+        </div>
     </div>
 
     <div id="toast-banner">🚩 ĐÃ LƯU ĐIỂM TẠI TRẠM CỜ!</div>
@@ -584,51 +799,88 @@
     <!-- BƯỚC 2: SẢNH CHỜ CHÍNH (LOBBY) -->
     <div id="lobby-screen" class="overlay hidden">
         <h1>GEOMETRY DASH</h1>
-        <div class="subtitle">HERO SKINS & UFO EDITION • SẢNH CHÍNH</div>
+        <div class="subtitle">100% FREE ALL ITEMS • MULTIPLAYER • TỰ TẠO CUBE • LAVA & LEO NÚI & QUÁI ĐUỔI • PHƯỢNG HOÀNG & AURA</div>
 
         <div class="lobby-panel">
             <div class="lobby-top-bar">
                 <div class="device-badge">
-                    <span id="lobby-device-label">💻 THIẾT BỊ: WINDOWS (PC)</span>
+                    <span id="lobby-device-label">💻 Đang chọn: WINDOWS (PC)</span>
                     <button class="change-device-btn" onclick="backToDeviceSelect()">[Đổi thiết bị]</button>
                 </div>
-                <div style="color: #00ff66; font-size: 0.78rem;">♾️ VÔ HẠN MAP • CUBE • SHIP</div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div class="gem-pill">✨ MỞ KHÓA TẤT CẢ MIỄN PHÍ</div>
+                    <button class="top-action-btn create-open-btn" onclick="openCreator()">🎨 TẠO CUBE</button>
+                </div>
             </div>
 
-            <!-- Chọn Skin Nhân Vật -->
+            <!-- 1. Chọn Skin -->
             <div>
-                <div class="section-label">1. CHỌN SKIN NHÂN VẬT (CUBE)</div>
+                <div class="section-label">1. CHỌN SKIN NHÂN VẬT (TẤT CẢ ĐỀU FREE + TỰ TẠO CUBE)</div>
                 <div class="skin-grid" id="skin-grid"></div>
             </div>
 
-            <!-- Tùy Chỉnh Hình Dạng Bay -->
+            <!-- 2, 3, 4. Mặt Nạ + Trang Bị (2 Cánh & Vũ Khí) + Hào Quang -->
+            <div class="gear-row">
+                <div>
+                    <div class="section-label">2. MẶT NẠ CUBE (FREE)</div>
+                    <div class="mini-grid-4" id="mask-grid"></div>
+                </div>
+                <div>
+                    <div class="section-label">3. TRANG BỊ (2 CÁNH • KIẾM • VŨ KHÍ - FREE)</div>
+                    <div class="mini-grid-6" id="gear-grid"></div>
+                </div>
+                <div>
+                    <div class="section-label">4. HÀO QUANG AURA (FREE)</div>
+                    <div class="mini-grid-7" id="aura-grid"></div>
+                </div>
+            </div>
+
+            <!-- 5. Skin Đồ Lái -->
             <div>
-                <div class="section-label">2. TÙY CHỈNH HÌNH DẠNG BAY (THUYỀN / RỒNG / MÁY BAY / ĐĨA BAY)</div>
+                <div class="section-label">5. CHỌN SKIN ĐỒ LÁI (CÓ XE BAY PHƯỢNG HOÀNG LỬA - FREE)</div>
                 <div class="ship-grid" id="ship-grid"></div>
             </div>
 
-            <!-- Độ Khó + Volume -->
+            <!-- 6, 7, 8, 9. Người Chơi + Chọn Địa Hình + Độ Khó + Volume -->
             <div class="lobby-bottom-row">
                 <div>
-                    <div class="section-label">3. CHỌN ĐỘ KHÓ</div>
+                    <div class="section-label">6. NGƯỜI CHƠI</div>
+                    <div class="mode-2p-grid">
+                        <button class="mode-btn active" data-players="1" onclick="selectPlayerMode(1)">👤 1P</button>
+                        <button class="mode-btn" data-players="4" onclick="selectPlayerMode(4)">👥 4P</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-label">7. CHỌN ĐỊA HÌNH</div>
+                    <div class="terrain-grid">
+                        <button class="terrain-btn active" data-terrain="LAVA" onclick="selectTerrain('LAVA')">🌋 LAVA</button>
+                        <button class="terrain-btn" data-terrain="MOUNTAIN" onclick="selectTerrain('MOUNTAIN')">⛰️ NÚI</button>
+                        <button class="terrain-btn" data-terrain="MONSTER_CHASE" onclick="selectTerrain('MONSTER_CHASE')">👹 QUÁI</button>
+                        <button class="terrain-btn" data-terrain="NORMAL" onclick="selectTerrain('NORMAL')">⚡ THƯỜNG</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-label">8. ĐỘ KHÓ</div>
                     <div class="diff-grid">
                         <button class="diff-btn active" data-diff="easy" onclick="selectDifficulty('easy')">
                             DỄ
-                            <small>Tốc độ vừa</small>
+                            <small>Nhịp thoải mái</small>
                         </button>
                         <button class="diff-btn" data-diff="medium" onclick="selectDifficulty('medium')">
                             HƠI KHÓ
-                            <small>Tốc độ chuẩn</small>
+                            <small>Tốc độ cao</small>
                         </button>
                         <button class="diff-btn" data-diff="hard" onclick="selectDifficulty('hard')">
                             KHÓ
-                            <small>Tốc độ cao</small>
+                            <small>Siêu nhanh</small>
                         </button>
                     </div>
                 </div>
 
                 <div>
-                    <div class="section-label">4. ÂM LƯỢNG NHẠC & SFX</div>
+                    <div class="section-label">9. ÂM LƯỢNG</div>
                     <div class="volume-row">
                         <span>🔊</span>
                         <input type="range" id="lobby-volume" min="0" max="100" value="70" oninput="updateVolume(this.value)">
@@ -639,6 +891,41 @@
         </div>
 
         <button class="start-btn" onclick="startGame()">START</button>
+    </div>
+
+    <!-- MODAL TỰ TẠO CUBE -->
+    <div id="creator-modal" class="overlay hidden">
+        <div class="modal-wide-box">
+            <div class="modal-header">
+                <div>
+                    <h2 style="color: #00ff66; letter-spacing: 2px;">🎨 TỰ TẠO SKIN CUBE (FREE)</h2>
+                    <div style="font-family: sans-serif; font-size: 0.76rem; color: #9ba5d6; margin-top: 2px;">
+                        Tải ảnh có sẵn từ máy hoặc tự vẽ trực tiếp trên bảng vẽ để tạo Skin Cube riêng!
+                    </div>
+                </div>
+                <button class="close-modal-btn" onclick="closeCreator()">✖ ĐÓNG</button>
+            </div>
+
+            <div class="creator-layout">
+                <div class="creator-box">
+                    <div class="section-label">TẢI ẢNH TỪ MÁY</div>
+                    <input type="file" id="cube-image-file" accept="image/*" class="neon-input" onchange="handleCubeImageUpload(event)">
+                    <div class="section-label" style="margin-top: 4px;">TÊN SKIN CUBE</div>
+                    <input type="text" id="custom-cube-name" class="neon-input" placeholder="VD: Cube Của Tôi..." maxlength="18" value="My Custom Cube">
+                    <button class="creator-btn btn-buy" onclick="saveCustomCubeSkin()">💾 LƯU & DÙNG NGAY</button>
+                </div>
+
+                <div class="creator-box" style="align-items: center;">
+                    <div class="section-label">HOẶC TỰ VẼ TRỰC TIẾP</div>
+                    <canvas id="paint-canvas" width="180" height="180"></canvas>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
+                        <input type="color" id="paint-color" value="#00f3ff" style="width: 38px; height: 30px; border: none; background: none; cursor: pointer;">
+                        <button class="creator-btn btn-equip" onclick="clearPaintCanvas()">🧹 XÓA BẢNG</button>
+                        <button class="creator-btn btn-buy" onclick="applyPaintedToCreator()">✓ ĐƯA VÀO CUBE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- SETTING MODAL -->
@@ -664,32 +951,65 @@
 
 <script>
 /**
- * KHO SKIN NHÂN VẬT (BAO GỒM SPIDER-MAN, SUPERMAN, IRON MAN + CÁC SKIN NEON)
+ * DỮ LIỆU SKIN, MẶT NẠ, TRANG BỊ, HÀO QUANG, ĐỒ LÁI (100% FREE)
  */
-const SKINS = [
-    { id: 'spiderman', name: 'Spider-Man', body: '#e6192e', eye: '#ffffff', stroke: '#111111', face: 'spiderman' },
-    { id: 'superman',  name: 'Superman',   body: '#1565c0', eye: '#ffd500', stroke: '#ffeb3b', face: 'superman' },
-    { id: 'ironman',   name: 'Iron Man',   body: '#b71c1c', eye: '#40c4ff', stroke: '#ffd000', face: 'ironman' },
-    { id: 'orange',    name: 'Orange',     body: '#ff8800', eye: '#ffffff', stroke: '#111111', face: 'angry' },
-    { id: 'classic',   name: 'Classic',    body: '#ffea00', eye: '#00f3ff', stroke: '#000000', face: 'classic' },
-    { id: 'cyber',     name: 'Cyber',      body: '#00f3ff', eye: '#ff007f', stroke: '#ffffff', face: 'visor' },
-    { id: 'matrix',    name: 'Matrix',     body: '#00ff66', eye: '#050510', stroke: '#ffffff', face: 'classic' },
-    { id: 'phantom',   name: 'Phantom',    body: '#9d00ff', eye: '#00ff66', stroke: '#ffffff', face: 'visor' },
-    { id: 'frost',     name: 'Frost',      body: '#70e1ff', eye: '#0b2545', stroke: '#ffffff', face: 'classic' }
+const BASE_SKINS = [
+    { id: 'classic',        name: 'Classic Cube',   shape: 'cube',   body: '#ffea00', eye: '#00f3ff', stroke: '#000000', face: 'classic' },
+    { id: 'spiderman',      name: 'Spider-Man',     shape: 'cube',   body: '#e6192e', eye: '#ffffff', stroke: '#111111', face: 'spiderman' },
+    { id: 'superman',       name: 'Superman',       shape: 'cube',   body: '#1565c0', eye: '#ffd500', stroke: '#ffd500', face: 'superman' },
+    { id: 'ironman',        name: 'Iron Man',       shape: 'cube',   body: '#b71c1c', eye: '#40c4ff', stroke: '#ffd000', face: 'ironman' },
+    { id: 'orange',         name: 'Orange Cube',    shape: 'cube',   body: '#ff8800', eye: '#ffffff', stroke: '#111111', face: 'angry' },
+    { id: 'cyber',          name: 'Cyber Cube',     shape: 'cube',   body: '#00f3ff', eye: '#ff007f', stroke: '#ffffff', face: 'visor' },
+    { id: 'matrix',         name: 'Matrix Cube',    shape: 'cube',   body: '#00ff66', eye: '#050510', stroke: '#ffffff', face: 'classic' },
+    { id: 'phantom',        name: 'Phantom Cube',   shape: 'cube',   body: '#9d00ff', eye: '#00ff66', stroke: '#ffffff', face: 'visor' },
+    { id: 'frost',          name: 'Frost Cube',     shape: 'cube',   body: '#70e1ff', eye: '#0b2545', stroke: '#ffffff', face: 'classic' },
+    { id: 'neon_viper',     name: 'Neon Viper',     shape: 'cube',   body: '#10b981', eye: '#fef08a', stroke: '#ecfdf5', face: 'angry' },
+    { id: 'magma_core',     name: 'Magma Core',     shape: 'cube',   body: '#ea580c', eye: '#fef08a', stroke: '#fde047', face: 'visor' },
+    { id: 'galaxy_king',    name: 'Galaxy King',    shape: 'cube',   body: '#312e81', eye: '#f472b6', stroke: '#38bdf8', face: 'classic' },
+    { id: 'shadow_assn',    name: 'Shadow Assassin',shape: 'cube',   body: '#18181b', eye: '#ef4444', stroke: '#a855f7', face: 'visor' },
+    { id: 'jade_dragon',    name: 'Ngọc Long',      shape: 'dragon', scale: '#26a66b', scaleDark: '#135c3b', mane: '#f2f6ff', horn: '#c88a4b', eye: '#fff176', tongue: '#e5537a' },
+    { id: 'crimson_dragon', name: 'Hỏa Long',       shape: 'dragon', scale: '#e53935', scaleDark: '#7f1111', mane: '#ffe082', horn: '#ffd54f', eye: '#80d8ff', tongue: '#ff80ab' },
+    { id: 'void_dragon',    name: 'U Minh Long',    shape: 'dragon', scale: '#7e57c2', scaleDark: '#311b92', mane: '#e1bee7', horn: '#00e5ff', eye: '#00ff66', tongue: '#f48fb1' },
+    { id: 'gold_dragon',    name: 'Hoàng Kim',      shape: 'dragon', scale: '#fbc02d', scaleDark: '#a06800', mane: '#ffffff', horn: '#fff59d', eye: '#ff1744', tongue: '#ff6e9c' }
 ];
 
-/**
- * KHO HÌNH DẠNG BAY (THUYỀN MẶC ĐỊNH, RỒNG, MÁY BAY, ĐĨA BAY)
- */
+const MASKS = [
+    { id: 'none',   name: 'Không Mặt Nạ' },
+    { id: 'hacker', name: 'Hacker' },
+    { id: 'santa',  name: 'Ông Già Noel' },
+    { id: 'ninja',  name: 'Ninja' }
+];
+
+const GEARS = [
+    { id: 'none',       name: 'Không Đồ' },
+    { id: 'laser',      name: 'Kiếm Lazer' },
+    { id: 'katana',     name: 'Kiếm Katana' },
+    { id: 'axe',        name: 'Rìu Chiến' },
+    { id: 'scythe',     name: 'Lưỡi Hái' },
+    { id: 'wings',      name: '2 Cánh Thiên' },
+    { id: 'fire_wings', name: '2 Cánh Lửa' }
+];
+
+const AURAS = [
+    { id: 'none',    name: 'Tắt Aura',   color: 'transparent' },
+    { id: 'cyan',    name: 'Vòng Cyan',  color: '#00f3ff' },
+    { id: 'inferno', name: 'Lửa Đỏ',     color: '#ff2a55' },
+    { id: 'plasma',  name: 'Lôi Tím',    color: '#b537ff' },
+    { id: 'phoenix', name: 'Phượng Lửa', color: '#ff6d00' },
+    { id: 'emerald', name: 'Ngọc Lục',   color: '#00ff88' },
+    { id: 'rainbow', name: 'Cầu Vồng',   color: 'rainbow' }
+];
+
 const SHIP_SHAPES = [
-    { id: 'default', name: 'Thuyền Mặc Định' },
-    { id: 'dragon',  name: 'Rồng Lửa' },
-    { id: 'plane',   name: 'Máy Bay' },
-    { id: 'ufo',     name: 'Đĩa Bay' }
+    { id: 'default',   name: 'Thuyền Mặc Định' },
+    { id: 'phoenix',   name: 'Xe Bay Phượng Hoàng' },
+    { id: 'dragon',    name: 'Rồng Lửa' },
+    { id: 'plane',     name: 'Máy Bay' },
+    { id: 'ufo',       name: 'Đĩa Bay' },
+    { id: 'submarine', name: 'Tàu Ngầm' },
+    { id: 'starship',  name: 'Phi Thuyền' },
+    { id: 'chariot',   name: 'Xe Lửa' }
 ];
-
-let selectedSkinIndex = 0;
-let selectedShipId = 'default';
 
 const DIFFICULTIES = {
     easy:   { label: 'DỄ',      speed: 470, checkpointInterval: 55, gapScale: 1.2 },
@@ -697,12 +1017,151 @@ const DIFFICULTIES = {
     hard:   { label: 'KHÓ',     speed: 660, checkpointInterval: 110, gapScale: 0.88 }
 };
 
+/**
+ * TỰ TẠO SKIN CUBE
+ */
+const CUSTOM_SKINS_KEY = 'gd_custom_cube_skins_v1';
+const customImageCache = {};
+
+let customSkins = [];
+try {
+    const rawCustom = localStorage.getItem(CUSTOM_SKINS_KEY);
+    if (rawCustom) customSkins = JSON.parse(rawCustom);
+} catch (_) {}
+
+function getAllSkins() {
+    return [...BASE_SKINS, ...customSkins];
+}
+
+function hydrateCustomSkinImages() {
+    customSkins.forEach(cs => {
+        if (cs.dataUrl && !customImageCache[cs.id]) {
+            const img = new Image();
+            img.onload = () => {
+                customImageCache[cs.id] = img;
+                if (gameState === 'LOBBY') renderLobbySelectors();
+            };
+            img.src = cs.dataUrl;
+        }
+    });
+}
+hydrateCustomSkinImages();
+
+let selectedSkinIndex = 0;
+let selectedMaskId = 'none';
+let selectedGearId = 'none';
+let selectedAuraId = 'none';
+let selectedShipId = 'default';
 let selectedDifficulty = 'easy';
+let selectedTerrainChoice = 'LAVA';
+let playerCountMode = 1;
 let currentPlatform = 'windows';
 let masterVolume = 0.7;
 
+const paintCanvas = document.getElementById('paint-canvas');
+const paintCtx = paintCanvas.getContext('2d');
+let isPainting = false;
+let pendingCubeDataUrl = null;
+
+function clearPaintCanvas() {
+    paintCtx.fillStyle = '#111833';
+    paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+    paintCtx.strokeStyle = '#00f3ff';
+    paintCtx.lineWidth = 4;
+    paintCtx.strokeRect(2, 2, paintCanvas.width - 4, paintCanvas.height - 4);
+}
+clearPaintCanvas();
+
+function getPaintPos(e) {
+    const rect = paintCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+        x: ((clientX - rect.left) / rect.width) * paintCanvas.width,
+        y: ((clientY - rect.top) / rect.height) * paintCanvas.height
+    };
+}
+
+paintCanvas.addEventListener('pointerdown', (e) => {
+    isPainting = true;
+    const pos = getPaintPos(e);
+    paintCtx.beginPath();
+    paintCtx.moveTo(pos.x, pos.y);
+});
+
+paintCanvas.addEventListener('pointermove', (e) => {
+    if (!isPainting) return;
+    const pos = getPaintPos(e);
+    paintCtx.strokeStyle = document.getElementById('paint-color').value;
+    paintCtx.lineWidth = 8;
+    paintCtx.lineCap = 'round';
+    paintCtx.lineJoin = 'round';
+    paintCtx.lineTo(pos.x, pos.y);
+    paintCtx.stroke();
+});
+
+window.addEventListener('pointerup', () => {
+    isPainting = false;
+});
+
+function applyPaintedToCreator() {
+    pendingCubeDataUrl = paintCanvas.toDataURL('image/png');
+    showToast('🎨 Đã lấy hình vẽ Cube! Bấm LƯU & DÙNG NGAY.');
+}
+
+function handleCubeImageUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        pendingCubeDataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => {
+            clearPaintCanvas();
+            paintCtx.drawImage(img, 8, 8, paintCanvas.width - 16, paintCanvas.height - 16);
+        };
+        img.src = pendingCubeDataUrl;
+        showToast('🖼️ Đã tải ảnh từ máy!');
+    };
+    reader.readAsDataURL(file);
+}
+
+function openCreator() {
+    document.getElementById('creator-modal').classList.remove('hidden');
+}
+
+function closeCreator() {
+    document.getElementById('creator-modal').classList.add('hidden');
+    renderLobbySelectors();
+}
+
+function saveCustomCubeSkin() {
+    const dataUrl = pendingCubeDataUrl || paintCanvas.toDataURL('image/png');
+    const nameInput = (document.getElementById('custom-cube-name').value || '').trim() || `Custom Cube ${customSkins.length + 1}`;
+    const newId = 'custom_' + Date.now();
+    const newSkin = {
+        id: newId,
+        name: nameInput,
+        shape: 'custom_img',
+        body: '#00f3ff',
+        stroke: '#00ff66',
+        dataUrl
+    };
+
+    customSkins.push(newSkin);
+    try {
+        localStorage.setItem(CUSTOM_SKINS_KEY, JSON.stringify(customSkins));
+    } catch (_) {}
+    hydrateCustomSkinImages();
+
+    const all = getAllSkins();
+    selectedSkinIndex = all.findIndex(s => s.id === newId);
+    closeCreator();
+    showToast(`✨ ĐÃ TẠO & TRANG BỊ "${nameInput}" (FREE)!`);
+}
+
 /**
- * HỆ THỐNG ÂM THANH SYNTHWAVE / EDM
+ * HỆ THỐNG ÂM THANH
  */
 class SoundEngine {
     constructor() {
@@ -726,15 +1185,19 @@ class SoundEngine {
     }
 
     init() {
-        if (!this.ctx) {
-            this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-            this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = masterVolume;
-            this.masterGain.connect(this.ctx.destination);
-        }
-        if (this.ctx.state === 'suspended') {
-            this.ctx.resume();
-        }
+        try {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                this.ctx = new AudioCtx();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.value = masterVolume;
+                this.masterGain.connect(this.ctx.destination);
+            }
+            if (this.ctx.state === 'suspended') {
+                this.ctx.resume().catch(() => {});
+            }
+        } catch (_) {}
     }
 
     setVolume(val) {
@@ -817,21 +1280,6 @@ class SoundEngine {
         noise.start();
     }
 
-    playPortal() {
-        if (masterVolume <= 0 || !this.ctx) return;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(300, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1200, this.ctx.currentTime + 0.25);
-        gain.gain.setValueAtTime(0.22, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.25);
-    }
-
     startMusic() {
         this.init();
         if (this.isPlayingMusic) return;
@@ -840,7 +1288,7 @@ class SoundEngine {
         const stepTime = (60 / this.tempo / 2) * 1000;
 
         this.timer = setInterval(() => {
-            if (masterVolume <= 0 || !this.isPlayingMusic || gameState === 'PAUSED') return;
+            if (masterVolume <= 0 || !this.isPlayingMusic || gameState === 'PAUSED' || !this.ctx) return;
             const now = this.ctx.currentTime;
 
             if (this.step % 2 === 0) {
@@ -915,20 +1363,353 @@ class SoundEngine {
 const sound = new SoundEngine();
 
 /**
- * VẼ SKIN NHÂN VẬT (SPIDER-MAN, SUPERMAN, IRON MAN Y CHANG 100% + CÁC SKIN KHÁC)
+ * VẼ HÀO QUANG, PHƯỢNG HOÀNG, MẶT NẠ, VẬT PHẨM, SKIN & ĐỒ LÁI
  */
-function drawCubeSkin(context, x, y, size, skin) {
+function drawPlayerAura(context, centerX, centerY, radius, auraId, timeSec) {
+    if (!auraId || auraId === 'none') return;
+    const aura = AURAS.find(a => a.id === auraId);
+    if (!aura) return;
+
+    context.save();
+    context.translate(centerX, centerY);
+    const pulse = 1 + Math.sin(timeSec * 7) * 0.09;
+    const color = aura.color === 'rainbow' ? `hsl(${(timeSec * 150) % 360}, 100%, 58%)` : aura.color;
+
+    const grad = context.createRadialGradient(0, 0, radius * 0.35, 0, 0, radius * 1.55 * pulse);
+    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    grad.addColorStop(0.6, color + '55');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    context.fillStyle = grad;
+    context.beginPath();
+    context.arc(0, 0, radius * 1.55 * pulse, 0, Math.PI * 2);
+    context.fill();
+
+    context.rotate(timeSec * 2.4);
+    context.strokeStyle = color;
+    context.lineWidth = 2.4;
+    context.shadowBlur = 14;
+    context.shadowColor = color;
+    context.setLineDash([10, 7]);
+    context.beginPath();
+    context.arc(0, 0, radius * 1.08 * pulse, 0, Math.PI * 2);
+    context.stroke();
+    context.setLineDash([]);
+
+    for (let i = 0; i < 6; i++) {
+        const ang = (i * Math.PI) / 3;
+        const px = Math.cos(ang) * radius * 1.2 * pulse;
+        const py = Math.sin(ang) * radius * 1.2 * pulse;
+        context.fillStyle = '#ffffff';
+        context.beginPath();
+        context.arc(px, py, 2.8, 0, Math.PI * 2);
+        context.fill();
+    }
+
+    context.restore();
+}
+
+function drawRidingPhoenix(context, centerX, centerY, size, timeSec) {
+    context.save();
+    context.translate(centerX, centerY + size * 0.25);
+    const s = size / 50;
+    const flap = Math.sin(timeSec * 16) * 18 * s;
+
+    context.shadowBlur = 24;
+    context.shadowColor = '#ff5500';
+
+    const tailGrad = context.createLinearGradient(-10 * s, 0, -56 * s, 0);
+    tailGrad.addColorStop(0, '#ffea00');
+    tailGrad.addColorStop(0.5, '#ff3d00');
+    tailGrad.addColorStop(1, 'rgba(255, 0, 85, 0)');
+    context.fillStyle = tailGrad;
+    context.beginPath();
+    context.moveTo(-8 * s, -4 * s);
+    context.quadraticCurveTo(-34 * s, -18 * s + flap * 0.5, -56 * s, -6 * s - flap * 0.3);
+    context.quadraticCurveTo(-36 * s, 4 * s, -52 * s, 14 * s + flap * 0.4);
+    context.quadraticCurveTo(-26 * s, 12 * s, -8 * s, 6 * s);
+    context.closePath();
+    context.fill();
+
+    context.fillStyle = '#ff6d00';
+    context.strokeStyle = '#ffd500';
+    context.lineWidth = 2.2 * s;
+    context.beginPath();
+    context.moveTo(-4 * s, -2 * s);
+    context.quadraticCurveTo(-22 * s, -28 * s - flap, -38 * s, -12 * s - flap * 0.7);
+    context.quadraticCurveTo(-20 * s, 2 * s, -4 * s, 4 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = '#ff3d00';
+    context.beginPath();
+    context.ellipse(4 * s, 2 * s, 18 * s, 9 * s, -0.15, 0, Math.PI * 2);
+    context.fill();
+
+    context.fillStyle = '#ffea00';
+    context.beginPath();
+    context.moveTo(16 * s, -6 * s);
+    context.lineTo(24 * s, -18 * s);
+    context.lineTo(26 * s, -5 * s);
+    context.closePath();
+    context.fill();
+
+    context.fillStyle = '#ffd500';
+    context.beginPath();
+    context.moveTo(22 * s, -5 * s);
+    context.lineTo(34 * s, -1 * s);
+    context.lineTo(22 * s, 3 * s);
+    context.closePath();
+    context.fill();
+
+    context.restore();
+}
+
+function drawCubeMask(context, x, y, size, maskId, timeSec) {
+    if (!maskId || maskId === 'none') return;
     context.save();
     const u = size / 50;
 
+    if (maskId === 'hacker') {
+        context.fillStyle = 'rgba(0, 20, 12, 0.88)';
+        context.strokeStyle = '#00ff66';
+        context.lineWidth = 2.4 * u;
+        context.fillRect(x + 4 * u, y + 9 * u, 42 * u, 20 * u);
+        context.strokeRect(x + 4 * u, y + 9 * u, 42 * u, 20 * u);
+
+        const scanY = y + 11 * u + ((Math.sin(timeSec * 8) + 1) * 0.5) * 16 * u;
+        context.strokeStyle = '#7dffb3';
+        context.lineWidth = 1.6 * u;
+        context.beginPath();
+        context.moveTo(x + 5 * u, scanY);
+        context.lineTo(x + 45 * u, scanY);
+        context.stroke();
+
+        context.fillStyle = '#00ff66';
+        context.font = `bold ${Math.round(8 * u)}px monospace`;
+        context.fillText('0101', x + 8 * u, y + 22 * u);
+        context.fillText('1100', x + 28 * u, y + 22 * u);
+    } else if (maskId === 'santa') {
+        context.fillStyle = '#e53935';
+        context.strokeStyle = '#111111';
+        context.lineWidth = 2 * u;
+        context.beginPath();
+        context.moveTo(x + 4 * u, y + 10 * u);
+        context.lineTo(x + 25 * u, y - 10 * u);
+        context.lineTo(x + 46 * u, y + 10 * u);
+        context.closePath();
+        context.fill();
+        context.stroke();
+
+        context.fillStyle = '#ffffff';
+        context.fillRect(x + 2 * u, y + 7 * u, 46 * u, 6 * u);
+        context.strokeRect(x + 2 * u, y + 7 * u, 46 * u, 6 * u);
+
+        context.beginPath();
+        context.arc(x + 25 * u, y - 11 * u, 5 * u, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+
+        context.fillStyle = '#ffffff';
+        context.beginPath();
+        context.moveTo(x + 8 * u, y + 32 * u);
+        context.quadraticCurveTo(x + 25 * u, y + 52 * u, x + 42 * u, y + 32 * u);
+        context.lineTo(x + 38 * u, y + 27 * u);
+        context.lineTo(x + 12 * u, y + 27 * u);
+        context.closePath();
+        context.fill();
+        context.stroke();
+    } else if (maskId === 'ninja') {
+        context.fillStyle = '#141622';
+        context.strokeStyle = '#ff1744';
+        context.lineWidth = 2.2 * u;
+        context.fillRect(x + 3 * u, y + 25 * u, 44 * u, 22 * u);
+        context.strokeRect(x + 3 * u, y + 25 * u, 44 * u, 22 * u);
+
+        context.fillStyle = '#d50000';
+        context.fillRect(x + 2 * u, y + 8 * u, 46 * u, 7 * u);
+
+        context.fillStyle = '#0c0d14';
+        context.fillRect(x + 7 * u, y + 16 * u, 36 * u, 9 * u);
+
+        context.fillStyle = '#ff5252';
+        context.beginPath();
+        context.moveTo(x + 10 * u, y + 19 * u);
+        context.lineTo(x + 22 * u, y + 21 * u);
+        context.lineTo(x + 11 * u, y + 23 * u);
+        context.closePath();
+        context.fill();
+
+        context.beginPath();
+        context.moveTo(x + 40 * u, y + 19 * u);
+        context.lineTo(x + 28 * u, y + 21 * u);
+        context.lineTo(x + 39 * u, y + 23 * u);
+        context.closePath();
+        context.fill();
+    }
+
+    context.restore();
+}
+
+function drawGearItem(context, centerX, centerY, size, gearId, timeSec) {
+    if (!gearId || gearId === 'none') return;
+    context.save();
+    context.translate(centerX, centerY);
+    const s = size / 50;
+
+    if (gearId === 'wings' || gearId === 'fire_wings') {
+        const isFire = gearId === 'fire_wings';
+        const flap = Math.sin(timeSec * 14) * 0.36;
+        const fillCol = isFire ? 'rgba(255, 87, 34, 0.85)' : 'rgba(0, 243, 255, 0.8)';
+        const glowCol = isFire ? '#ff5722' : '#00f3ff';
+
+        context.save();
+        context.translate(-22 * s, -2 * s);
+        context.rotate(-0.25 - flap);
+        context.fillStyle = fillCol;
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 2 * s;
+        context.shadowBlur = 14;
+        context.shadowColor = glowCol;
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.quadraticCurveTo(-24 * s, -24 * s, -36 * s, -8 * s);
+        context.quadraticCurveTo(-22 * s, 5 * s, -30 * s, 14 * s);
+        context.quadraticCurveTo(-12 * s, 14 * s, 0, 6 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+        context.restore();
+
+        context.save();
+        context.translate(22 * s, -2 * s);
+        context.scale(-1, 1);
+        context.rotate(-0.25 - flap);
+        context.fillStyle = fillCol;
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 2 * s;
+        context.shadowBlur = 14;
+        context.shadowColor = glowCol;
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.quadraticCurveTo(-24 * s, -24 * s, -36 * s, -8 * s);
+        context.quadraticCurveTo(-22 * s, 5 * s, -30 * s, 14 * s);
+        context.quadraticCurveTo(-12 * s, 14 * s, 0, 6 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+        context.restore();
+    } else if (gearId === 'laser') {
+        context.save();
+        context.translate(24 * s, 4 * s);
+        context.rotate(0.35 + Math.sin(timeSec * 10) * 0.08);
+        context.fillStyle = '#37474f';
+        context.fillRect(-3 * s, 0, 6 * s, 12 * s);
+        context.fillStyle = '#00f3ff';
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 1.6 * s;
+        context.shadowBlur = 18;
+        context.shadowColor = '#00f3ff';
+        context.beginPath();
+        context.roundRect(-3.5 * s, -32 * s, 7 * s, 32 * s, 3 * s);
+        context.fill();
+        context.stroke();
+        context.restore();
+    } else if (gearId === 'katana') {
+        context.save();
+        context.translate(24 * s, 4 * s);
+        context.rotate(0.45 + Math.sin(timeSec * 8) * 0.06);
+        context.fillStyle = '#b71c1c';
+        context.fillRect(-2.5 * s, 0, 5 * s, 11 * s);
+        context.fillStyle = '#ffd54f';
+        context.fillRect(-6 * s, -2 * s, 12 * s, 3 * s);
+        context.fillStyle = '#eceff1';
+        context.strokeStyle = '#90a4ae';
+        context.lineWidth = 1.5 * s;
+        context.shadowBlur = 10;
+        context.shadowColor = '#ffffff';
+        context.beginPath();
+        context.moveTo(-2 * s, -2 * s);
+        context.quadraticCurveTo(2 * s, -18 * s, 6 * s, -34 * s);
+        context.lineTo(2 * s, -2 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+        context.restore();
+    } else if (gearId === 'axe') {
+        context.save();
+        context.translate(24 * s, 2 * s);
+        context.rotate(0.35 + Math.sin(timeSec * 9) * 0.07);
+        context.fillStyle = '#8d6e63';
+        context.fillRect(-2.5 * s, -18 * s, 5 * s, 32 * s);
+        context.fillStyle = '#ffab00';
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 1.6 * s;
+        context.shadowBlur = 14;
+        context.shadowColor = '#ffab00';
+        context.beginPath();
+        context.moveTo(0, -18 * s);
+        context.quadraticCurveTo(16 * s, -20 * s, 16 * s, -6 * s);
+        context.quadraticCurveTo(8 * s, -10 * s, 0, -6 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+        context.restore();
+    } else if (gearId === 'scythe') {
+        context.save();
+        context.translate(24 * s, 4 * s);
+        context.rotate(0.25 + Math.sin(timeSec * 8) * 0.07);
+        context.strokeStyle = '#cfd8dc';
+        context.lineWidth = 3 * s;
+        context.beginPath();
+        context.moveTo(0, 14 * s);
+        context.lineTo(0, -24 * s);
+        context.stroke();
+
+        context.fillStyle = '#e040fb';
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 1.5 * s;
+        context.shadowBlur = 16;
+        context.shadowColor = '#e040fb';
+        context.beginPath();
+        context.moveTo(0, -24 * s);
+        context.quadraticCurveTo(22 * s, -28 * s, 26 * s, -10 * s);
+        context.quadraticCurveTo(14 * s, -18 * s, 0, -18 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+        context.restore();
+    }
+
+    context.restore();
+}
+
+function drawCubeSkin(context, x, y, size, skin, maskId, timeSec) {
+    context.save();
+    const u = size / 50;
+
+    if (skin.shape === 'custom_img') {
+        context.fillStyle = '#111833';
+        context.strokeStyle = '#00f3ff';
+        context.lineWidth = 2.5 * u;
+        context.fillRect(x, y, size, size);
+
+        const img = customImageCache[skin.id];
+        if (img) {
+            context.drawImage(img, x + 2 * u, y + 2 * u, size - 4 * u, size - 4 * u);
+        }
+        context.strokeRect(x, y, size, size);
+        drawCubeMask(context, x, y, size, maskId, timeSec);
+        context.restore();
+        return;
+    }
+
     if (skin.face === 'spiderman') {
-        // Nền đỏ Spider-Man
         context.fillStyle = '#e6192e';
         context.strokeStyle = '#111111';
         context.lineWidth = 2.6 * u;
         context.fillRect(x, y, size, size);
 
-        // Đường lưới nhện đen đặc trưng
         context.save();
         context.beginPath();
         context.rect(x, y, size, size);
@@ -950,12 +1731,10 @@ function drawCubeSkin(context, x, y, size, skin) {
         });
         context.restore();
 
-        // Hai mắt nhện trắng viền đen sắc nét
         context.fillStyle = '#ffffff';
         context.strokeStyle = '#111111';
         context.lineWidth = 2.2 * u;
 
-        // Mắt trái
         context.beginPath();
         context.moveTo(x + 9 * u, y + 14 * u);
         context.quadraticCurveTo(x + 21 * u, y + 14 * u, x + 22 * u, y + 27 * u);
@@ -964,7 +1743,6 @@ function drawCubeSkin(context, x, y, size, skin) {
         context.fill();
         context.stroke();
 
-        // Mắt phải
         context.beginPath();
         context.moveTo(x + 41 * u, y + 14 * u);
         context.quadraticCurveTo(x + 29 * u, y + 14 * u, x + 28 * u, y + 27 * u);
@@ -973,20 +1751,16 @@ function drawCubeSkin(context, x, y, size, skin) {
         context.fill();
         context.stroke();
 
-        // Viền ngoài khối
         context.strokeStyle = '#111111';
         context.lineWidth = 2.6 * u;
         context.strokeRect(x, y, size, size);
-
     } else if (skin.face === 'superman') {
-        // Nền xanh dương Superman + viền vàng
         context.fillStyle = '#1565c0';
         context.strokeStyle = '#ffd500';
         context.lineWidth = 3 * u;
         context.fillRect(x, y, size, size);
         context.strokeRect(x, y, size, size);
 
-        // Khiên biểu tượng chữ S màu vàng viền đỏ ở giữa
         const cx = x + size / 2;
         const cy = y + size / 2;
         context.fillStyle = '#ffd500';
@@ -1002,22 +1776,18 @@ function drawCubeSkin(context, x, y, size, skin) {
         context.fill();
         context.stroke();
 
-        // Chữ S đỏ đặc trưng
         context.fillStyle = '#d50000';
         context.font = `900 ${Math.round(22 * u)}px Arial, sans-serif`;
         context.textAlign = 'center';
         context.textBaseline = 'middle';
         context.fillText('S', cx, cy + 1 * u);
-
     } else if (skin.face === 'ironman') {
-        // Giáp đỏ Iron Man + viền vàng gold
         context.fillStyle = '#b71c1c';
         context.strokeStyle = '#ffd000';
         context.lineWidth = 3 * u;
         context.fillRect(x, y, size, size);
         context.strokeRect(x, y, size, size);
 
-        // Mặt nạ giáp vàng ở giữa
         context.fillStyle = '#ffb300';
         context.strokeStyle = '#6d1b00';
         context.lineWidth = 1.8 * u;
@@ -1032,7 +1802,6 @@ function drawCubeSkin(context, x, y, size, skin) {
         context.fill();
         context.stroke();
 
-        // Mắt xanh dương phát sáng đặc trưng của Iron Man
         context.fillStyle = '#40c4ff';
         context.shadowBlur = 8 * u;
         context.shadowColor = '#40c4ff';
@@ -1051,16 +1820,13 @@ function drawCubeSkin(context, x, y, size, skin) {
         context.fill();
         context.shadowBlur = 0;
 
-        // Khe miệng giáp
         context.strokeStyle = '#7f0000';
         context.lineWidth = 2 * u;
         context.beginPath();
         context.moveTo(x + 18 * u, y + 33 * u);
         context.lineTo(x + 32 * u, y + 33 * u);
         context.stroke();
-
     } else {
-        // Các skin mặc định / neon khác
         context.fillStyle = skin.body;
         context.strokeStyle = skin.stroke;
         context.lineWidth = 2.5 * u;
@@ -1092,16 +1858,212 @@ function drawCubeSkin(context, x, y, size, skin) {
         }
     }
 
+    drawCubeMask(context, x, y, size, maskId, timeSec);
     context.restore();
 }
 
-/**
- * VẼ HÌNH DẠNG BAY (THUYỀN MẶC ĐỊNH, RỒNG LỬA, MÁY BAY, ĐĨA BAY)
- */
-function drawCustomShipVehicle(context, shipId, skin, timeSec) {
+function drawDragonHeadSkin(context, centerX, centerY, size, skin, timeSec) {
     context.save();
+    context.translate(centerX, centerY);
+    const s = size / 50;
 
-    if (shipId === 'default') {
+    const wave = Math.sin(timeSec * 14) * 5 * s;
+    context.strokeStyle = skin.scaleDark;
+    context.lineWidth = 14 * s;
+    context.lineCap = 'round';
+    context.beginPath();
+    context.moveTo(-6 * s, 6 * s);
+    context.quadraticCurveTo(-22 * s, 12 * s + wave, -34 * s, 4 * s - wave);
+    context.stroke();
+
+    context.strokeStyle = skin.scale;
+    context.lineWidth = 9 * s;
+    context.beginPath();
+    context.moveTo(-6 * s, 6 * s);
+    context.quadraticCurveTo(-22 * s, 12 * s + wave, -34 * s, 4 * s - wave);
+    context.stroke();
+
+    const maneWave = Math.sin(timeSec * 12) * 3.5 * s;
+    context.fillStyle = skin.mane;
+    context.strokeStyle = '#141926';
+    context.lineWidth = 2 * s;
+    context.beginPath();
+    context.moveTo(-6 * s, -16 * s);
+    context.lineTo(-24 * s, -22 * s + maneWave);
+    context.lineTo(-18 * s, -11 * s);
+    context.lineTo(-28 * s, -8 * s - maneWave);
+    context.lineTo(-16 * s, 2 * s);
+    context.lineTo(-25 * s, 14 * s + maneWave);
+    context.lineTo(-10 * s, 16 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = skin.horn;
+    context.strokeStyle = '#141926';
+    context.lineWidth = 2 * s;
+    context.beginPath();
+    context.moveTo(-2 * s, -14 * s);
+    context.quadraticCurveTo(-16 * s, -28 * s, -26 * s, -20 * s);
+    context.quadraticCurveTo(-14 * s, -17 * s, -6 * s, -9 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    const whiskerWave = Math.sin(timeSec * 10) * 6 * s;
+    context.strokeStyle = skin.horn;
+    context.lineWidth = 2.2 * s;
+    context.beginPath();
+    context.moveTo(14 * s, 2 * s);
+    context.quadraticCurveTo(2 * s, 16 * s + whiskerWave, -22 * s, 18 * s - whiskerWave);
+    context.stroke();
+
+    context.fillStyle = skin.scaleDark;
+    context.strokeStyle = '#141926';
+    context.lineWidth = 2.2 * s;
+    context.beginPath();
+    context.moveTo(-12 * s, 8 * s);
+    context.lineTo(14 * s, 10 * s);
+    context.lineTo(12 * s, 19 * s);
+    context.lineTo(-10 * s, 17 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = skin.tongue;
+    context.beginPath();
+    context.moveTo(-4 * s, 12 * s);
+    context.quadraticCurveTo(8 * s, 6 * s, 16 * s, 12 * s);
+    context.lineTo(10 * s, 16 * s);
+    context.lineTo(-4 * s, 15 * s);
+    context.closePath();
+    context.fill();
+
+    context.fillStyle = '#ffffff';
+    context.strokeStyle = '#141926';
+    context.lineWidth = 1.4 * s;
+    for (let i = 0; i < 4; i++) {
+        const tx = -4 * s + i * 5.5 * s;
+        context.beginPath();
+        context.moveTo(tx, 5 * s);
+        context.lineTo(tx + 2.5 * s, 10 * s);
+        context.lineTo(tx + 5 * s, 5 * s);
+        context.closePath();
+        context.fill();
+        context.stroke();
+    }
+
+    context.fillStyle = skin.scale;
+    context.strokeStyle = '#141926';
+    context.lineWidth = 2.4 * s;
+    context.beginPath();
+    context.moveTo(-14 * s, -14 * s);
+    context.quadraticCurveTo(4 * s, -18 * s, 16 * s, -9 * s);
+    context.lineTo(25 * s, -3 * s);
+    context.lineTo(24 * s, 5 * s);
+    context.lineTo(6 * s, 6 * s);
+    context.lineTo(-14 * s, 8 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = skin.scaleDark;
+    context.beginPath();
+    context.ellipse(20 * s, -2 * s, 2.5 * s, 1.8 * s, -0.2, 0, Math.PI * 2);
+    context.fill();
+
+    context.fillStyle = skin.mane;
+    context.strokeStyle = '#141926';
+    context.lineWidth = 1.8 * s;
+    context.beginPath();
+    context.moveTo(-6 * s, -12 * s);
+    context.lineTo(10 * s, -7 * s);
+    context.lineTo(2 * s, -2 * s);
+    context.lineTo(-10 * s, -5 * s);
+    context.closePath();
+    context.fill();
+    context.stroke();
+
+    context.fillStyle = skin.eye;
+    context.beginPath();
+    context.moveTo(-2 * s, -6 * s);
+    context.lineTo(7 * s, -4 * s);
+    context.lineTo(2 * s, 0 * s);
+    context.closePath();
+    context.fill();
+
+    context.fillStyle = '#111111';
+    context.beginPath();
+    context.arc(2.5 * s, -3.2 * s, 2.2 * s, 0, Math.PI * 2);
+    context.fill();
+
+    context.restore();
+}
+
+function drawPlayerAvatar(context, centerX, centerY, size, skin, maskId, gearId, auraId, timeSec, ridingPhoenix = false) {
+    context.save();
+    drawPlayerAura(context, centerX, centerY, size * 0.75, auraId, timeSec);
+    drawGearItem(context, centerX, centerY, size, gearId, timeSec);
+    if (ridingPhoenix) {
+        drawRidingPhoenix(context, centerX, centerY, size * 1.15, timeSec);
+    }
+    if (skin.shape === 'dragon') {
+        drawDragonHeadSkin(context, centerX, centerY, size * 1.12, skin, timeSec);
+    } else {
+        drawCubeSkin(context, centerX - size / 2, centerY - size / 2, size, skin, maskId, timeSec);
+    }
+    context.restore();
+}
+
+function drawCustomShipVehicle(context, shipId, skin, maskId, gearId, auraId, timeSec) {
+    context.save();
+    drawPlayerAura(context, 0, 0, 38, auraId, timeSec);
+    drawGearItem(context, 0, 0, 48, gearId, timeSec);
+
+    if (shipId === 'phoenix') {
+        const wingFlap = Math.sin(timeSec * 16) * 14;
+        context.shadowBlur = 24;
+        context.shadowColor = '#ff5500';
+
+        context.fillStyle = '#ffab00';
+        context.beginPath();
+        context.moveTo(-34, 8);
+        context.lineTo(-56 - Math.random() * 10, 4);
+        context.lineTo(-36, 18);
+        context.closePath();
+        context.fill();
+
+        const bodyGrad = context.createLinearGradient(-36, 0, 42, 0);
+        bodyGrad.addColorStop(0, '#ff1744');
+        bodyGrad.addColorStop(0.55, '#ff9100');
+        bodyGrad.addColorStop(1, '#ffd500');
+        context.fillStyle = bodyGrad;
+        context.strokeStyle = '#fff59d';
+        context.lineWidth = 2.6;
+        context.beginPath();
+        context.moveTo(-38, 6);
+        context.lineTo(44, 11);
+        context.lineTo(24, 22);
+        context.lineTo(-30, 21);
+        context.closePath();
+        context.fill();
+        context.stroke();
+
+        context.fillStyle = '#ff6d00';
+        context.beginPath();
+        context.moveTo(-6, 6);
+        context.quadraticCurveTo(-24, -22 - wingFlap, -38, -8 - wingFlap * 0.7);
+        context.quadraticCurveTo(-18, 4, -6, 8);
+        context.closePath();
+        context.fill();
+        context.stroke();
+
+        if (skin.shape === 'dragon') {
+            drawDragonHeadSkin(context, 6, -12, 28, skin, timeSec);
+        } else {
+            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
+        }
+    } else if (shipId === 'default') {
         context.fillStyle = '#ff0088';
         context.strokeStyle = '#ffffff';
         context.lineWidth = 3.2;
@@ -1117,20 +2079,16 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        context.save();
-        context.translate(4, -13);
-        context.rotate(-0.14);
-        context.shadowBlur = 12;
-        context.shadowColor = skin.body;
-        drawCubeSkin(context, -15, -15, 30, skin);
-        context.restore();
-
+        if (skin.shape === 'dragon') {
+            drawDragonHeadSkin(context, 4, -13, 30, skin, timeSec);
+        } else {
+            drawCubeSkin(context, -11, -28, 26, skin, maskId, timeSec);
+        }
     } else if (shipId === 'dragon') {
         const flap = Math.sin(timeSec * 14) * 14;
         context.shadowBlur = 18;
         context.shadowColor = '#ff4500';
 
-        // Ngọn lửa đuôi rồng
         context.fillStyle = '#ffaa00';
         context.beginPath();
         context.moveTo(-28, 6);
@@ -1139,7 +2097,6 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.closePath();
         context.fill();
 
-        // Thân rồng
         context.fillStyle = '#ff3b00';
         context.strokeStyle = '#ffd000';
         context.lineWidth = 2.5;
@@ -1152,7 +2109,6 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        // Cánh rồng vỗ nhịp nhàng
         context.fillStyle = '#ff7b00';
         context.beginPath();
         context.moveTo(-8, 6);
@@ -1162,16 +2118,15 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        context.save();
-        context.translate(6, -12);
-        drawCubeSkin(context, -13, -13, 26, skin);
-        context.restore();
-
+        if (skin.shape === 'dragon') {
+            drawDragonHeadSkin(context, 6, -12, 28, skin, timeSec);
+        } else {
+            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
+        }
     } else if (shipId === 'plane') {
         context.shadowBlur = 18;
         context.shadowColor = '#00f3ff';
 
-        // Luồng lửa phản lực
         context.fillStyle = '#00f3ff';
         context.beginPath();
         context.moveTo(-32, 8);
@@ -1180,7 +2135,6 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.closePath();
         context.fill();
 
-        // Thân máy bay
         context.fillStyle = '#1b2a4a';
         context.strokeStyle = '#00f3ff';
         context.lineWidth = 2.8;
@@ -1193,7 +2147,6 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        // Cánh đuôi máy bay
         context.fillStyle = '#00f3ff';
         context.beginPath();
         context.moveTo(-14, 6);
@@ -1202,17 +2155,15 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.closePath();
         context.fill();
 
-        context.save();
-        context.translate(5, -12);
-        drawCubeSkin(context, -13, -13, 26, skin);
-        context.restore();
-
+        if (skin.shape === 'dragon') {
+            drawDragonHeadSkin(context, 5, -12, 28, skin, timeSec);
+        } else {
+            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
+        }
     } else if (shipId === 'ufo') {
-        // Hình dạng Đĩa bay (UFO)
         context.shadowBlur = 22;
         context.shadowColor = '#00f3ff';
 
-        // Vòm kính phát sáng phía trên đĩa bay
         context.fillStyle = 'rgba(0, 243, 255, 0.35)';
         context.strokeStyle = '#00f3ff';
         context.lineWidth = 2.5;
@@ -1222,13 +2173,12 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        // Nhân vật bên trong vòm kính đĩa bay
-        context.save();
-        context.translate(0, -6);
-        drawCubeSkin(context, -11, -11, 22, skin);
-        context.restore();
+        if (skin.shape === 'dragon') {
+            drawDragonHeadSkin(context, 0, -6, 26, skin, timeSec);
+        } else {
+            drawCubeSkin(context, -11, -17, 22, skin, maskId, timeSec);
+        }
 
-        // Thân đĩa bay kim loại Neon
         context.fillStyle = '#1c223b';
         context.strokeStyle = '#00ff66';
         context.lineWidth = 3;
@@ -1237,7 +2187,6 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
         context.fill();
         context.stroke();
 
-        // Đèn nhấp nháy xung quanh vành đĩa bay
         const lightColors = ['#ff007f', '#ffea00', '#00f3ff', '#00ff66'];
         for (let i = -2; i <= 2; i++) {
             const cIdx = Math.abs(i + Math.floor(timeSec * 8)) % lightColors.length;
@@ -1246,69 +2195,230 @@ function drawCustomShipVehicle(context, shipId, skin, timeSec) {
             context.arc(i * 12, 10, 3.2, 0, Math.PI * 2);
             context.fill();
         }
+    } else if (shipId === 'submarine') {
+        context.shadowBlur = 18;
+        context.shadowColor = '#ffea00';
+        context.fillStyle = '#f59e0b';
+        context.strokeStyle = '#fef08a';
+        context.lineWidth = 2.5;
+        context.beginPath();
+        context.ellipse(0, 10, 36, 13, 0, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+
+        context.strokeStyle = '#fef08a';
+        context.lineWidth = 3;
+        context.beginPath();
+        context.moveTo(4, -3);
+        context.lineTo(4, -14);
+        context.lineTo(12, -14);
+        context.stroke();
+    } else if (shipId === 'starship') {
+        context.shadowBlur = 20;
+        context.shadowColor = '#a855f7';
+        context.fillStyle = '#312e81';
+        context.strokeStyle = '#e879f9';
+        context.lineWidth = 2.8;
+        context.beginPath();
+        context.moveTo(-36, 16);
+        context.lineTo(42, 8);
+        context.lineTo(-24, -4);
+        context.lineTo(-14, 10);
+        context.closePath();
+        context.fill();
+        context.stroke();
+    } else if (shipId === 'chariot') {
+        context.shadowBlur = 20;
+        context.shadowColor = '#ff5500';
+        context.fillStyle = '#7f1d1d';
+        context.strokeStyle = '#fb923c';
+        context.lineWidth = 2.8;
+        context.beginPath();
+        context.moveTo(-34, 4);
+        context.lineTo(34, 4);
+        context.lineTo(26, 20);
+        context.lineTo(-26, 20);
+        context.closePath();
+        context.fill();
+        context.stroke();
+
+        const wheelRot = timeSec * 12;
+        [-16, 16].forEach(wx => {
+            context.save();
+            context.translate(wx, 20);
+            context.rotate(wheelRot);
+            context.strokeStyle = '#facc15';
+            context.lineWidth = 2.5;
+            context.beginPath();
+            context.arc(0, 0, 7, 0, Math.PI * 2);
+            context.stroke();
+            context.restore();
+        });
     }
 
     context.restore();
 }
 
 /**
- * RENDER SẢNH CHỌN SKIN & HÌNH DẠNG BAY
+ * RENDER SẢNH (100% FREE MỌI THỨ)
  */
 function renderLobbySelectors() {
-    const skinGrid = document.getElementById('skin-grid');
-    skinGrid.innerHTML = '';
-    SKINS.forEach((skin, idx) => {
-        const item = document.createElement('div');
-        item.className = 'skin-item' + (idx === selectedSkinIndex ? ' active' : '');
-        item.onclick = () => {
-            selectedSkinIndex = idx;
-            renderLobbySelectors();
-        };
+    try {
+        const allSkins = getAllSkins();
+        if (selectedSkinIndex >= allSkins.length || selectedSkinIndex < 0) selectedSkinIndex = 0;
+        const activeSkin = allSkins[selectedSkinIndex] || allSkins[0];
 
-        const c = document.createElement('canvas');
-        c.width = 44;
-        c.height = 44;
-        drawCubeSkin(c.getContext('2d'), 4, 4, 36, skin);
+        const skinGrid = document.getElementById('skin-grid');
+        skinGrid.innerHTML = '';
+        allSkins.forEach((skin, idx) => {
+            const isActive = idx === selectedSkinIndex;
+            const item = document.createElement('div');
+            item.className = 'sel-item' + (isActive ? ' active' : '');
+            item.onclick = () => {
+                selectedSkinIndex = idx;
+                renderLobbySelectors();
+            };
 
-        const lbl = document.createElement('span');
-        lbl.innerText = skin.name;
+            const c = document.createElement('canvas');
+            c.width = 48;
+            c.height = 32;
+            drawPlayerAvatar(c.getContext('2d'), 26, 17, 22, skin, 'none', 'none', 'none', 0.25);
 
-        item.appendChild(c);
-        item.appendChild(lbl);
-        skinGrid.appendChild(item);
-    });
+            const lbl = document.createElement('span');
+            lbl.innerText = skin.name;
 
-    const shipGrid = document.getElementById('ship-grid');
-    shipGrid.innerHTML = '';
-    const activeSkin = SKINS[selectedSkinIndex];
-    SHIP_SHAPES.forEach(ship => {
-        const item = document.createElement('div');
-        item.className = 'ship-item' + (ship.id === selectedShipId ? ' active' : '');
-        item.onclick = () => {
-            selectedShipId = ship.id;
-            renderLobbySelectors();
-        };
+            const tag = document.createElement('div');
+            tag.className = 'free-tag';
+            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
 
-        const c = document.createElement('canvas');
-        c.width = 96;
-        c.height = 54;
-        const sCtx = c.getContext('2d');
-        sCtx.save();
-        sCtx.translate(48, 28);
-        sCtx.scale(0.85, 0.85);
-        drawCustomShipVehicle(sCtx, ship.id, activeSkin, 0.4);
-        sCtx.restore();
+            item.appendChild(c);
+            item.appendChild(lbl);
+            item.appendChild(tag);
+            skinGrid.appendChild(item);
+        });
 
-        const lbl = document.createElement('span');
-        lbl.innerText = ship.name;
+        const maskGrid = document.getElementById('mask-grid');
+        maskGrid.innerHTML = '';
+        MASKS.forEach(mask => {
+            const isActive = mask.id === selectedMaskId;
+            const item = document.createElement('div');
+            item.className = 'sel-item' + (isActive ? ' active' : '');
+            item.onclick = () => {
+                selectedMaskId = mask.id;
+                renderLobbySelectors();
+            };
 
-        item.appendChild(c);
-        item.appendChild(lbl);
-        shipGrid.appendChild(item);
-    });
+            const c = document.createElement('canvas');
+            c.width = 44;
+            c.height = 30;
+            drawCubeSkin(c.getContext('2d'), 10, 3, 24, BASE_SKINS[0], mask.id, 0.3);
+
+            const lbl = document.createElement('span');
+            lbl.innerText = mask.name;
+
+            const tag = document.createElement('div');
+            tag.className = 'free-tag';
+            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
+
+            item.appendChild(c);
+            item.appendChild(lbl);
+            item.appendChild(tag);
+            maskGrid.appendChild(item);
+        });
+
+        const gearGrid = document.getElementById('gear-grid');
+        gearGrid.innerHTML = '';
+        GEARS.forEach(gear => {
+            const isActive = gear.id === selectedGearId;
+            const item = document.createElement('div');
+            item.className = 'sel-item' + (isActive ? ' active' : '');
+            item.onclick = () => {
+                selectedGearId = gear.id;
+                renderLobbySelectors();
+            };
+
+            const c = document.createElement('canvas');
+            c.width = 50;
+            c.height = 30;
+            drawGearItem(c.getContext('2d'), 25, 17, 26, gear.id, 0.4);
+
+            const lbl = document.createElement('span');
+            lbl.innerText = gear.name;
+
+            const tag = document.createElement('div');
+            tag.className = 'free-tag';
+            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
+
+            item.appendChild(c);
+            item.appendChild(lbl);
+            item.appendChild(tag);
+            gearGrid.appendChild(item);
+        });
+
+        const auraGrid = document.getElementById('aura-grid');
+        auraGrid.innerHTML = '';
+        AURAS.forEach(aura => {
+            const isActive = aura.id === selectedAuraId;
+            const item = document.createElement('div');
+            item.className = 'sel-item' + (isActive ? ' active' : '');
+            item.onclick = () => {
+                selectedAuraId = aura.id;
+                renderLobbySelectors();
+            };
+
+            const c = document.createElement('canvas');
+            c.width = 42;
+            c.height = 30;
+            drawPlayerAura(c.getContext('2d'), 21, 15, 11, aura.id, 0.4);
+
+            const lbl = document.createElement('span');
+            lbl.innerText = aura.name;
+
+            const tag = document.createElement('div');
+            tag.className = 'free-tag';
+            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
+
+            item.appendChild(c);
+            item.appendChild(lbl);
+            item.appendChild(tag);
+            auraGrid.appendChild(item);
+        });
+
+        const shipGrid = document.getElementById('ship-grid');
+        shipGrid.innerHTML = '';
+        SHIP_SHAPES.forEach(ship => {
+            const isActive = ship.id === selectedShipId;
+            const item = document.createElement('div');
+            item.className = 'sel-item' + (isActive ? ' active' : '');
+            item.onclick = () => {
+                selectedShipId = ship.id;
+                renderLobbySelectors();
+            };
+
+            const c = document.createElement('canvas');
+            c.width = 76;
+            c.height = 32;
+            const sCtx = c.getContext('2d');
+            sCtx.save();
+            sCtx.translate(38, 18);
+            sCtx.scale(0.58, 0.58);
+            drawCustomShipVehicle(sCtx, ship.id, activeSkin, 'none', 'none', 'none', 0.4);
+            sCtx.restore();
+
+            const lbl = document.createElement('span');
+            lbl.innerText = ship.name;
+
+            const tag = document.createElement('div');
+            tag.className = 'free-tag';
+            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
+
+            item.appendChild(c);
+            item.appendChild(lbl);
+            item.appendChild(tag);
+            shipGrid.appendChild(item);
+        });
+    } catch (_) {}
 }
-
-renderLobbySelectors();
 
 /**
  * ĐIỀU HƯỚNG SẢNH CHÍNH & SETTING
@@ -1318,14 +2428,29 @@ function confirmDevice(platform) {
     document.getElementById('device-screen').classList.add('hidden');
     document.getElementById('lobby-screen').classList.remove('hidden');
 
-    const label = platform === 'windows' ? '💻 THIẾT BỊ: WINDOWS (PC)' : '📱 THIẾT BỊ: MOBILE (CẢM ỨNG)';
+    const label = platform === 'windows' ? '💻 Đang chọn: WINDOWS (PC)' : '📱 Đang chọn: MOBILE (CẢM ỨNG)';
     document.getElementById('lobby-device-label').innerText = label;
+    renderLobbySelectors();
     sound.init();
 }
 
 function backToDeviceSelect() {
     document.getElementById('lobby-screen').classList.add('hidden');
     document.getElementById('device-screen').classList.remove('hidden');
+}
+
+function selectPlayerMode(count) {
+    playerCountMode = count;
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.players, 10) === count);
+    });
+}
+
+function selectTerrain(terrain) {
+    selectedTerrainChoice = terrain;
+    document.querySelectorAll('.terrain-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.terrain === terrain);
+    });
 }
 
 function selectDifficulty(diff) {
@@ -1348,6 +2473,7 @@ function openSettings() {
     if (gameState === 'PLAYING' || gameState === 'DEAD') {
         gameState = 'PAUSED';
         isHoldingJump = false;
+        jumpBufferTimer = 0;
         document.getElementById('setting-modal').classList.remove('hidden');
     }
 }
@@ -1367,17 +2493,26 @@ function restartCurrentMapFromScratch() {
 }
 
 function returnToLobby() {
+    isHoldingJump = false;
+    jumpBufferTimer = 0;
+    activeCheckpoint = null;
+    particles = [];
+    screenShake = 0;
+    gameState = 'LOBBY';
+
+    sound.stopMusic();
+
     document.getElementById('setting-modal').classList.add('hidden');
+    document.getElementById('creator-modal').classList.add('hidden');
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('mobile-controls').style.display = 'none';
-    sound.stopMusic();
-    renderLobbySelectors();
-    gameState = 'LOBBY';
     document.getElementById('lobby-screen').classList.remove('hidden');
+
+    renderLobbySelectors();
 }
 
 /**
- * CẤU HÌNH GAME & SINH VÔ HẠN MAP (CUBE + SHIP)
+ * CẤU HÌNH GAME & ĐỊA HÌNH
  */
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -1388,19 +2523,18 @@ canvas.width = GAME_WIDTH;
 canvas.height = GAME_HEIGHT;
 
 const GROUND_Y = 580;
-const CEILING_Y = 80;
 const TILE_SIZE = 50;
 
 let gameState = 'DEVICE_SELECT';
 let currentMap = 1;
+let currentTerrainType = 'LAVA';
 let attempts = 1;
 let isHoldingJump = false;
 let jumpBufferTimer = 0;
 let screenShake = 0;
-let bgHue = 220;
+let bgHue = 12;
 let toastTimeout = null;
 let finishGridX = 280;
-
 let activeCheckpoint = null;
 
 const player = {
@@ -1410,10 +2544,11 @@ const player = {
     vy: 0,
     rotation: 0,
     onGround: true,
-    mode: 'CUBE', // 'CUBE' hoặc 'SHIP'
+    mode: 'CUBE',
     trail: []
 };
 
+let ghostPlayers = [];
 let particles = [];
 let obstacles = [];
 
@@ -1424,15 +2559,32 @@ function showToast(msg) {
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
         toast.style.opacity = '0';
-    }, 1600);
+    }, 2200);
+}
+
+function initGhostPlayers() {
+    ghostPlayers = [];
+    if (playerCountMode <= 1) return;
+    const bots = [
+        { name: 'Player_2', skinIdx: 1, auraId: 'cyan', offsetX: -48, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true },
+        { name: 'Player_3', skinIdx: 2, auraId: 'plasma', offsetX: -92, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true },
+        { name: 'Player_4', skinIdx: 6, auraId: 'emerald', offsetX: -136, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true }
+    ];
+    ghostPlayers = bots.map(b => ({ ...b }));
 }
 
 function generateInfiniteMap(mapNumber) {
     obstacles = [];
     const diffCfg = DIFFICULTIES[selectedDifficulty];
 
-    bgHue = (210 + (mapNumber - 1) * 55) % 360;
-    const totalTiles = 260 + Math.min(200, (mapNumber - 1) * 35);
+    currentTerrainType = selectedTerrainChoice || 'LAVA';
+
+    if (currentTerrainType === 'LAVA') bgHue = 12;
+    else if (currentTerrainType === 'MOUNTAIN') bgHue = 200;
+    else if (currentTerrainType === 'MONSTER_CHASE') bgHue = 340;
+    else bgHue = (210 + (mapNumber - 1) * 55) % 360;
+
+    const totalTiles = 250 + Math.min(170, (mapNumber - 1) * 25);
     finishGridX = totalTiles;
 
     const addSpike = (gridX, gridY = 0) => {
@@ -1466,16 +2618,6 @@ function generateInfiniteMap(mapNumber) {
         });
     };
 
-    const addPortal = (gridX, mode) => {
-        obstacles.push({
-            type: mode === 'SHIP' ? 'portal_ship' : 'portal_cube',
-            x: gridX * TILE_SIZE,
-            y: GROUND_Y - 5 * TILE_SIZE,
-            w: 40,
-            h: 5 * TILE_SIZE
-        });
-    };
-
     const addCheckpointStation = (gridX, gridY = 0) => {
         obstacles.push({
             type: 'checkpoint',
@@ -1487,97 +2629,74 @@ function generateInfiniteMap(mapNumber) {
         });
     };
 
-    let cursorX = 18;
+    let cursorX = 16;
     let lastCheckpointX = 0;
-    let currentGenMode = 'CUBE';
 
-    while (cursorX < totalTiles - 25) {
-        if (cursorX - lastCheckpointX >= diffCfg.checkpointInterval && currentGenMode === 'CUBE') {
+    if (currentTerrainType === 'LAVA') {
+        addBlock(0, 0, 21, 1);
+        cursorX = 22;
+    } else if (currentTerrainType === 'MOUNTAIN') {
+        addBlock(0, 0, 18, 1);
+        addBlock(18, 0, 5, 2);
+        cursorX = 24;
+    }
+
+    while (cursorX < totalTiles - 20) {
+        if (cursorX - lastCheckpointX >= diffCfg.checkpointInterval) {
+            if (currentTerrainType === 'LAVA') {
+                addBlock(cursorX - 3, 0, 8, 1);
+            }
             addCheckpointStation(cursorX, 0);
             lastCheckpointX = cursorX;
             cursorX += 8;
             continue;
         }
 
-        if (currentGenMode === 'CUBE' && cursorX > totalTiles * 0.35 && cursorX < totalTiles * 0.65 && Math.random() < 0.45) {
-            addCheckpointStation(cursorX, 0);
-            lastCheckpointX = cursorX;
-            cursorX += 6;
-            addPortal(cursorX, 'SHIP');
-            currentGenMode = 'SHIP';
-            cursorX += 12;
-
-            const shipEnd = Math.min(totalTiles - 35, cursorX + 55 + mapNumber * 5);
-            while (cursorX < shipEnd) {
-                const pattern = Math.floor(Math.random() * 3);
-                if (pattern === 0) {
-                    const hBottom = selectedDifficulty === 'easy' ? 2 : 3;
-                    const hTop = selectedDifficulty === 'hard' ? 4 : 3;
-                    addBlock(cursorX, 0, 3, hBottom);
-                    addBlock(cursorX + 10, 10 - hTop, 3, hTop);
-                    cursorX += 20;
-                } else if (pattern === 1) {
-                    const tunnelLen = 10;
-                    const bottomH = selectedDifficulty === 'hard' ? 3 : 2;
-                    const topH = selectedDifficulty === 'hard' ? 3 : 2;
-                    addBlock(cursorX, 0, tunnelLen, bottomH);
-                    addBlock(cursorX, 10 - topH, tunnelLen, topH);
-                    cursorX += tunnelLen + 10;
-                } else {
-                    addBlock(cursorX, 0, 4, 3);
-                    cursorX += 14;
-                }
+        if (currentTerrainType === 'LAVA') {
+            const platW = 4 + (cursorX % 3);
+            const platH = (cursorX % 4 === 0) ? 2 : 1;
+            addBlock(cursorX, 0, platW, platH);
+            if (cursorX % 8 === 0) {
+                addPad(cursorX + platW - 1, platH);
             }
-
-            addPortal(cursorX, 'CUBE');
-            currentGenMode = 'CUBE';
-            cursorX += 8;
-            addCheckpointStation(cursorX, 0);
-            lastCheckpointX = cursorX;
-            cursorX += 10;
-            continue;
-        }
-
-        const chunkType = Math.floor(Math.random() * 5);
-        const gap = Math.round((selectedDifficulty === 'hard' ? 8 : 9) * diffCfg.gapScale);
-
-        if (chunkType === 0) {
-            addSpike(cursorX, 0);
-            if (selectedDifficulty !== 'easy' || mapNumber > 1) {
-                if (Math.random() < 0.6) addSpike(cursorX + 1, 0);
+            cursorX += platW + 4;
+        } else if (currentTerrainType === 'MOUNTAIN') {
+            const stepH = 1 + ((cursorX / 5) | 0) % 4;
+            addBlock(cursorX, 0, 4, stepH);
+            if (stepH >= 3 && cursorX % 10 === 0) {
+                addSpike(cursorX + 2, stepH);
             }
-            if (selectedDifficulty === 'hard' && Math.random() < 0.45) {
-                addSpike(cursorX + 2, 0);
-            }
-            cursorX += gap + 2;
-        } else if (chunkType === 1) {
+            cursorX += 7;
+        } else if (currentTerrainType === 'MONSTER_CHASE') {
             addBlock(cursorX, 0, 3, 1);
-            addSpike(cursorX + 3, 0);
-            addBlock(cursorX + 6, 1, 3, 1);
-            if (selectedDifficulty !== 'easy') {
-                addSpike(cursorX + 9, 0);
-                addSpike(cursorX + 10, 0);
+            if (cursorX % 12 === 0) {
+                addPad(cursorX, 1);
+                addSpike(cursorX + 5, 0);
+                cursorX += 9;
+            } else {
+                addSpike(cursorX + 4, 0);
+                cursorX += 8;
             }
-            cursorX += 13 + gap;
-        } else if (chunkType === 2) {
-            addPad(cursorX, 0);
-            const spikeCount = selectedDifficulty === 'hard' ? 5 : (selectedDifficulty === 'medium' ? 4 : 3);
-            for (let s = 0; s < spikeCount; s++) {
-                addSpike(cursorX + 2 + s, 0);
-            }
-            cursorX += spikeCount + gap + 3;
-        } else if (chunkType === 3) {
-            addBlock(cursorX, 0, 4, 1);
-            if (selectedDifficulty !== 'easy') {
-                addSpike(cursorX + 2, 1);
-            }
-            addBlock(cursorX + 7, 0, 3, 2);
-            cursorX += 12 + gap;
         } else {
-            addBlock(cursorX, 0, 2, 1);
-            addSpike(cursorX + 2, 0);
-            addBlock(cursorX + 5, 0, 2, 1);
-            cursorX += 9 + gap;
+            const chunkType = Math.floor(Math.random() * 4);
+            const gap = Math.round((selectedDifficulty === 'hard' ? 8 : 9) * diffCfg.gapScale);
+            if (chunkType === 0) {
+                addSpike(cursorX, 0);
+                cursorX += gap + 2;
+            } else if (chunkType === 1) {
+                addBlock(cursorX, 0, 3, 1);
+                addSpike(cursorX + 3, 0);
+                cursorX += 8 + gap;
+            } else if (chunkType === 2) {
+                addPad(cursorX, 0);
+                addSpike(cursorX + 3, 0);
+                addSpike(cursorX + 4, 0);
+                cursorX += 8 + gap;
+            } else {
+                addBlock(cursorX, 0, 4, 1);
+                addBlock(cursorX + 6, 0, 3, 2);
+                cursorX += 11 + gap;
+            }
         }
     }
 
@@ -1659,15 +2778,23 @@ canvas.addEventListener('touchend', (e) => {
 }, { passive: false });
 
 /**
- * LOGIC VẬT LÝ & CHUYỂN MAP VÔ HẠN
+ * LOGIC VẬT LÝ & RESPAWN
  */
 const GRAVITY = 2850;
 const JUMP_FORCE = -860;
 let cameraX = 0;
 
+function getTerrainLabel() {
+    if (currentTerrainType === 'LAVA') return '🌋 LAVA';
+    if (currentTerrainType === 'MOUNTAIN') return '⛰️ LEO NÚI';
+    if (currentTerrainType === 'MONSTER_CHASE') return '👹 QUÁI ĐUỔI • 🦅 PHƯỢNG HOÀNG';
+    return '⚡ THƯỜNG';
+}
+
 function updateHudLabels() {
     const diffLabel = DIFFICULTIES[selectedDifficulty].label;
-    document.getElementById('hud-map-text').innerText = `MAP ${currentMap} • ${diffLabel}`;
+    const pLabel = playerCountMode > 1 ? ` • ${playerCountMode}P` : '';
+    document.getElementById('hud-map-text').innerText = `MAP ${currentMap} • ${diffLabel} • ${getTerrainLabel()}${pLabel}`;
     document.getElementById('hud-mode-text').innerText = `MODE: ${player.mode}`;
     document.getElementById('attempt-text').innerText = `ATTEMPT ${attempts}`;
 }
@@ -1680,19 +2807,43 @@ function startGame() {
     currentMap = 1;
     attempts = 1;
     activeCheckpoint = null;
+    initGhostPlayers();
     generateInfiniteMap(currentMap);
     sound.startMusic();
     respawn();
+
+    if (currentTerrainType === 'LAVA') showToast('🌋 MAP LAVA: CÓ SÀN ĐÁ SPAWN AN TOÀN!');
+    else if (currentTerrainType === 'MOUNTAIN') showToast('⛰️ ĐỊA HÌNH LEO NÚI CAO!');
+    else if (currentTerrainType === 'MONSTER_CHASE') showToast('👹 QUÁI ĐUỔI! CƯỠI PHƯỢNG HOÀNG TĂNG TỐC!');
 }
 
 function advanceToNextMap() {
     currentMap++;
     attempts = 1;
     activeCheckpoint = null;
+    initGhostPlayers();
     sound.playLevelUp();
     generateInfiniteMap(currentMap);
     respawn();
-    showToast(`🚀 CHÀO MỪNG ĐẾN MAP ${currentMap}!`);
+    showToast(`🚀 MAP ${currentMap} (${getTerrainLabel()})!`);
+}
+
+function ensureSafeSpawnBlockAt(worldX) {
+    if (currentTerrainType !== 'LAVA') return;
+    const hasSupport = obstacles.some(o =>
+        o.type === 'block' &&
+        worldX + player.size >= o.x - 10 &&
+        worldX <= o.x + o.w + 10
+    );
+    if (!hasSupport) {
+        obstacles.push({
+            type: 'block',
+            x: worldX - 100,
+            y: GROUND_Y - TILE_SIZE,
+            w: 320,
+            h: TILE_SIZE
+        });
+    }
 }
 
 function respawn() {
@@ -1702,20 +2853,30 @@ function respawn() {
 
     if (activeCheckpoint) {
         cameraX = activeCheckpoint.cameraX;
-        player.y = activeCheckpoint.y;
+        const spawnWorldX = cameraX + player.x;
+        ensureSafeSpawnBlockAt(spawnWorldX);
+        player.y = Math.min(GROUND_Y - player.size, activeCheckpoint.y);
         player.vy = 0;
         player.rotation = activeCheckpoint.rotation;
-        player.onGround = activeCheckpoint.onGround;
+        player.onGround = true;
         player.mode = activeCheckpoint.mode;
         createExplosion(player.x + player.size / 2, player.y + player.size / 2, '#00ff66');
     } else {
         cameraX = 0;
+        ensureSafeSpawnBlockAt(player.x);
         player.y = GROUND_Y - player.size;
         player.vy = 0;
         player.rotation = 0;
         player.onGround = true;
         player.mode = 'CUBE';
     }
+
+    ghostPlayers.forEach(g => {
+        g.y = GROUND_Y - TILE_SIZE;
+        g.vy = 0;
+        g.rot = 0;
+        g.onGround = true;
+    });
 
     player.trail = [];
     isHoldingJump = false;
@@ -1725,9 +2886,9 @@ function respawn() {
 }
 
 function createExplosion(x, y, color) {
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < 30; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 450 + 100;
+        const speed = Math.random() * 440 + 100;
         particles.push({
             x, y,
             vx: Math.cos(angle) * speed,
@@ -1744,7 +2905,9 @@ function die() {
     gameState = 'DEAD';
     screenShake = 15;
     sound.playCrash();
-    createExplosion(player.x + player.size / 2, player.y + player.size / 2, SKINS[selectedSkinIndex].body);
+    const allSkins = getAllSkins();
+    const skin = allSkins[selectedSkinIndex] || allSkins[0];
+    createExplosion(player.x + player.size / 2, player.y + player.size / 2, skin.body || skin.scale || '#00f3ff');
 
     setTimeout(() => {
         if (gameState === 'DEAD') {
@@ -1754,8 +2917,52 @@ function die() {
     }, 550);
 }
 
+function updateGhostPlayers(dt) {
+    if (!ghostPlayers.length) return;
+    const worldX = cameraX + player.x;
+
+    ghostPlayers.forEach(g => {
+        const gWorldX = worldX + g.offsetX;
+        let floorY = GROUND_Y;
+
+        for (let obs of obstacles) {
+            if (obs.type === 'block') {
+                if (gWorldX + TILE_SIZE * 0.5 > obs.x && gWorldX + TILE_SIZE * 0.5 < obs.x + obs.w) {
+                    if (obs.y < floorY && g.y + TILE_SIZE <= obs.y + 24) {
+                        floorY = obs.y;
+                    }
+                }
+                if (gWorldX + TILE_SIZE > obs.x && gWorldX < obs.x + obs.w) {
+                    if (g.y + TILE_SIZE > obs.y && g.y < obs.y + obs.h && g.onGround) {
+                        g.vy = JUMP_FORCE;
+                        g.onGround = false;
+                    }
+                }
+            } else if (obs.type === 'spike') {
+                if (Math.abs((obs.x + obs.w * 0.5) - (gWorldX + TILE_SIZE * 0.5)) < 68 && g.onGround) {
+                    g.vy = JUMP_FORCE;
+                    g.onGround = false;
+                }
+            }
+        }
+
+        g.vy += GRAVITY * dt;
+        g.y += g.vy * dt;
+        g.onGround = false;
+
+        if (g.y + TILE_SIZE >= floorY) {
+            g.y = floorY - TILE_SIZE;
+            g.vy = 0;
+            g.onGround = true;
+            g.rot = Math.round(g.rot / 90) * 90;
+        } else {
+            g.rot += 390 * dt;
+        }
+    });
+}
+
 function update(dt) {
-    if (gameState === 'PAUSED') return;
+    if (gameState === 'PAUSED' || gameState === 'LOBBY' || gameState === 'DEVICE_SELECT') return;
 
     for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
@@ -1769,36 +2976,36 @@ function update(dt) {
 
     if (gameState !== 'PLAYING') return;
 
-    const currentSpeed = DIFFICULTIES[selectedDifficulty].speed;
+    const allSkins = getAllSkins();
+    const currentSkin = allSkins[selectedSkinIndex] || allSkins[0];
+    const chaseBoost = currentTerrainType === 'MONSTER_CHASE' ? 65 : 0;
+    const currentSpeed = DIFFICULTIES[selectedDifficulty].speed + chaseBoost;
+
     cameraX += currentSpeed * dt;
 
     const finishX = finishGridX * TILE_SIZE;
     const progress = Math.min(100, Math.max(0, (cameraX / finishX) * 100));
     document.getElementById('progress-bar').style.width = `${progress}%`;
 
-    if (player.mode === 'CUBE') {
-        if (jumpBufferTimer > 0) jumpBufferTimer -= dt;
-        const wantJump = currentPlatform === 'windows' ? isHoldingJump : (isHoldingJump || jumpBufferTimer > 0);
-        if (wantJump && player.onGround) {
-            player.vy = JUMP_FORCE;
-            player.onGround = false;
-            jumpBufferTimer = 0;
-            sound.playJump();
-        }
-        player.vy += GRAVITY * dt;
-        player.y += player.vy * dt;
+    if (jumpBufferTimer > 0) jumpBufferTimer -= dt;
+    const wantJump = currentPlatform === 'windows' ? isHoldingJump : (isHoldingJump || jumpBufferTimer > 0);
+    if (wantJump && player.onGround) {
+        player.vy = JUMP_FORCE;
+        player.onGround = false;
+        jumpBufferTimer = 0;
+        sound.playJump();
+    }
+    player.vy += GRAVITY * dt;
+    player.y += player.vy * dt;
 
+    if (currentSkin.shape === 'dragon' || currentTerrainType === 'MONSTER_CHASE') {
+        player.rotation = !player.onGround ? Math.max(-22, Math.min(22, (player.vy / JUMP_FORCE) * -20)) : 0;
+    } else {
         if (!player.onGround) {
             player.rotation += 410 * dt;
         } else {
             player.rotation = Math.round(player.rotation / 90) * 90;
         }
-    } else if (player.mode === 'SHIP') {
-        const thrust = isHoldingJump ? -1450 : 1250;
-        player.vy += thrust * dt;
-        player.vy = Math.max(-550, Math.min(550, player.vy));
-        player.y += player.vy * dt;
-        player.rotation = selectedShipId === 'ufo' ? (player.vy / 550) * 14 : (player.vy / 550) * 28;
     }
 
     player.trail.push({
@@ -1806,29 +3013,17 @@ function update(dt) {
         y: player.y + player.size / 2,
         rotation: player.rotation
     });
-    if (player.trail.length > 16) player.trail.shift();
-
-    if (player.onGround && Math.random() < 0.6) {
-        particles.push({
-            x: player.x,
-            y: player.y + player.size,
-            vx: -200 - Math.random() * 100,
-            vy: -Math.random() * 80,
-            size: 5,
-            alpha: 0.8,
-            color: SKINS[selectedSkinIndex].body
-        });
-    }
+    if (player.trail.length > 14) player.trail.shift();
 
     player.onGround = false;
     if (player.y + player.size >= GROUND_Y) {
+        if (currentTerrainType === 'LAVA') {
+            die();
+            return;
+        }
         player.y = GROUND_Y - player.size;
         player.vy = 0;
         player.onGround = true;
-    }
-    if (player.y < CEILING_Y && player.mode === 'SHIP') {
-        player.y = CEILING_Y;
-        player.vy = 0;
     }
 
     const pLeft = cameraX + player.x + 8;
@@ -1837,18 +3032,19 @@ function update(dt) {
     const pBottom = player.y + player.size - 6;
 
     for (let obs of obstacles) {
-        if (obs.x + obs.w < cameraX || obs.x > cameraX + GAME_WIDTH) continue;
+        if (obs.x + obs.w < cameraX - 80 || obs.x > cameraX + GAME_WIDTH + 80) continue;
 
         if (obs.type === 'checkpoint') {
             if (!obs.activated && pRight > obs.x && pLeft < obs.x + obs.w) {
                 obs.activated = true;
+                ensureSafeSpawnBlockAt(obs.x);
                 activeCheckpoint = {
                     cameraX: obs.x - player.x,
-                    y: player.y,
+                    y: Math.min(GROUND_Y - player.size, player.y),
                     vy: 0,
-                    rotation: Math.round(player.rotation / 90) * 90,
+                    rotation: (currentSkin.shape === 'dragon' || currentTerrainType === 'MONSTER_CHASE') ? 0 : Math.round(player.rotation / 90) * 90,
                     mode: player.mode,
-                    onGround: player.onGround
+                    onGround: true
                 };
                 sound.playCheckpoint();
                 createExplosion(player.x + player.size / 2, player.y + player.size / 2, '#00ff66');
@@ -1874,13 +3070,10 @@ function update(dt) {
                 player.y + player.size > bTop && player.y < bBottom) {
 
                 const prevBottom = (player.y - player.vy * dt) + player.size;
-                if (prevBottom <= bTop + 16 && player.vy >= 0) {
+                if (prevBottom <= bTop + 18 && player.vy >= 0) {
                     player.y = bTop - player.size;
                     player.vy = 0;
                     player.onGround = true;
-                } else if (player.mode === 'SHIP' && player.y >= bBottom - 16 && player.vy <= 0) {
-                    player.y = bBottom;
-                    player.vy = 0;
                 } else {
                     die();
                     return;
@@ -1894,18 +3087,6 @@ function update(dt) {
                 sound.playJump();
                 createExplosion(player.x + player.size / 2, player.y + player.size, '#ffea00');
             }
-        } else if (obs.type === 'portal_ship' || obs.type === 'portal_cube') {
-            if (pRight > obs.x && pLeft < obs.x + obs.w) {
-                const targetMode = obs.type === 'portal_ship' ? 'SHIP' : 'CUBE';
-                if (player.mode !== targetMode) {
-                    player.mode = targetMode;
-                    player.vy = 0;
-                    updateHudLabels();
-                    sound.playPortal();
-                    createExplosion(player.x + player.size / 2, player.y + player.size / 2, '#ff00ff');
-                    showToast(`⚡ CHUYỂN SANG ${targetMode} MODE!`);
-                }
-            }
         } else if (obs.type === 'finish') {
             if (cameraX + player.x >= obs.x) {
                 advanceToNextMap();
@@ -1913,10 +3094,12 @@ function update(dt) {
             }
         }
     }
+
+    updateGhostPlayers(dt);
 }
 
 /**
- * VẼ MÀN HÌNH & NHÂN VẬT
+ * VẼ MÀN HÌNH
  */
 function drawCheckpointStation(x, bottomY, height, isActivated) {
     ctx.save();
@@ -1944,15 +3127,62 @@ function drawCheckpointStation(x, bottomY, height, isActivated) {
     ctx.lineTo(x, bottomY - height + 28);
     ctx.closePath();
     ctx.fill();
+    ctx.restore();
+}
 
-    ctx.fillStyle = color;
+function drawChasingMonster(nowSec) {
+    if (currentTerrainType !== 'MONSTER_CHASE') return;
+    ctx.save();
+    const bob = Math.sin(nowSec * 12) * 14;
+    const mx = 65 + bob * 0.4;
+    const my = player.y - 25 + bob;
+
+    ctx.shadowBlur = 28;
+    ctx.shadowColor = '#ff0044';
+
+    ctx.fillStyle = '#26040e';
+    ctx.strokeStyle = '#ff1744';
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.ellipse(x, bottomY, 20, 6, 0, 0, Math.PI * 2);
+    ctx.ellipse(mx, my + 25, 58, 72, 0, 0, Math.PI * 2);
     ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#ff5252';
+    ctx.beginPath();
+    ctx.moveTo(mx + 15, my - 40);
+    ctx.lineTo(mx + 42, my - 68);
+    ctx.lineTo(mx + 34, my - 30);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#ffeb3b';
+    ctx.beginPath();
+    ctx.arc(mx + 32, my + 6, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#d50000';
+    ctx.beginPath();
+    ctx.arc(mx + 35, my + 6, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    for (let i = 0; i < 4; i++) {
+        const sy = my + 24 + i * 11;
+        ctx.beginPath();
+        ctx.moveTo(mx + 50, sy);
+        ctx.lineTo(mx + 64, sy + 5);
+        ctx.lineTo(mx + 50, sy + 10);
+        ctx.closePath();
+        ctx.fill();
+    }
+
     ctx.restore();
 }
 
 function draw() {
+    if (gameState === 'LOBBY' || gameState === 'DEVICE_SELECT') return;
+
+    const nowSec = performance.now() / 1000;
     ctx.save();
 
     if (screenShake > 0) {
@@ -1967,6 +3197,21 @@ function draw() {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
+    if (currentTerrainType === 'MOUNTAIN') {
+        ctx.save();
+        ctx.fillStyle = 'rgba(45, 95, 145, 0.28)';
+        const mOff = -(cameraX * 0.2) % 320;
+        for (let x = mOff - 320; x < GAME_WIDTH + 320; x += 320) {
+            ctx.beginPath();
+            ctx.moveTo(x, GROUND_Y);
+            ctx.lineTo(x + 160, 210);
+            ctx.lineTo(x + 320, GROUND_Y);
+            ctx.closePath();
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+
     ctx.strokeStyle = `hsla(${bgHue}, 100%, 60%, 0.08)`;
     ctx.lineWidth = 2;
     const gridOffset = -(cameraX * 0.3) % 100;
@@ -1976,25 +3221,41 @@ function draw() {
         ctx.lineTo(x, GROUND_Y);
         ctx.stroke();
     }
-    for (let y = 0; y < GROUND_Y; y += 100) {
+
+    if (currentTerrainType === 'LAVA') {
+        const lavaGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GAME_HEIGHT);
+        lavaGrad.addColorStop(0, '#ff5500');
+        lavaGrad.addColorStop(0.35, '#ff1744');
+        lavaGrad.addColorStop(1, '#3d0008');
+        ctx.fillStyle = lavaGrad;
+        ctx.fillRect(0, GROUND_Y, GAME_WIDTH, GAME_HEIGHT - GROUND_Y);
+
+        ctx.strokeStyle = '#ffea00';
+        ctx.lineWidth = 4;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = '#ff5500';
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(GAME_WIDTH, y);
+        for (let x = 0; x <= GAME_WIDTH; x += 20) {
+            const wy = GROUND_Y + Math.sin((x + cameraX) * 0.05 + nowSec * 8) * 5;
+            if (x === 0) ctx.moveTo(x, wy);
+            else ctx.lineTo(x, wy);
+        }
         ctx.stroke();
+        ctx.shadowBlur = 0;
+    } else {
+        ctx.fillStyle = `hsl(${bgHue}, 80%, 7%)`;
+        ctx.fillRect(0, GROUND_Y, GAME_WIDTH, GAME_HEIGHT - GROUND_Y);
+
+        ctx.strokeStyle = '#00f3ff';
+        ctx.lineWidth = 4;
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = '#00f3ff';
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND_Y);
+        ctx.lineTo(GAME_WIDTH, GROUND_Y);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
     }
-
-    ctx.fillStyle = `hsl(${bgHue}, 80%, 7%)`;
-    ctx.fillRect(0, GROUND_Y, GAME_WIDTH, GAME_HEIGHT - GROUND_Y);
-
-    ctx.strokeStyle = '#00f3ff';
-    ctx.lineWidth = 4;
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = '#00f3ff';
-    ctx.beginPath();
-    ctx.moveTo(0, GROUND_Y);
-    ctx.lineTo(GAME_WIDTH, GROUND_Y);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
 
     for (let obs of obstacles) {
         const screenX = obs.x - cameraX;
@@ -2019,15 +3280,13 @@ function draw() {
             ctx.restore();
         } else if (obs.type === 'block') {
             ctx.save();
-            ctx.fillStyle = '#11162b';
-            ctx.strokeStyle = '#00f3ff';
+            ctx.fillStyle = currentTerrainType === 'MOUNTAIN' ? '#1e293b' : '#11162b';
+            ctx.strokeStyle = currentTerrainType === 'LAVA' ? '#ff9100' : '#00f3ff';
             ctx.lineWidth = 3;
             ctx.shadowBlur = 10;
-            ctx.shadowColor = '#00f3ff';
+            ctx.shadowColor = ctx.strokeStyle;
             ctx.fillRect(screenX, obs.y, obs.w, obs.h);
             ctx.strokeRect(screenX, obs.y, obs.w, obs.h);
-            ctx.strokeStyle = 'rgba(0, 243, 255, 0.25)';
-            ctx.strokeRect(screenX + 8, obs.y + 8, obs.w - 16, obs.h - 16);
             ctx.restore();
         } else if (obs.type === 'pad') {
             ctx.save();
@@ -2037,17 +3296,6 @@ function draw() {
             ctx.beginPath();
             ctx.arc(screenX + obs.w / 2, obs.y + obs.h, obs.w / 2, Math.PI, 0);
             ctx.fill();
-            ctx.restore();
-        } else if (obs.type === 'portal_ship' || obs.type === 'portal_cube') {
-            const pColor = obs.type === 'portal_ship' ? '#ff0088' : '#00ff66';
-            ctx.save();
-            ctx.strokeStyle = pColor;
-            ctx.lineWidth = 6;
-            ctx.shadowBlur = 25;
-            ctx.shadowColor = pColor;
-            ctx.beginPath();
-            ctx.ellipse(screenX + obs.w / 2, obs.y + obs.h / 2, 22, obs.h / 2, 0, 0, Math.PI * 2);
-            ctx.stroke();
             ctx.restore();
         } else if (obs.type === 'finish') {
             ctx.save();
@@ -2074,8 +3322,33 @@ function draw() {
         }
     }
 
-    const currentSkin = SKINS[selectedSkinIndex];
-    const nowSec = performance.now() / 1000;
+    const allSkins = getAllSkins();
+    const currentSkin = allSkins[selectedSkinIndex] || allSkins[0];
+
+    if ((gameState === 'PLAYING' || gameState === 'PAUSED') && ghostPlayers.length) {
+        ghostPlayers.forEach(g => {
+            const gx = player.x + g.offsetX;
+            if (gx < -60) return;
+            const gSkin = BASE_SKINS[g.skinIdx] || BASE_SKINS[0];
+            ctx.save();
+            ctx.globalAlpha = 0.68;
+            ctx.translate(gx + player.size / 2, g.y + player.size / 2);
+            ctx.rotate((g.rot * Math.PI) / 180);
+            drawPlayerAvatar(ctx, 0, 0, player.size * 0.9, gSkin, 'none', 'none', g.auraId, nowSec, false);
+            ctx.restore();
+
+            ctx.save();
+            ctx.fillStyle = '#9beeff';
+            ctx.font = 'bold 11px Orbitron';
+            ctx.textAlign = 'center';
+            ctx.fillText(g.name, gx + player.size / 2, g.y - 10);
+            ctx.restore();
+        });
+    }
+
+    if (gameState === 'PLAYING' || gameState === 'PAUSED') {
+        drawChasingMonster(nowSec);
+    }
 
     if (gameState === 'PLAYING' || gameState === 'PAUSED') {
         for (let i = 0; i < player.trail.length; i += 2) {
@@ -2086,7 +3359,7 @@ function draw() {
             ctx.globalAlpha = ratio * 0.25;
             ctx.translate(tx + player.size / 2, t.y);
             ctx.rotate((t.rotation * Math.PI) / 180);
-            ctx.fillStyle = currentSkin.body;
+            ctx.fillStyle = currentSkin.body || currentSkin.scale || '#00f3ff';
             ctx.fillRect(-player.size / 2, -player.size / 2, player.size, player.size);
             ctx.restore();
         }
@@ -2095,6 +3368,7 @@ function draw() {
     if (gameState === 'PLAYING' || gameState === 'PAUSED') {
         const centerX = player.x + player.size / 2;
         const centerY = player.y + player.size / 2;
+        const ridingPhoenix = currentTerrainType === 'MONSTER_CHASE';
 
         ctx.save();
         ctx.translate(centerX, centerY);
@@ -2102,10 +3376,10 @@ function draw() {
 
         if (player.mode === 'CUBE') {
             ctx.shadowBlur = 15;
-            ctx.shadowColor = currentSkin.body;
-            drawCubeSkin(ctx, -player.size / 2, -player.size / 2, player.size, currentSkin);
-        } else if (player.mode === 'SHIP') {
-            drawCustomShipVehicle(ctx, selectedShipId, currentSkin, nowSec);
+            ctx.shadowColor = currentSkin.body || currentSkin.scale || '#00f3ff';
+            drawPlayerAvatar(ctx, 0, 0, player.size, currentSkin, selectedMaskId, selectedGearId, selectedAuraId, nowSec, ridingPhoenix);
+        } else {
+            drawCustomShipVehicle(ctx, selectedShipId, currentSkin, selectedMaskId, selectedGearId, selectedAuraId, nowSec);
         }
         ctx.restore();
     }
