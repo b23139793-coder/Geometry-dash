@@ -1,3414 +1,903 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Geometry Dash - Multiplayer, Custom Cube, Lava, Mountain, Boss Chase & Phoenix</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        body {
-            background-color: #04040c;
-            overflow: hidden;
-            font-family: 'Orbitron', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            width: 100vw;
-            touch-action: none;
-        }
-
-        #game-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            max-width: 1280px;
-            max-height: 720px;
-            box-shadow: 0 0 60px rgba(0, 243, 255, 0.25);
-            overflow: hidden;
-            background: #090a1f;
-        }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .overlay {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: rgba(6, 7, 20, 0.94);
-            backdrop-filter: blur(8px);
-            z-index: 10;
-            padding: 12px;
-            overflow-y: auto;
-        }
-
-        #setting-modal {
-            z-index: 20;
-        }
-
-        #creator-modal {
-            z-index: 22;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        h1 {
-            font-size: clamp(1.3rem, 3.5vw, 2.3rem);
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 0 0 12px #00f3ff, 0 0 25px #00f3ff, 0 0 45px #ff007f;
-            margin-bottom: 2px;
-            text-align: center;
-        }
-
-        .subtitle {
-            color: #9ba5d6;
-            font-size: clamp(0.58rem, 1.25vw, 0.74rem);
-            margin-bottom: 7px;
-            letter-spacing: 1px;
-            text-align: center;
-        }
-
-        .gem-pill {
-            background: rgba(0, 255, 102, 0.14);
-            border: 2px solid #00ff66;
-            color: #7dffb3;
-            padding: 5px 14px;
-            border-radius: 25px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            box-shadow: 0 0 16px rgba(0, 255, 102, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* BƯỚC 1: CHỌN THIẾT BỊ */
-        .device-grid {
-            display: flex;
-            gap: 24px;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 750px;
-        }
-
-        .device-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid #3c456e;
-            border-radius: 16px;
-            padding: 28px 30px;
-            width: 290px;
-            cursor: pointer;
-            text-align: center;
-            color: #fff;
-            transition: all 0.22s ease;
-        }
-
-        .device-card:hover {
-            border-color: #00f3ff;
-            background: rgba(0, 243, 255, 0.14);
-            transform: translateY(-5px);
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.35);
-        }
-
-        .device-card .icon {
-            font-size: 3rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-
-        .device-card .title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            margin-bottom: 8px;
-            color: #00f3ff;
-        }
-
-        .device-card .desc {
-            font-family: sans-serif;
-            font-size: 0.85rem;
-            color: #b8c2ec;
-            line-height: 1.4;
-        }
-
-        /* SẢNH CHỜ CHÍNH (LOBBY) */
-        .lobby-panel {
-            background: rgba(15, 18, 42, 0.95);
-            border: 2px solid rgba(0, 243, 255, 0.35);
-            border-radius: 20px;
-            padding: 10px 14px;
-            width: 100%;
-            max-width: 1160px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
-            margin-bottom: 8px;
-        }
-
-        .lobby-top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 6px;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .device-badge {
-            background: rgba(0, 243, 255, 0.14);
-            border: 1px solid #00f3ff;
-            color: #00f3ff;
-            padding: 4px 11px;
-            border-radius: 20px;
-            font-size: 0.65rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .change-device-btn {
-            background: none;
-            border: none;
-            color: #ffea00;
-            text-decoration: underline;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.62rem;
-        }
-
-        .top-action-btn {
-            border: none;
-            color: #fff;
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.66rem;
-            font-weight: 800;
-            transition: transform 0.15s;
-        }
-
-        .top-action-btn:hover {
-            transform: scale(1.05);
-        }
-
-        .create-open-btn {
-            background: linear-gradient(45deg, #00ff66, #00c3ff);
-            color: #050510;
-            box-shadow: 0 0 14px rgba(0, 255, 102, 0.45);
-        }
-
-        .section-label {
-            font-size: 0.62rem;
-            color: #00f3ff;
-            letter-spacing: 0.7px;
-            margin-bottom: 3px;
-            text-transform: uppercase;
-        }
-
-        .skin-grid {
-            display: grid;
-            grid-template-columns: repeat(9, 1fr);
-            gap: 5px;
-            max-height: 98px;
-            overflow-y: auto;
-            padding-right: 2px;
-        }
-
-        .gear-row {
-            display: grid;
-            grid-template-columns: 1fr 1.3fr 1.4fr;
-            gap: 8px;
-        }
-
-        .mini-grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 4px;
-        }
-
-        .mini-grid-6 {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 4px;
-        }
-
-        .mini-grid-7 {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-        }
-
-        .ship-grid {
-            display: grid;
-            grid-template-columns: repeat(8, 1fr);
-            gap: 5px;
-        }
-
-        @media (max-width: 980px) {
-            .skin-grid {
-                grid-template-columns: repeat(5, 1fr);
-                max-height: 140px;
-            }
-            .gear-row {
-                grid-template-columns: 1fr;
-            }
-            .ship-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .skin-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .mini-grid-4, .mini-grid-6, .mini-grid-7, .ship-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        .sel-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 2px solid #353d63;
-            border-radius: 9px;
-            padding: 4px 3px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .sel-item:hover {
-            border-color: #8895cf;
-        }
-
-        .sel-item.active {
-            border-color: #00ff66;
-            background: rgba(0, 255, 102, 0.16);
-            box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
-            transform: scale(1.03);
-        }
-
-        .sel-item span {
-            font-size: 0.54rem;
-            color: #d8dffb;
-            text-align: center;
-            line-height: 1.15;
-        }
-
-        .free-tag {
-            font-size: 0.5rem;
-            color: #00ff66;
-            font-weight: 800;
-        }
-
-        .lobby-bottom-row {
-            display: grid;
-            grid-template-columns: 0.95fr 1.35fr 1.15fr 0.9fr;
-            gap: 7px;
-        }
-
-        @media (max-width: 980px) {
-            .lobby-bottom-row {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 600px) {
-            .lobby-bottom-row {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .mode-2p-grid, .terrain-grid, .diff-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px;
-        }
-
-        .terrain-grid {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .diff-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .mode-btn, .terrain-btn, .diff-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid #353d63;
-            color: #b0b9e0;
-            padding: 6px 4px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.62rem;
-            font-weight: 800;
-            transition: all 0.2s ease;
-            text-align: center;
-        }
-
-        .mode-btn.active {
-            border-color: #00f3ff;
-            background: rgba(0, 243, 255, 0.18);
-            color: #00f3ff;
-        }
-
-        .terrain-btn.active {
-            border-color: #ff9100;
-            background: rgba(255, 145, 0, 0.22);
-            color: #ffea00;
-            box-shadow: 0 0 12px rgba(255, 145, 0, 0.35);
-        }
-
-        .diff-btn small {
-            display: block;
-            font-family: sans-serif;
-            font-size: 0.52rem;
-            font-weight: normal;
-            margin-top: 2px;
-            opacity: 0.85;
-        }
-
-        .diff-btn[data-diff="easy"].active {
-            border-color: #00ff66;
-            background: rgba(0, 255, 102, 0.18);
-            color: #00ff66;
-        }
-
-        .diff-btn[data-diff="medium"].active {
-            border-color: #ffea00;
-            background: rgba(255, 234, 0, 0.18);
-            color: #ffea00;
-        }
-
-        .diff-btn[data-diff="hard"].active {
-            border-color: #ff0055;
-            background: rgba(255, 0, 85, 0.2);
-            color: #ff0055;
-        }
-
-        .volume-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.35);
-            padding: 7px 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .volume-row input[type="range"] {
-            flex: 1;
-            accent-color: #00f3ff;
-            cursor: pointer;
-            height: 6px;
-        }
-
-        .volume-val {
-            color: #00f3ff;
-            font-size: 0.68rem;
-            min-width: 34px;
-            text-align: right;
-        }
-
-        .start-btn {
-            background: linear-gradient(45deg, #00f3ff, #00ff66);
-            border: none;
-            color: #050510;
-            padding: 10px 60px;
-            font-size: 1.2rem;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 0 30px rgba(0, 255, 102, 0.6);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            letter-spacing: 3px;
-        }
-
-        .start-btn:hover {
-            transform: scale(1.07);
-            box-shadow: 0 0 45px rgba(0, 243, 255, 0.85);
-        }
-
-        /* MODALS */
-        .modal-wide-box {
-            background: #0d1129;
-            border: 2px solid #00e5ff;
-            border-radius: 20px;
-            padding: 20px;
-            width: 100%;
-            max-width: 720px;
-            max-height: 88vh;
-            overflow-y: auto;
-            box-shadow: 0 0 50px rgba(0, 229, 255, 0.35);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 10px;
-        }
-
-        .close-modal-btn {
-            background: rgba(255, 0, 85, 0.2);
-            border: 2px solid #ff0055;
-            color: #ff6b9d;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.74rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .creator-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            align-items: start;
-        }
-
-        @media (max-width: 720px) {
-            .creator-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .creator-box {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(0, 243, 255, 0.3);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        #paint-canvas {
-            width: 180px;
-            height: 180px;
-            background: #10162b;
-            border: 2px solid #00f3ff;
-            border-radius: 12px;
-            margin: 0 auto;
-            cursor: crosshair;
-            touch-action: none;
-        }
-
-        .neon-input {
-            width: 100%;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: 2px solid #384270;
-            background: rgba(5, 7, 20, 0.9);
-            color: #fff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
-            outline: none;
-        }
-
-        .creator-btn {
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .btn-buy {
-            background: linear-gradient(45deg, #00e5ff, #00ff66);
-            color: #050510;
-        }
-
-        .btn-equip {
-            background: rgba(0, 255, 102, 0.18);
-            border: 1px solid #00ff66;
-            color: #00ff66;
-        }
-
-        /* IN-GAME HUD */
-        #hud {
-            position: absolute;
-            top: 16px;
-            left: 20px;
-            right: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 5;
-            pointer-events: none;
-            gap: 12px;
-        }
-
-        .hud-left {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .hud-map-badge {
-            color: #00ff66;
-            font-size: 0.88rem;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
-        }
-
-        .hud-mode-badge {
-            color: #ff00aa;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        .hud-attempt {
-            color: #fff;
-            font-size: 0.72rem;
-            opacity: 0.85;
-        }
-
-        .progress-wrapper {
-            width: 34%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .progress-container {
-            width: 100%;
-            height: 14px;
-            background: rgba(0, 0, 0, 0.65);
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        #progress-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, #00f3ff, #00ff66);
-            box-shadow: 0 0 10px #00ff66;
-        }
-
-        .hud-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        #setting-btn {
-            pointer-events: auto;
-            background: rgba(15, 18, 42, 0.85);
-            border: 2px solid #00f3ff;
-            color: #fff;
-            padding: 8px 15px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            font-weight: bold;
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
-            transition: all 0.2s;
-        }
-
-        #setting-btn:hover {
-            background: rgba(0, 243, 255, 0.25);
-            transform: scale(1.05);
-        }
-
-        .modal-box {
-            background: #0d1026;
-            border: 2px solid #00f3ff;
-            border-radius: 20px;
-            padding: 28px;
-            width: 90%;
-            max-width: 440px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 0 50px rgba(0, 243, 255, 0.35);
-            text-align: center;
-        }
-
-        .modal-btn {
-            padding: 13px;
-            border-radius: 12px;
-            border: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform 0.15s;
-        }
-
-        .modal-btn:hover {
-            transform: scale(1.03);
-        }
-
-        .btn-resume {
-            background: linear-gradient(45deg, #00f3ff, #00ff66);
-            color: #050510;
-        }
-
-        .btn-restart-map {
-            background: rgba(255, 234, 0, 0.18);
-            border: 2px solid #ffea00;
-            color: #ffea00;
-        }
-
-        .btn-lobby {
-            background: rgba(255, 0, 85, 0.2);
-            border: 2px solid #ff0055;
-            color: #ff4d88;
-        }
-
-        #mobile-controls {
-            position: absolute;
-            bottom: 30px;
-            right: 30px;
-            z-index: 6;
-            display: none;
-        }
-
-        #mobile-jump-btn {
-            width: 115px;
-            height: 115px;
-            border-radius: 50%;
-            background: rgba(0, 243, 255, 0.2);
-            border: 4px solid #00f3ff;
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5), inset 0 0 15px rgba(0, 243, 255, 0.4);
-            color: #fff;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: bold;
-            font-size: 1.1rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(2px);
-        }
-
-        #mobile-jump-btn:active, #mobile-jump-btn.pressed {
-            background: rgba(0, 243, 255, 0.5);
-            transform: scale(0.92);
-        }
-
-        #toast-banner {
-            position: absolute;
-            top: 78px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0, 255, 102, 0.22);
-            border: 1px solid #00ff66;
-            color: #00ff66;
-            padding: 8px 22px;
-            border-radius: 25px;
-            font-size: 0.82rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            pointer-events: none;
-            z-index: 25;
-            white-space: nowrap;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>witersa bút nhạc cực đại - VIP Audio Booster</title>
+<style>
+  :root {
+    --bg: #05060b;
+    --panel: rgba(12, 15, 26, 0.9);
+    --cyan: #00f5ff;
+    --purple: #b829ff;
+    --orange: #ff8c00;
+    --pink: #ff1e7a;
+    --green: #00ff9d;
+    --text: #f1f5f9;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(184, 41, 255, 0.22), transparent 40%),
+      radial-gradient(circle at 88% 15%, rgba(0, 245, 255, 0.20), transparent 42%),
+      radial-gradient(circle at 50% 95%, rgba(255, 140, 0, 0.16), transparent 48%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+  }
+
+  .rgb-frame {
+    width: 100%;
+    max-width: 680px;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(125deg, #00f5ff, #b829ff, #ff1e7a, #ff8c00, #00ff9d, #00f5ff);
+    background-size: 300% 300%;
+    animation: rgbFlow 7s ease infinite;
+    box-shadow: 0 0 28px rgba(0, 245, 255, 0.2), 0 0 40px rgba(184, 41, 255, 0.16);
+    overflow: hidden;
+  }
+  @keyframes rgbFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    width: 100%;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 14px;
+    padding: 12px;
+    overflow: hidden;
+  }
+
+  .top-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+    min-width: 0;
+  }
+  h1 {
+    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #ffffff, var(--cyan), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  #perfBadge {
+    font-size: 0.7rem;
+    color: #fff;
+    font-family: monospace;
+    font-weight: 800;
+    background: rgba(0, 245, 255, 0.16);
+    border: 1px solid rgba(0, 245, 255, 0.45);
+    padding: 3px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .input-zone {
+    width: 100%;
+    border: 1.5px dashed rgba(0, 245, 255, 0.5);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.07), rgba(184, 41, 255, 0.09));
+    transition: 0.18s;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .input-zone:hover, .input-zone.dragover {
+    border-color: var(--green);
+    background: rgba(0, 255, 157, 0.14);
+  }
+  .input-zone p {
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .input-zone small {
+    display: block;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  .url-box {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    margin-bottom: 8px;
+    min-width: 0;
+  }
+  .url-box input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    background: rgba(8, 10, 18, 0.95);
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    border-radius: 9px;
+    padding: 9px 10px;
+    color: #fff;
+    outline: none;
+    font-size: 0.82rem;
+  }
+  .url-box input[type="text"]:focus {
+    border-color: var(--cyan);
+  }
+  .url-box button {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--cyan), #0077ff);
+    color: #030712;
+    font-weight: 800;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .status {
+    width: 100%;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--green);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 5px 9px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    display: none;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--purple), var(--orange));
+    transition: width 0.08s linear;
+  }
+
+  canvas {
+    width: 100%;
+    height: 48px;
+    background: rgba(5, 7, 13, 0.95);
+    border-radius: 10px;
+    border: 1px solid rgba(184, 41, 255, 0.3);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 500px) {
+    .controls { grid-template-columns: minmax(0, 1fr); }
+  }
+  .control-card {
+    width: 100%;
+    min-width: 0;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(0, 245, 255, 0.25);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+    min-width: 0;
+  }
+  .control-header span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .val-tag {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 1px 6px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 18px;
+    accent-color: var(--cyan);
+    cursor: pointer;
+    display: block;
+  }
+  #bassSlider { accent-color: var(--orange); }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(255, 0, 127, 0.09);
+    border: 1px solid rgba(255, 0, 127, 0.35);
+    padding: 9px 11px;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    min-width: 0;
+  }
+  .toggle-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .toggle-text strong {
+    display: block;
+    font-size: 0.79rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toggle-text small {
+    display: block;
+    font-size: 0.69rem;
+    color: #cbd5e1;
+    line-height: 1.25;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--pink);
+    cursor: pointer;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+  @media (max-width: 460px) {
+    .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .actions button {
+    width: 100%;
+    min-width: 0;
+    background: linear-gradient(135deg, var(--cyan), #0077ff);
+    color: #030712;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 6px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .actions button:active:not(:disabled) { transform: scale(0.96); }
+  .actions button:disabled { opacity: 0.38; cursor: not-allowed; }
+  .btn-pink { background: linear-gradient(135deg, var(--pink), var(--purple)) !important; color: #fff !important; }
+  .btn-green { background: linear-gradient(135deg, var(--green), #00b359) !important; color: #030712 !important; }
+  .btn-orange { background: linear-gradient(135deg, var(--orange), #ff2a55) !important; color: #fff !important; }
+</style>
 </head>
 <body>
 
-<div id="game-container">
-    <canvas id="gameCanvas"></canvas>
-
-    <!-- HUD TRONG GAME -->
-    <div id="hud" class="hidden">
-        <div class="hud-left">
-            <div class="hud-map-badge" id="hud-map-text">MAP 1 • DỄ</div>
-            <div class="hud-mode-badge" id="hud-mode-text">MODE: CUBE</div>
-            <div class="hud-attempt" id="attempt-text">ATTEMPT 1</div>
-        </div>
-        <div class="progress-wrapper">
-            <div class="progress-container">
-                <div id="progress-bar"></div>
-            </div>
-        </div>
-        <div class="hud-right">
-            <div class="gem-pill">✨ 100% FREE</div>
-            <button id="setting-btn" onclick="openSettings()">⚙️ SETTING</button>
-        </div>
+<div class="rgb-frame">
+  <div class="container">
+    <div class="top-header">
+      <h1>witersa bút nhạc cực đại</h1>
+      <span id="perfBadge">v5</span>
     </div>
 
-    <div id="toast-banner">🚩 ĐÃ LƯU ĐIỂM TẠI TRẠM CỜ!</div>
-
-    <div id="mobile-controls">
-        <div id="mobile-jump-btn">NHẢY</div>
+    <div class="input-zone" id="dropZone">
+      <p id="fileZoneLabel">📂 <strong>Kéo thả file nhạc vào đây</strong> hoặc chạm để chọn</p>
+      <small>Hỗ trợ MP3, WAV, M4A, OGG, FLAC hoặc Ctrl+V</small>
+      <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;">
     </div>
 
-    <!-- BƯỚC 1: CHỌN THIẾT BỊ -->
-    <div id="device-screen" class="overlay">
-        <h1>GEOMETRY DASH</h1>
-        <div class="subtitle">CHỌN THIẾT BỊ ĐIỀU KHIỂN CỦA BẠN</div>
+    <div class="url-box">
+      <input type="text" id="urlInput" placeholder="Dán link nhạc trực tiếp (.mp3, .wav...)">
+      <button id="loadUrlBtn" type="button">Tải Link</button>
+    </div>
 
-        <div class="device-grid">
-            <div class="device-card" onclick="confirmDevice('windows')">
-                <span class="icon">💻</span>
-                <div class="title">WINDOWS (PC)</div>
-                <div class="desc">Điều khiển bằng phím Space, Mũi tên Lên, W hoặc Click Chuột Trái.</div>
-            </div>
-            <div class="device-card" onclick="confirmDevice('mobile')">
-                <span class="icon">📱</span>
-                <div class="title">MOBILE (CẢM ỨNG)</div>
-                <div class="desc">Hiển thị nút Nhảy Neon chuyên dụng và hỗ trợ chạm màn hình siêu nhạy.</div>
-            </div>
+    <div class="status" id="statusText">Chưa có file nhạc nào được nạp.</div>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <canvas id="visualizer"></canvas>
+
+    <div class="controls">
+      <div class="control-card">
+        <div class="control-header">
+          <span>🔊 bút cực mạnh (Boost)</span>
+          <span class="val-tag" id="gainVal">1000% (+20.0 dB)</span>
         </div>
-    </div>
+        <input type="range" id="gainSlider" min="100" max="65000000000" value="65000000000" step="50">
+      </div>
 
-    <!-- BƯỚC 2: SẢNH CHỜ CHÍNH (LOBBY) -->
-    <div id="lobby-screen" class="overlay hidden">
-        <h1>GEOMETRY DASH</h1>
-        <div class="subtitle">100% FREE ALL ITEMS • MULTIPLAYER • TỰ TẠO CUBE • LAVA & LEO NÚI & QUÁI ĐUỔI • PHƯỢNG HOÀNG & AURA</div>
-
-        <div class="lobby-panel">
-            <div class="lobby-top-bar">
-                <div class="device-badge">
-                    <span id="lobby-device-label">💻 Đang chọn: WINDOWS (PC)</span>
-                    <button class="change-device-btn" onclick="backToDeviceSelect()">[Đổi thiết bị]</button>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <div class="gem-pill">✨ MỞ KHÓA TẤT CẢ MIỄN PHÍ</div>
-                    <button class="top-action-btn create-open-btn" onclick="openCreator()">🎨 TẠO CUBE</button>
-                </div>
-            </div>
-
-            <!-- 1. Chọn Skin -->
-            <div>
-                <div class="section-label">1. CHỌN SKIN NHÂN VẬT (TẤT CẢ ĐỀU FREE + TỰ TẠO CUBE)</div>
-                <div class="skin-grid" id="skin-grid"></div>
-            </div>
-
-            <!-- 2, 3, 4. Mặt Nạ + Trang Bị (2 Cánh & Vũ Khí) + Hào Quang -->
-            <div class="gear-row">
-                <div>
-                    <div class="section-label">2. MẶT NẠ CUBE (FREE)</div>
-                    <div class="mini-grid-4" id="mask-grid"></div>
-                </div>
-                <div>
-                    <div class="section-label">3. TRANG BỊ (2 CÁNH • KIẾM • VŨ KHÍ - FREE)</div>
-                    <div class="mini-grid-6" id="gear-grid"></div>
-                </div>
-                <div>
-                    <div class="section-label">4. HÀO QUANG AURA (FREE)</div>
-                    <div class="mini-grid-7" id="aura-grid"></div>
-                </div>
-            </div>
-
-            <!-- 5. Skin Đồ Lái -->
-            <div>
-                <div class="section-label">5. CHỌN SKIN ĐỒ LÁI (CÓ XE BAY PHƯỢNG HOÀNG LỬA - FREE)</div>
-                <div class="ship-grid" id="ship-grid"></div>
-            </div>
-
-            <!-- 6, 7, 8, 9. Người Chơi + Chọn Địa Hình + Độ Khó + Volume -->
-            <div class="lobby-bottom-row">
-                <div>
-                    <div class="section-label">6. NGƯỜI CHƠI</div>
-                    <div class="mode-2p-grid">
-                        <button class="mode-btn active" data-players="1" onclick="selectPlayerMode(1)">👤 1P</button>
-                        <button class="mode-btn" data-players="4" onclick="selectPlayerMode(4)">👥 4P</button>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="section-label">7. CHỌN ĐỊA HÌNH</div>
-                    <div class="terrain-grid">
-                        <button class="terrain-btn active" data-terrain="LAVA" onclick="selectTerrain('LAVA')">🌋 LAVA</button>
-                        <button class="terrain-btn" data-terrain="MOUNTAIN" onclick="selectTerrain('MOUNTAIN')">⛰️ NÚI</button>
-                        <button class="terrain-btn" data-terrain="MONSTER_CHASE" onclick="selectTerrain('MONSTER_CHASE')">👹 QUÁI</button>
-                        <button class="terrain-btn" data-terrain="NORMAL" onclick="selectTerrain('NORMAL')">⚡ THƯỜNG</button>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="section-label">8. ĐỘ KHÓ</div>
-                    <div class="diff-grid">
-                        <button class="diff-btn active" data-diff="easy" onclick="selectDifficulty('easy')">
-                            DỄ
-                            <small>Nhịp thoải mái</small>
-                        </button>
-                        <button class="diff-btn" data-diff="medium" onclick="selectDifficulty('medium')">
-                            HƠI KHÓ
-                            <small>Tốc độ cao</small>
-                        </button>
-                        <button class="diff-btn" data-diff="hard" onclick="selectDifficulty('hard')">
-                            KHÓ
-                            <small>Siêu nhanh</small>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="section-label">9. ÂM LƯỢNG</div>
-                    <div class="volume-row">
-                        <span>🔊</span>
-                        <input type="range" id="lobby-volume" min="0" max="100" value="70" oninput="updateVolume(this.value)">
-                        <span class="volume-val" id="lobby-vol-text">70%</span>
-                    </div>
-                </div>
-            </div>
+      <div class="control-card" style="border-color: rgba(255, 140, 0, 0.3);">
+        <div class="control-header">
+          <span>💣 Bass Boost (85Hz)</span>
+          <span class="val-tag" id="bassVal" style="color: var(--orange);">+8 dB</span>
         </div>
-
-        <button class="start-btn" onclick="startGame()">START</button>
+        <input type="range" id="bassSlider" min="0" max="24" value="8" step="1">
+      </div>
     </div>
 
-    <!-- MODAL TỰ TẠO CUBE -->
-    <div id="creator-modal" class="overlay hidden">
-        <div class="modal-wide-box">
-            <div class="modal-header">
-                <div>
-                    <h2 style="color: #00ff66; letter-spacing: 2px;">🎨 TỰ TẠO SKIN CUBE (FREE)</h2>
-                    <div style="font-family: sans-serif; font-size: 0.76rem; color: #9ba5d6; margin-top: 2px;">
-                        Tải ảnh có sẵn từ máy hoặc tự vẽ trực tiếp trên bảng vẽ để tạo Skin Cube riêng!
-                    </div>
-                </div>
-                <button class="close-modal-btn" onclick="closeCreator()">✖ ĐÓNG</button>
-            </div>
-
-            <div class="creator-layout">
-                <div class="creator-box">
-                    <div class="section-label">TẢI ẢNH TỪ MÁY</div>
-                    <input type="file" id="cube-image-file" accept="image/*" class="neon-input" onchange="handleCubeImageUpload(event)">
-                    <div class="section-label" style="margin-top: 4px;">TÊN SKIN CUBE</div>
-                    <input type="text" id="custom-cube-name" class="neon-input" placeholder="VD: Cube Của Tôi..." maxlength="18" value="My Custom Cube">
-                    <button class="creator-btn btn-buy" onclick="saveCustomCubeSkin()">💾 LƯU & DÙNG NGAY</button>
-                </div>
-
-                <div class="creator-box" style="align-items: center;">
-                    <div class="section-label">HOẶC TỰ VẼ TRỰC TIẾP</div>
-                    <canvas id="paint-canvas" width="180" height="180"></canvas>
-                    <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
-                        <input type="color" id="paint-color" value="#00f3ff" style="width: 38px; height: 30px; border: none; background: none; cursor: pointer;">
-                        <button class="creator-btn btn-equip" onclick="clearPaintCanvas()">🧹 XÓA BẢNG</button>
-                        <button class="creator-btn btn-buy" onclick="applyPaintedToCreator()">✓ ĐƯA VÀO CUBE</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="toggle-row">
+      <div class="toggle-text">
+        <strong>🛡️ Chống rè / Chống vỡ tiếng (Hard Limiter)</strong>
+        <small>Tắt nếu muốn âm thanh vỡ cực đại (Ear-rape / Cực gắt)</small>
+      </div>
+      <input type="checkbox" id="limiterToggle" checked>
     </div>
 
-    <!-- SETTING MODAL -->
-    <div id="setting-modal" class="overlay hidden">
-        <div class="modal-box">
-            <h2 style="color: #00f3ff; letter-spacing: 2px;">⚙️ CÀI ĐẶT</h2>
-
-            <div style="text-align: left;">
-                <div class="section-label">ÂM LƯỢNG NHẠC NỀN</div>
-                <div class="volume-row">
-                    <span>🔊</span>
-                    <input type="range" id="pause-volume" min="0" max="100" value="70" oninput="updateVolume(this.value)">
-                    <span class="volume-val" id="pause-vol-text">70%</span>
-                </div>
-            </div>
-
-            <button class="modal-btn btn-resume" onclick="closeSettings()">▶ TIẾP TỤC CHƠI</button>
-            <button class="modal-btn btn-restart-map" onclick="restartCurrentMapFromScratch()">🔄 CHƠI LẠI MAP NÀY</button>
-            <button class="modal-btn btn-lobby" onclick="returnToLobby()">🏠 QUAY VỀ SẢNH CHÍNH</button>
-        </div>
+    <div class="actions">
+      <button id="playBtn" type="button" disabled>▶️ Nghe thử</button>
+      <button id="stopBtn" type="button" class="btn-pink" disabled>⏹️ Dừng</button>
+      <button id="exportWavBtn" type="button" class="btn-green" disabled>⚡ Xuất WAV</button>
+      <button id="exportMp3Btn" type="button" class="btn-orange" disabled>🚀 Xuất MP3</button>
     </div>
+  </div>
 </div>
 
 <script>
-/**
- * DỮ LIỆU SKIN, MẶT NẠ, TRANG BỊ, HÀO QUANG, ĐỒ LÁI (100% FREE)
- */
-const BASE_SKINS = [
-    { id: 'classic',        name: 'Classic Cube',   shape: 'cube',   body: '#ffea00', eye: '#00f3ff', stroke: '#000000', face: 'classic' },
-    { id: 'spiderman',      name: 'Spider-Man',     shape: 'cube',   body: '#e6192e', eye: '#ffffff', stroke: '#111111', face: 'spiderman' },
-    { id: 'superman',       name: 'Superman',       shape: 'cube',   body: '#1565c0', eye: '#ffd500', stroke: '#ffd500', face: 'superman' },
-    { id: 'ironman',        name: 'Iron Man',       shape: 'cube',   body: '#b71c1c', eye: '#40c4ff', stroke: '#ffd000', face: 'ironman' },
-    { id: 'orange',         name: 'Orange Cube',    shape: 'cube',   body: '#ff8800', eye: '#ffffff', stroke: '#111111', face: 'angry' },
-    { id: 'cyber',          name: 'Cyber Cube',     shape: 'cube',   body: '#00f3ff', eye: '#ff007f', stroke: '#ffffff', face: 'visor' },
-    { id: 'matrix',         name: 'Matrix Cube',    shape: 'cube',   body: '#00ff66', eye: '#050510', stroke: '#ffffff', face: 'classic' },
-    { id: 'phantom',        name: 'Phantom Cube',   shape: 'cube',   body: '#9d00ff', eye: '#00ff66', stroke: '#ffffff', face: 'visor' },
-    { id: 'frost',          name: 'Frost Cube',     shape: 'cube',   body: '#70e1ff', eye: '#0b2545', stroke: '#ffffff', face: 'classic' },
-    { id: 'neon_viper',     name: 'Neon Viper',     shape: 'cube',   body: '#10b981', eye: '#fef08a', stroke: '#ecfdf5', face: 'angry' },
-    { id: 'magma_core',     name: 'Magma Core',     shape: 'cube',   body: '#ea580c', eye: '#fef08a', stroke: '#fde047', face: 'visor' },
-    { id: 'galaxy_king',    name: 'Galaxy King',    shape: 'cube',   body: '#312e81', eye: '#f472b6', stroke: '#38bdf8', face: 'classic' },
-    { id: 'shadow_assn',    name: 'Shadow Assassin',shape: 'cube',   body: '#18181b', eye: '#ef4444', stroke: '#a855f7', face: 'visor' },
-    { id: 'jade_dragon',    name: 'Ngọc Long',      shape: 'dragon', scale: '#26a66b', scaleDark: '#135c3b', mane: '#f2f6ff', horn: '#c88a4b', eye: '#fff176', tongue: '#e5537a' },
-    { id: 'crimson_dragon', name: 'Hỏa Long',       shape: 'dragon', scale: '#e53935', scaleDark: '#7f1111', mane: '#ffe082', horn: '#ffd54f', eye: '#80d8ff', tongue: '#ff80ab' },
-    { id: 'void_dragon',    name: 'U Minh Long',    shape: 'dragon', scale: '#7e57c2', scaleDark: '#311b92', mane: '#e1bee7', horn: '#00e5ff', eye: '#00ff66', tongue: '#f48fb1' },
-    { id: 'gold_dragon',    name: 'Hoàng Kim',      shape: 'dragon', scale: '#fbc02d', scaleDark: '#a06800', mane: '#ffffff', horn: '#fff59d', eye: '#ff1744', tongue: '#ff6e9c' }
-];
+  let audioCtx = null;
+  let audioBuffer = null;
+  let sourceNode = null;
+  let gainNode = null;
+  let bassNode = null;
+  let limiterNode = null;
+  let analyser = null;
+  let isPlaying = false;
+  let startTime = 0;
+  let pauseOffset = 0;
+  let currentFileName = "witersa_bút_nhạc_audio";
 
-const MASKS = [
-    { id: 'none',   name: 'Không Mặt Nạ' },
-    { id: 'hacker', name: 'Hacker' },
-    { id: 'santa',  name: 'Ông Già Noel' },
-    { id: 'ninja',  name: 'Ninja' }
-];
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileZoneLabel = document.getElementById('fileZoneLabel');
+  const urlInput = document.getElementById('urlInput');
+  const loadUrlBtn = document.getElementById('loadUrlBtn');
+  const statusText = document.getElementById('statusText');
+  const perfBadge = document.getElementById('perfBadge');
+  const progressWrap = document.getElementById('progressWrap');
+  const progressFill = document.getElementById('progressFill');
 
-const GEARS = [
-    { id: 'none',       name: 'Không Đồ' },
-    { id: 'laser',      name: 'Kiếm Lazer' },
-    { id: 'katana',     name: 'Kiếm Katana' },
-    { id: 'axe',        name: 'Rìu Chiến' },
-    { id: 'scythe',     name: 'Lưỡi Hái' },
-    { id: 'wings',      name: '2 Cánh Thiên' },
-    { id: 'fire_wings', name: '2 Cánh Lửa' }
-];
+  const gainSlider = document.getElementById('gainSlider');
+  const gainVal = document.getElementById('gainVal');
+  const bassSlider = document.getElementById('bassSlider');
+  const bassVal = document.getElementById('bassVal');
+  const limiterToggle = document.getElementById('limiterToggle');
 
-const AURAS = [
-    { id: 'none',    name: 'Tắt Aura',   color: 'transparent' },
-    { id: 'cyan',    name: 'Vòng Cyan',  color: '#00f3ff' },
-    { id: 'inferno', name: 'Lửa Đỏ',     color: '#ff2a55' },
-    { id: 'plasma',  name: 'Lôi Tím',    color: '#b537ff' },
-    { id: 'phoenix', name: 'Phượng Lửa', color: '#ff6d00' },
-    { id: 'emerald', name: 'Ngọc Lục',   color: '#00ff88' },
-    { id: 'rainbow', name: 'Cầu Vồng',   color: 'rainbow' }
-];
+  const playBtn = document.getElementById('playBtn');
+  const stopBtn = document.getElementById('stopBtn');
+  const exportWavBtn = document.getElementById('exportWavBtn');
+  const exportMp3Btn = document.getElementById('exportMp3Btn');
+  const canvas = document.getElementById('visualizer');
+  const ctx = canvas.getContext('2d');
 
-const SHIP_SHAPES = [
-    { id: 'default',   name: 'Thuyền Mặc Định' },
-    { id: 'phoenix',   name: 'Xe Bay Phượng Hoàng' },
-    { id: 'dragon',    name: 'Rồng Lửa' },
-    { id: 'plane',     name: 'Máy Bay' },
-    { id: 'ufo',       name: 'Đĩa Bay' },
-    { id: 'submarine', name: 'Tàu Ngầm' },
-    { id: 'starship',  name: 'Phi Thuyền' },
-    { id: 'chariot',   name: 'Xe Lửa' }
-];
+  function syncLabels() {
+    const g = gainSlider.value / 100;
+    const db = (20 * Math.log10(g)).toFixed(1);
+    gainVal.textContent = `${gainSlider.value}% (+${db} dB)`;
+    bassVal.textContent = `+${bassSlider.value} dB`;
+  }
+  syncLabels();
 
-const DIFFICULTIES = {
-    easy:   { label: 'DỄ',      speed: 470, checkpointInterval: 55, gapScale: 1.2 },
-    medium: { label: 'HƠI KHÓ', speed: 560, checkpointInterval: 80, gapScale: 1.0 },
-    hard:   { label: 'KHÓ',     speed: 660, checkpointInterval: 110, gapScale: 0.88 }
-};
-
-/**
- * TỰ TẠO SKIN CUBE
- */
-const CUSTOM_SKINS_KEY = 'gd_custom_cube_skins_v1';
-const customImageCache = {};
-
-let customSkins = [];
-try {
-    const rawCustom = localStorage.getItem(CUSTOM_SKINS_KEY);
-    if (rawCustom) customSkins = JSON.parse(rawCustom);
-} catch (_) {}
-
-function getAllSkins() {
-    return [...BASE_SKINS, ...customSkins];
-}
-
-function hydrateCustomSkinImages() {
-    customSkins.forEach(cs => {
-        if (cs.dataUrl && !customImageCache[cs.id]) {
-            const img = new Image();
-            img.onload = () => {
-                customImageCache[cs.id] = img;
-                if (gameState === 'LOBBY') renderLobbySelectors();
-            };
-            img.src = cs.dataUrl;
-        }
-    });
-}
-hydrateCustomSkinImages();
-
-let selectedSkinIndex = 0;
-let selectedMaskId = 'none';
-let selectedGearId = 'none';
-let selectedAuraId = 'none';
-let selectedShipId = 'default';
-let selectedDifficulty = 'easy';
-let selectedTerrainChoice = 'LAVA';
-let playerCountMode = 1;
-let currentPlatform = 'windows';
-let masterVolume = 0.7;
-
-const paintCanvas = document.getElementById('paint-canvas');
-const paintCtx = paintCanvas.getContext('2d');
-let isPainting = false;
-let pendingCubeDataUrl = null;
-
-function clearPaintCanvas() {
-    paintCtx.fillStyle = '#111833';
-    paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
-    paintCtx.strokeStyle = '#00f3ff';
-    paintCtx.lineWidth = 4;
-    paintCtx.strokeRect(2, 2, paintCanvas.width - 4, paintCanvas.height - 4);
-}
-clearPaintCanvas();
-
-function getPaintPos(e) {
-    const rect = paintCanvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-        x: ((clientX - rect.left) / rect.width) * paintCanvas.width,
-        y: ((clientY - rect.top) / rect.height) * paintCanvas.height
-    };
-}
-
-paintCanvas.addEventListener('pointerdown', (e) => {
-    isPainting = true;
-    const pos = getPaintPos(e);
-    paintCtx.beginPath();
-    paintCtx.moveTo(pos.x, pos.y);
-});
-
-paintCanvas.addEventListener('pointermove', (e) => {
-    if (!isPainting) return;
-    const pos = getPaintPos(e);
-    paintCtx.strokeStyle = document.getElementById('paint-color').value;
-    paintCtx.lineWidth = 8;
-    paintCtx.lineCap = 'round';
-    paintCtx.lineJoin = 'round';
-    paintCtx.lineTo(pos.x, pos.y);
-    paintCtx.stroke();
-});
-
-window.addEventListener('pointerup', () => {
-    isPainting = false;
-});
-
-function applyPaintedToCreator() {
-    pendingCubeDataUrl = paintCanvas.toDataURL('image/png');
-    showToast('🎨 Đã lấy hình vẽ Cube! Bấm LƯU & DÙNG NGAY.');
-}
-
-function handleCubeImageUpload(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-        pendingCubeDataUrl = ev.target.result;
-        const img = new Image();
-        img.onload = () => {
-            clearPaintCanvas();
-            paintCtx.drawImage(img, 8, 8, paintCanvas.width - 16, paintCanvas.height - 16);
-        };
-        img.src = pendingCubeDataUrl;
-        showToast('🖼️ Đã tải ảnh từ máy!');
-    };
-    reader.readAsDataURL(file);
-}
-
-function openCreator() {
-    document.getElementById('creator-modal').classList.remove('hidden');
-}
-
-function closeCreator() {
-    document.getElementById('creator-modal').classList.add('hidden');
-    renderLobbySelectors();
-}
-
-function saveCustomCubeSkin() {
-    const dataUrl = pendingCubeDataUrl || paintCanvas.toDataURL('image/png');
-    const nameInput = (document.getElementById('custom-cube-name').value || '').trim() || `Custom Cube ${customSkins.length + 1}`;
-    const newId = 'custom_' + Date.now();
-    const newSkin = {
-        id: newId,
-        name: nameInput,
-        shape: 'custom_img',
-        body: '#00f3ff',
-        stroke: '#00ff66',
-        dataUrl
-    };
-
-    customSkins.push(newSkin);
-    try {
-        localStorage.setItem(CUSTOM_SKINS_KEY, JSON.stringify(customSkins));
-    } catch (_) {}
-    hydrateCustomSkinImages();
-
-    const all = getAllSkins();
-    selectedSkinIndex = all.findIndex(s => s.id === newId);
-    closeCreator();
-    showToast(`✨ ĐÃ TẠO & TRANG BỊ "${nameInput}" (FREE)!`);
-}
-
-/**
- * HỆ THỐNG ÂM THANH
- */
-class SoundEngine {
-    constructor() {
-        this.ctx = null;
-        this.masterGain = null;
-        this.isPlayingMusic = false;
-        this.tempo = 138;
-        this.step = 0;
-        this.timer = null;
-
-        this.bassLine = [
-            110, 110, 220, 110,  130.81, 130.81, 261.63, 130.81,
-            146.83, 146.83, 293.66, 146.83,  164.81, 164.81, 196.00, 164.81
-        ];
-        this.leadLine = [
-            440, 0, 523.25, 659.25,  587.33, 523.25, 440, 0,
-            523.25, 0, 659.25, 783.99,  659.25, 587.33, 523.25, 392.00,
-            440, 523.25, 659.25, 880,  783.99, 659.25, 587.33, 523.25,
-            659.25, 0, 587.33, 0,  523.25, 493.88, 440, 392.00
-        ];
+  function initAudioContext() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
-
-    init() {
-        try {
-            if (!this.ctx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                this.ctx = new AudioCtx();
-                this.masterGain = this.ctx.createGain();
-                this.masterGain.gain.value = masterVolume;
-                this.masterGain.connect(this.ctx.destination);
-            }
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
-            }
-        } catch (_) {}
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
     }
-
-    setVolume(val) {
-        masterVolume = val;
-        if (this.masterGain && this.ctx) {
-            this.masterGain.gain.setValueAtTime(masterVolume, this.ctx.currentTime);
-        }
-    }
-
-    playJump() {
-        if (masterVolume <= 0 || !this.ctx) return;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(180, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(520, this.ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.12);
-    }
-
-    playCheckpoint() {
-        if (masterVolume <= 0 || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, now);
-        osc.frequency.setValueAtTime(880, now + 0.08);
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-        osc.connect(gain);
-        gain.connect(this.masterGain);
-        osc.start(now);
-        osc.stop(now + 0.22);
-    }
-
-    playLevelUp() {
-        if (masterVolume <= 0 || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now + idx * 0.07);
-            gain.gain.setValueAtTime(0.22, now + idx * 0.07);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.07 + 0.25);
-            osc.connect(gain);
-            gain.connect(this.masterGain);
-            osc.start(now + idx * 0.07);
-            osc.stop(now + idx * 0.07 + 0.25);
-        });
-    }
-
-    playCrash() {
-        if (masterVolume <= 0 || !this.ctx) return;
-        const bufferSize = this.ctx.sampleRate * 0.35;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(800, this.ctx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(100, this.ctx.currentTime + 0.35);
-
-        const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.45, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.35);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterGain);
-        noise.start();
-    }
-
-    startMusic() {
-        this.init();
-        if (this.isPlayingMusic) return;
-        this.isPlayingMusic = true;
-        this.step = 0;
-        const stepTime = (60 / this.tempo / 2) * 1000;
-
-        this.timer = setInterval(() => {
-            if (masterVolume <= 0 || !this.isPlayingMusic || gameState === 'PAUSED' || !this.ctx) return;
-            const now = this.ctx.currentTime;
-
-            if (this.step % 2 === 0) {
-                const kickOsc = this.ctx.createOscillator();
-                const kickGain = this.ctx.createGain();
-                kickOsc.frequency.setValueAtTime(150, now);
-                kickOsc.frequency.exponentialRampToValueAtTime(40, now + 0.12);
-                kickGain.gain.setValueAtTime(0.35, now);
-                kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                kickOsc.connect(kickGain);
-                kickGain.connect(this.masterGain);
-                kickOsc.start(now);
-                kickOsc.stop(now + 0.12);
-            }
-
-            if (this.step % 2 === 1) {
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = 'square';
-                osc.frequency.setValueAtTime(8000, now);
-                gain.gain.setValueAtTime(0.03, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-                osc.connect(gain);
-                gain.connect(this.masterGain);
-                osc.start(now);
-                osc.stop(now + 0.04);
-            }
-
-            const bassFreq = this.bassLine[this.step % this.bassLine.length];
-            if (bassFreq > 0) {
-                const bassOsc = this.ctx.createOscillator();
-                const bassGain = this.ctx.createGain();
-                bassOsc.type = 'sawtooth';
-                bassOsc.frequency.setValueAtTime(bassFreq, now);
-                const filter = this.ctx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(600, now);
-                bassGain.gain.setValueAtTime(0.14, now);
-                bassGain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
-                bassOsc.connect(filter);
-                filter.connect(bassGain);
-                bassGain.connect(this.masterGain);
-                bassOsc.start(now);
-                bassOsc.stop(now + 0.18);
-            }
-
-            const pitchShift = 1 + ((currentMap - 1) % 4) * 0.06;
-            const leadFreq = this.leadLine[this.step % this.leadLine.length] * pitchShift;
-            if (leadFreq > 0) {
-                const leadOsc = this.ctx.createOscillator();
-                const leadGain = this.ctx.createGain();
-                leadOsc.type = 'square';
-                leadOsc.frequency.setValueAtTime(leadFreq, now);
-                leadGain.gain.setValueAtTime(0.08, now);
-                leadGain.gain.exponentialRampToValueAtTime(0.005, now + 0.18);
-                leadOsc.connect(leadGain);
-                leadGain.connect(this.masterGain);
-                leadOsc.start(now);
-                leadOsc.stop(now + 0.18);
-            }
-
-            this.step++;
-        }, stepTime);
-    }
-
-    stopMusic() {
-        this.isPlayingMusic = false;
-        clearInterval(this.timer);
-    }
-}
-
-const sound = new SoundEngine();
-
-/**
- * VẼ HÀO QUANG, PHƯỢNG HOÀNG, MẶT NẠ, VẬT PHẨM, SKIN & ĐỒ LÁI
- */
-function drawPlayerAura(context, centerX, centerY, radius, auraId, timeSec) {
-    if (!auraId || auraId === 'none') return;
-    const aura = AURAS.find(a => a.id === auraId);
-    if (!aura) return;
-
-    context.save();
-    context.translate(centerX, centerY);
-    const pulse = 1 + Math.sin(timeSec * 7) * 0.09;
-    const color = aura.color === 'rainbow' ? `hsl(${(timeSec * 150) % 360}, 100%, 58%)` : aura.color;
-
-    const grad = context.createRadialGradient(0, 0, radius * 0.35, 0, 0, radius * 1.55 * pulse);
-    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    grad.addColorStop(0.6, color + '55');
-    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-    context.fillStyle = grad;
-    context.beginPath();
-    context.arc(0, 0, radius * 1.55 * pulse, 0, Math.PI * 2);
-    context.fill();
-
-    context.rotate(timeSec * 2.4);
-    context.strokeStyle = color;
-    context.lineWidth = 2.4;
-    context.shadowBlur = 14;
-    context.shadowColor = color;
-    context.setLineDash([10, 7]);
-    context.beginPath();
-    context.arc(0, 0, radius * 1.08 * pulse, 0, Math.PI * 2);
-    context.stroke();
-    context.setLineDash([]);
-
-    for (let i = 0; i < 6; i++) {
-        const ang = (i * Math.PI) / 3;
-        const px = Math.cos(ang) * radius * 1.2 * pulse;
-        const py = Math.sin(ang) * radius * 1.2 * pulse;
-        context.fillStyle = '#ffffff';
-        context.beginPath();
-        context.arc(px, py, 2.8, 0, Math.PI * 2);
-        context.fill();
-    }
-
-    context.restore();
-}
-
-function drawRidingPhoenix(context, centerX, centerY, size, timeSec) {
-    context.save();
-    context.translate(centerX, centerY + size * 0.25);
-    const s = size / 50;
-    const flap = Math.sin(timeSec * 16) * 18 * s;
-
-    context.shadowBlur = 24;
-    context.shadowColor = '#ff5500';
-
-    const tailGrad = context.createLinearGradient(-10 * s, 0, -56 * s, 0);
-    tailGrad.addColorStop(0, '#ffea00');
-    tailGrad.addColorStop(0.5, '#ff3d00');
-    tailGrad.addColorStop(1, 'rgba(255, 0, 85, 0)');
-    context.fillStyle = tailGrad;
-    context.beginPath();
-    context.moveTo(-8 * s, -4 * s);
-    context.quadraticCurveTo(-34 * s, -18 * s + flap * 0.5, -56 * s, -6 * s - flap * 0.3);
-    context.quadraticCurveTo(-36 * s, 4 * s, -52 * s, 14 * s + flap * 0.4);
-    context.quadraticCurveTo(-26 * s, 12 * s, -8 * s, 6 * s);
-    context.closePath();
-    context.fill();
-
-    context.fillStyle = '#ff6d00';
-    context.strokeStyle = '#ffd500';
-    context.lineWidth = 2.2 * s;
-    context.beginPath();
-    context.moveTo(-4 * s, -2 * s);
-    context.quadraticCurveTo(-22 * s, -28 * s - flap, -38 * s, -12 * s - flap * 0.7);
-    context.quadraticCurveTo(-20 * s, 2 * s, -4 * s, 4 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    context.fillStyle = '#ff3d00';
-    context.beginPath();
-    context.ellipse(4 * s, 2 * s, 18 * s, 9 * s, -0.15, 0, Math.PI * 2);
-    context.fill();
-
-    context.fillStyle = '#ffea00';
-    context.beginPath();
-    context.moveTo(16 * s, -6 * s);
-    context.lineTo(24 * s, -18 * s);
-    context.lineTo(26 * s, -5 * s);
-    context.closePath();
-    context.fill();
-
-    context.fillStyle = '#ffd500';
-    context.beginPath();
-    context.moveTo(22 * s, -5 * s);
-    context.lineTo(34 * s, -1 * s);
-    context.lineTo(22 * s, 3 * s);
-    context.closePath();
-    context.fill();
-
-    context.restore();
-}
-
-function drawCubeMask(context, x, y, size, maskId, timeSec) {
-    if (!maskId || maskId === 'none') return;
-    context.save();
-    const u = size / 50;
-
-    if (maskId === 'hacker') {
-        context.fillStyle = 'rgba(0, 20, 12, 0.88)';
-        context.strokeStyle = '#00ff66';
-        context.lineWidth = 2.4 * u;
-        context.fillRect(x + 4 * u, y + 9 * u, 42 * u, 20 * u);
-        context.strokeRect(x + 4 * u, y + 9 * u, 42 * u, 20 * u);
-
-        const scanY = y + 11 * u + ((Math.sin(timeSec * 8) + 1) * 0.5) * 16 * u;
-        context.strokeStyle = '#7dffb3';
-        context.lineWidth = 1.6 * u;
-        context.beginPath();
-        context.moveTo(x + 5 * u, scanY);
-        context.lineTo(x + 45 * u, scanY);
-        context.stroke();
-
-        context.fillStyle = '#00ff66';
-        context.font = `bold ${Math.round(8 * u)}px monospace`;
-        context.fillText('0101', x + 8 * u, y + 22 * u);
-        context.fillText('1100', x + 28 * u, y + 22 * u);
-    } else if (maskId === 'santa') {
-        context.fillStyle = '#e53935';
-        context.strokeStyle = '#111111';
-        context.lineWidth = 2 * u;
-        context.beginPath();
-        context.moveTo(x + 4 * u, y + 10 * u);
-        context.lineTo(x + 25 * u, y - 10 * u);
-        context.lineTo(x + 46 * u, y + 10 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#ffffff';
-        context.fillRect(x + 2 * u, y + 7 * u, 46 * u, 6 * u);
-        context.strokeRect(x + 2 * u, y + 7 * u, 46 * u, 6 * u);
-
-        context.beginPath();
-        context.arc(x + 25 * u, y - 11 * u, 5 * u, 0, Math.PI * 2);
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#ffffff';
-        context.beginPath();
-        context.moveTo(x + 8 * u, y + 32 * u);
-        context.quadraticCurveTo(x + 25 * u, y + 52 * u, x + 42 * u, y + 32 * u);
-        context.lineTo(x + 38 * u, y + 27 * u);
-        context.lineTo(x + 12 * u, y + 27 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-    } else if (maskId === 'ninja') {
-        context.fillStyle = '#141622';
-        context.strokeStyle = '#ff1744';
-        context.lineWidth = 2.2 * u;
-        context.fillRect(x + 3 * u, y + 25 * u, 44 * u, 22 * u);
-        context.strokeRect(x + 3 * u, y + 25 * u, 44 * u, 22 * u);
-
-        context.fillStyle = '#d50000';
-        context.fillRect(x + 2 * u, y + 8 * u, 46 * u, 7 * u);
-
-        context.fillStyle = '#0c0d14';
-        context.fillRect(x + 7 * u, y + 16 * u, 36 * u, 9 * u);
-
-        context.fillStyle = '#ff5252';
-        context.beginPath();
-        context.moveTo(x + 10 * u, y + 19 * u);
-        context.lineTo(x + 22 * u, y + 21 * u);
-        context.lineTo(x + 11 * u, y + 23 * u);
-        context.closePath();
-        context.fill();
-
-        context.beginPath();
-        context.moveTo(x + 40 * u, y + 19 * u);
-        context.lineTo(x + 28 * u, y + 21 * u);
-        context.lineTo(x + 39 * u, y + 23 * u);
-        context.closePath();
-        context.fill();
-    }
-
-    context.restore();
-}
-
-function drawGearItem(context, centerX, centerY, size, gearId, timeSec) {
-    if (!gearId || gearId === 'none') return;
-    context.save();
-    context.translate(centerX, centerY);
-    const s = size / 50;
-
-    if (gearId === 'wings' || gearId === 'fire_wings') {
-        const isFire = gearId === 'fire_wings';
-        const flap = Math.sin(timeSec * 14) * 0.36;
-        const fillCol = isFire ? 'rgba(255, 87, 34, 0.85)' : 'rgba(0, 243, 255, 0.8)';
-        const glowCol = isFire ? '#ff5722' : '#00f3ff';
-
-        context.save();
-        context.translate(-22 * s, -2 * s);
-        context.rotate(-0.25 - flap);
-        context.fillStyle = fillCol;
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 2 * s;
-        context.shadowBlur = 14;
-        context.shadowColor = glowCol;
-        context.beginPath();
-        context.moveTo(0, 0);
-        context.quadraticCurveTo(-24 * s, -24 * s, -36 * s, -8 * s);
-        context.quadraticCurveTo(-22 * s, 5 * s, -30 * s, 14 * s);
-        context.quadraticCurveTo(-12 * s, 14 * s, 0, 6 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-        context.restore();
-
-        context.save();
-        context.translate(22 * s, -2 * s);
-        context.scale(-1, 1);
-        context.rotate(-0.25 - flap);
-        context.fillStyle = fillCol;
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 2 * s;
-        context.shadowBlur = 14;
-        context.shadowColor = glowCol;
-        context.beginPath();
-        context.moveTo(0, 0);
-        context.quadraticCurveTo(-24 * s, -24 * s, -36 * s, -8 * s);
-        context.quadraticCurveTo(-22 * s, 5 * s, -30 * s, 14 * s);
-        context.quadraticCurveTo(-12 * s, 14 * s, 0, 6 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-        context.restore();
-    } else if (gearId === 'laser') {
-        context.save();
-        context.translate(24 * s, 4 * s);
-        context.rotate(0.35 + Math.sin(timeSec * 10) * 0.08);
-        context.fillStyle = '#37474f';
-        context.fillRect(-3 * s, 0, 6 * s, 12 * s);
-        context.fillStyle = '#00f3ff';
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 1.6 * s;
-        context.shadowBlur = 18;
-        context.shadowColor = '#00f3ff';
-        context.beginPath();
-        context.roundRect(-3.5 * s, -32 * s, 7 * s, 32 * s, 3 * s);
-        context.fill();
-        context.stroke();
-        context.restore();
-    } else if (gearId === 'katana') {
-        context.save();
-        context.translate(24 * s, 4 * s);
-        context.rotate(0.45 + Math.sin(timeSec * 8) * 0.06);
-        context.fillStyle = '#b71c1c';
-        context.fillRect(-2.5 * s, 0, 5 * s, 11 * s);
-        context.fillStyle = '#ffd54f';
-        context.fillRect(-6 * s, -2 * s, 12 * s, 3 * s);
-        context.fillStyle = '#eceff1';
-        context.strokeStyle = '#90a4ae';
-        context.lineWidth = 1.5 * s;
-        context.shadowBlur = 10;
-        context.shadowColor = '#ffffff';
-        context.beginPath();
-        context.moveTo(-2 * s, -2 * s);
-        context.quadraticCurveTo(2 * s, -18 * s, 6 * s, -34 * s);
-        context.lineTo(2 * s, -2 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-        context.restore();
-    } else if (gearId === 'axe') {
-        context.save();
-        context.translate(24 * s, 2 * s);
-        context.rotate(0.35 + Math.sin(timeSec * 9) * 0.07);
-        context.fillStyle = '#8d6e63';
-        context.fillRect(-2.5 * s, -18 * s, 5 * s, 32 * s);
-        context.fillStyle = '#ffab00';
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 1.6 * s;
-        context.shadowBlur = 14;
-        context.shadowColor = '#ffab00';
-        context.beginPath();
-        context.moveTo(0, -18 * s);
-        context.quadraticCurveTo(16 * s, -20 * s, 16 * s, -6 * s);
-        context.quadraticCurveTo(8 * s, -10 * s, 0, -6 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-        context.restore();
-    } else if (gearId === 'scythe') {
-        context.save();
-        context.translate(24 * s, 4 * s);
-        context.rotate(0.25 + Math.sin(timeSec * 8) * 0.07);
-        context.strokeStyle = '#cfd8dc';
-        context.lineWidth = 3 * s;
-        context.beginPath();
-        context.moveTo(0, 14 * s);
-        context.lineTo(0, -24 * s);
-        context.stroke();
-
-        context.fillStyle = '#e040fb';
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 1.5 * s;
-        context.shadowBlur = 16;
-        context.shadowColor = '#e040fb';
-        context.beginPath();
-        context.moveTo(0, -24 * s);
-        context.quadraticCurveTo(22 * s, -28 * s, 26 * s, -10 * s);
-        context.quadraticCurveTo(14 * s, -18 * s, 0, -18 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-        context.restore();
-    }
-
-    context.restore();
-}
-
-function drawCubeSkin(context, x, y, size, skin, maskId, timeSec) {
-    context.save();
-    const u = size / 50;
-
-    if (skin.shape === 'custom_img') {
-        context.fillStyle = '#111833';
-        context.strokeStyle = '#00f3ff';
-        context.lineWidth = 2.5 * u;
-        context.fillRect(x, y, size, size);
-
-        const img = customImageCache[skin.id];
-        if (img) {
-            context.drawImage(img, x + 2 * u, y + 2 * u, size - 4 * u, size - 4 * u);
-        }
-        context.strokeRect(x, y, size, size);
-        drawCubeMask(context, x, y, size, maskId, timeSec);
-        context.restore();
-        return;
-    }
-
-    if (skin.face === 'spiderman') {
-        context.fillStyle = '#e6192e';
-        context.strokeStyle = '#111111';
-        context.lineWidth = 2.6 * u;
-        context.fillRect(x, y, size, size);
-
-        context.save();
-        context.beginPath();
-        context.rect(x, y, size, size);
-        context.clip();
-        context.strokeStyle = '#141414';
-        context.lineWidth = 1.6 * u;
-        const cx = x + size / 2;
-        const cy = y + size / 2;
-        for (let a = 0; a < Math.PI * 2; a += Math.PI / 4) {
-            context.beginPath();
-            context.moveTo(cx, cy);
-            context.lineTo(cx + Math.cos(a) * size, cy + Math.sin(a) * size);
-            context.stroke();
-        }
-        [10 * u, 20 * u, 30 * u].forEach(r => {
-            context.beginPath();
-            context.arc(cx, cy, r, 0, Math.PI * 2);
-            context.stroke();
-        });
-        context.restore();
-
-        context.fillStyle = '#ffffff';
-        context.strokeStyle = '#111111';
-        context.lineWidth = 2.2 * u;
-
-        context.beginPath();
-        context.moveTo(x + 9 * u, y + 14 * u);
-        context.quadraticCurveTo(x + 21 * u, y + 14 * u, x + 22 * u, y + 27 * u);
-        context.quadraticCurveTo(x + 11 * u, y + 26 * u, x + 9 * u, y + 14 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.beginPath();
-        context.moveTo(x + 41 * u, y + 14 * u);
-        context.quadraticCurveTo(x + 29 * u, y + 14 * u, x + 28 * u, y + 27 * u);
-        context.quadraticCurveTo(x + 39 * u, y + 26 * u, x + 41 * u, y + 14 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.strokeStyle = '#111111';
-        context.lineWidth = 2.6 * u;
-        context.strokeRect(x, y, size, size);
-    } else if (skin.face === 'superman') {
-        context.fillStyle = '#1565c0';
-        context.strokeStyle = '#ffd500';
-        context.lineWidth = 3 * u;
-        context.fillRect(x, y, size, size);
-        context.strokeRect(x, y, size, size);
-
-        const cx = x + size / 2;
-        const cy = y + size / 2;
-        context.fillStyle = '#ffd500';
-        context.strokeStyle = '#d50000';
-        context.lineWidth = 2.2 * u;
-        context.beginPath();
-        context.moveTo(cx - 14 * u, cy - 13 * u);
-        context.lineTo(cx + 14 * u, cy - 13 * u);
-        context.lineTo(cx + 16 * u, cy - 5 * u);
-        context.lineTo(cx, cy + 16 * u);
-        context.lineTo(cx - 16 * u, cy - 5 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#d50000';
-        context.font = `900 ${Math.round(22 * u)}px Arial, sans-serif`;
-        context.textAlign = 'center';
-        context.textBaseline = 'middle';
-        context.fillText('S', cx, cy + 1 * u);
-    } else if (skin.face === 'ironman') {
-        context.fillStyle = '#b71c1c';
-        context.strokeStyle = '#ffd000';
-        context.lineWidth = 3 * u;
-        context.fillRect(x, y, size, size);
-        context.strokeRect(x, y, size, size);
-
-        context.fillStyle = '#ffb300';
-        context.strokeStyle = '#6d1b00';
-        context.lineWidth = 1.8 * u;
-        context.beginPath();
-        context.moveTo(x + 11 * u, y + 8 * u);
-        context.lineTo(x + 39 * u, y + 8 * u);
-        context.lineTo(x + 41 * u, y + 32 * u);
-        context.lineTo(x + 31 * u, y + 42 * u);
-        context.lineTo(x + 19 * u, y + 42 * u);
-        context.lineTo(x + 9 * u, y + 32 * u);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#40c4ff';
-        context.shadowBlur = 8 * u;
-        context.shadowColor = '#40c4ff';
-        context.beginPath();
-        context.moveTo(x + 14 * u, y + 20 * u);
-        context.lineTo(x + 23 * u, y + 23 * u);
-        context.lineTo(x + 15 * u, y + 26 * u);
-        context.closePath();
-        context.fill();
-
-        context.beginPath();
-        context.moveTo(x + 36 * u, y + 20 * u);
-        context.lineTo(x + 27 * u, y + 23 * u);
-        context.lineTo(x + 35 * u, y + 26 * u);
-        context.closePath();
-        context.fill();
-        context.shadowBlur = 0;
-
-        context.strokeStyle = '#7f0000';
-        context.lineWidth = 2 * u;
-        context.beginPath();
-        context.moveTo(x + 18 * u, y + 33 * u);
-        context.lineTo(x + 32 * u, y + 33 * u);
-        context.stroke();
+  }
+
+  function setStatus(msg, isErr = false) {
+    statusText.style.color = isErr ? '#ff4d79' : '#00ff9d';
+    statusText.textContent = msg;
+  }
+
+  function setProgress(pct) {
+    if (pct === null) {
+      progressWrap.style.display = 'none';
+      progressFill.style.width = '0%';
     } else {
-        context.fillStyle = skin.body;
-        context.strokeStyle = skin.stroke;
-        context.lineWidth = 2.5 * u;
-        context.fillRect(x, y, size, size);
-        context.strokeRect(x, y, size, size);
-
-        context.fillStyle = skin.eye;
-        if (skin.face === 'classic') {
-            context.fillRect(x + 11 * u, y + 13 * u, 10 * u, 10 * u);
-            context.fillRect(x + 29 * u, y + 13 * u, 10 * u, 10 * u);
-            context.fillRect(x + 11 * u, y + 31 * u, 28 * u, 7 * u);
-        } else if (skin.face === 'visor') {
-            context.fillRect(x + 8 * u, y + 14 * u, 34 * u, 10 * u);
-            context.fillRect(x + 14 * u, y + 32 * u, 22 * u, 5 * u);
-        } else if (skin.face === 'angry') {
-            context.beginPath();
-            context.moveTo(x + 10 * u, y + 12 * u);
-            context.lineTo(x + 22 * u, y + 18 * u);
-            context.lineTo(x + 10 * u, y + 22 * u);
-            context.fill();
-
-            context.beginPath();
-            context.moveTo(x + 40 * u, y + 12 * u);
-            context.lineTo(x + 28 * u, y + 18 * u);
-            context.lineTo(x + 40 * u, y + 22 * u);
-            context.fill();
-
-            context.fillRect(x + 12 * u, y + 30 * u, 26 * u, 8 * u);
-        }
+      progressWrap.style.display = 'block';
+      progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
     }
+  }
 
-    drawCubeMask(context, x, y, size, maskId, timeSec);
-    context.restore();
-}
+  function enableControls(enable) {
+    playBtn.disabled = !enable;
+    stopBtn.disabled = !enable;
+    exportWavBtn.disabled = !enable;
+    exportMp3Btn.disabled = !enable;
+  }
 
-function drawDragonHeadSkin(context, centerX, centerY, size, skin, timeSec) {
-    context.save();
-    context.translate(centerX, centerY);
-    const s = size / 50;
+  function yieldFrame() {
+    return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  }
 
-    const wave = Math.sin(timeSec * 14) * 5 * s;
-    context.strokeStyle = skin.scaleDark;
-    context.lineWidth = 14 * s;
-    context.lineCap = 'round';
-    context.beginPath();
-    context.moveTo(-6 * s, 6 * s);
-    context.quadraticCurveTo(-22 * s, 12 * s + wave, -34 * s, 4 * s - wave);
-    context.stroke();
-
-    context.strokeStyle = skin.scale;
-    context.lineWidth = 9 * s;
-    context.beginPath();
-    context.moveTo(-6 * s, 6 * s);
-    context.quadraticCurveTo(-22 * s, 12 * s + wave, -34 * s, 4 * s - wave);
-    context.stroke();
-
-    const maneWave = Math.sin(timeSec * 12) * 3.5 * s;
-    context.fillStyle = skin.mane;
-    context.strokeStyle = '#141926';
-    context.lineWidth = 2 * s;
-    context.beginPath();
-    context.moveTo(-6 * s, -16 * s);
-    context.lineTo(-24 * s, -22 * s + maneWave);
-    context.lineTo(-18 * s, -11 * s);
-    context.lineTo(-28 * s, -8 * s - maneWave);
-    context.lineTo(-16 * s, 2 * s);
-    context.lineTo(-25 * s, 14 * s + maneWave);
-    context.lineTo(-10 * s, 16 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    context.fillStyle = skin.horn;
-    context.strokeStyle = '#141926';
-    context.lineWidth = 2 * s;
-    context.beginPath();
-    context.moveTo(-2 * s, -14 * s);
-    context.quadraticCurveTo(-16 * s, -28 * s, -26 * s, -20 * s);
-    context.quadraticCurveTo(-14 * s, -17 * s, -6 * s, -9 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    const whiskerWave = Math.sin(timeSec * 10) * 6 * s;
-    context.strokeStyle = skin.horn;
-    context.lineWidth = 2.2 * s;
-    context.beginPath();
-    context.moveTo(14 * s, 2 * s);
-    context.quadraticCurveTo(2 * s, 16 * s + whiskerWave, -22 * s, 18 * s - whiskerWave);
-    context.stroke();
-
-    context.fillStyle = skin.scaleDark;
-    context.strokeStyle = '#141926';
-    context.lineWidth = 2.2 * s;
-    context.beginPath();
-    context.moveTo(-12 * s, 8 * s);
-    context.lineTo(14 * s, 10 * s);
-    context.lineTo(12 * s, 19 * s);
-    context.lineTo(-10 * s, 17 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    context.fillStyle = skin.tongue;
-    context.beginPath();
-    context.moveTo(-4 * s, 12 * s);
-    context.quadraticCurveTo(8 * s, 6 * s, 16 * s, 12 * s);
-    context.lineTo(10 * s, 16 * s);
-    context.lineTo(-4 * s, 15 * s);
-    context.closePath();
-    context.fill();
-
-    context.fillStyle = '#ffffff';
-    context.strokeStyle = '#141926';
-    context.lineWidth = 1.4 * s;
-    for (let i = 0; i < 4; i++) {
-        const tx = -4 * s + i * 5.5 * s;
-        context.beginPath();
-        context.moveTo(tx, 5 * s);
-        context.lineTo(tx + 2.5 * s, 10 * s);
-        context.lineTo(tx + 5 * s, 5 * s);
-        context.closePath();
-        context.fill();
-        context.stroke();
-    }
-
-    context.fillStyle = skin.scale;
-    context.strokeStyle = '#141926';
-    context.lineWidth = 2.4 * s;
-    context.beginPath();
-    context.moveTo(-14 * s, -14 * s);
-    context.quadraticCurveTo(4 * s, -18 * s, 16 * s, -9 * s);
-    context.lineTo(25 * s, -3 * s);
-    context.lineTo(24 * s, 5 * s);
-    context.lineTo(6 * s, 6 * s);
-    context.lineTo(-14 * s, 8 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    context.fillStyle = skin.scaleDark;
-    context.beginPath();
-    context.ellipse(20 * s, -2 * s, 2.5 * s, 1.8 * s, -0.2, 0, Math.PI * 2);
-    context.fill();
-
-    context.fillStyle = skin.mane;
-    context.strokeStyle = '#141926';
-    context.lineWidth = 1.8 * s;
-    context.beginPath();
-    context.moveTo(-6 * s, -12 * s);
-    context.lineTo(10 * s, -7 * s);
-    context.lineTo(2 * s, -2 * s);
-    context.lineTo(-10 * s, -5 * s);
-    context.closePath();
-    context.fill();
-    context.stroke();
-
-    context.fillStyle = skin.eye;
-    context.beginPath();
-    context.moveTo(-2 * s, -6 * s);
-    context.lineTo(7 * s, -4 * s);
-    context.lineTo(2 * s, 0 * s);
-    context.closePath();
-    context.fill();
-
-    context.fillStyle = '#111111';
-    context.beginPath();
-    context.arc(2.5 * s, -3.2 * s, 2.2 * s, 0, Math.PI * 2);
-    context.fill();
-
-    context.restore();
-}
-
-function drawPlayerAvatar(context, centerX, centerY, size, skin, maskId, gearId, auraId, timeSec, ridingPhoenix = false) {
-    context.save();
-    drawPlayerAura(context, centerX, centerY, size * 0.75, auraId, timeSec);
-    drawGearItem(context, centerX, centerY, size, gearId, timeSec);
-    if (ridingPhoenix) {
-        drawRidingPhoenix(context, centerX, centerY, size * 1.15, timeSec);
-    }
-    if (skin.shape === 'dragon') {
-        drawDragonHeadSkin(context, centerX, centerY, size * 1.12, skin, timeSec);
-    } else {
-        drawCubeSkin(context, centerX - size / 2, centerY - size / 2, size, skin, maskId, timeSec);
-    }
-    context.restore();
-}
-
-function drawCustomShipVehicle(context, shipId, skin, maskId, gearId, auraId, timeSec) {
-    context.save();
-    drawPlayerAura(context, 0, 0, 38, auraId, timeSec);
-    drawGearItem(context, 0, 0, 48, gearId, timeSec);
-
-    if (shipId === 'phoenix') {
-        const wingFlap = Math.sin(timeSec * 16) * 14;
-        context.shadowBlur = 24;
-        context.shadowColor = '#ff5500';
-
-        context.fillStyle = '#ffab00';
-        context.beginPath();
-        context.moveTo(-34, 8);
-        context.lineTo(-56 - Math.random() * 10, 4);
-        context.lineTo(-36, 18);
-        context.closePath();
-        context.fill();
-
-        const bodyGrad = context.createLinearGradient(-36, 0, 42, 0);
-        bodyGrad.addColorStop(0, '#ff1744');
-        bodyGrad.addColorStop(0.55, '#ff9100');
-        bodyGrad.addColorStop(1, '#ffd500');
-        context.fillStyle = bodyGrad;
-        context.strokeStyle = '#fff59d';
-        context.lineWidth = 2.6;
-        context.beginPath();
-        context.moveTo(-38, 6);
-        context.lineTo(44, 11);
-        context.lineTo(24, 22);
-        context.lineTo(-30, 21);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#ff6d00';
-        context.beginPath();
-        context.moveTo(-6, 6);
-        context.quadraticCurveTo(-24, -22 - wingFlap, -38, -8 - wingFlap * 0.7);
-        context.quadraticCurveTo(-18, 4, -6, 8);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        if (skin.shape === 'dragon') {
-            drawDragonHeadSkin(context, 6, -12, 28, skin, timeSec);
-        } else {
-            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
-        }
-    } else if (shipId === 'default') {
-        context.fillStyle = '#ff0088';
-        context.strokeStyle = '#ffffff';
-        context.lineWidth = 3.2;
-        context.shadowBlur = 18;
-        context.shadowColor = '#ff0088';
-
-        context.beginPath();
-        context.moveTo(-36, 4);
-        context.lineTo(36, -6);
-        context.lineTo(24, 24);
-        context.lineTo(-26, 22);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        if (skin.shape === 'dragon') {
-            drawDragonHeadSkin(context, 4, -13, 30, skin, timeSec);
-        } else {
-            drawCubeSkin(context, -11, -28, 26, skin, maskId, timeSec);
-        }
-    } else if (shipId === 'dragon') {
-        const flap = Math.sin(timeSec * 14) * 14;
-        context.shadowBlur = 18;
-        context.shadowColor = '#ff4500';
-
-        context.fillStyle = '#ffaa00';
-        context.beginPath();
-        context.moveTo(-28, 6);
-        context.lineTo(-48 - Math.random() * 8, 2);
-        context.lineTo(-34, 14);
-        context.closePath();
-        context.fill();
-
-        context.fillStyle = '#ff3b00';
-        context.strokeStyle = '#ffd000';
-        context.lineWidth = 2.5;
-        context.beginPath();
-        context.moveTo(-30, 12);
-        context.quadraticCurveTo(0, 22, 34, 4);
-        context.lineTo(24, 20);
-        context.lineTo(-24, 22);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#ff7b00';
-        context.beginPath();
-        context.moveTo(-8, 6);
-        context.lineTo(-20, -18 + flap);
-        context.lineTo(14, -4 + flap * 0.6);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        if (skin.shape === 'dragon') {
-            drawDragonHeadSkin(context, 6, -12, 28, skin, timeSec);
-        } else {
-            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
-        }
-    } else if (shipId === 'plane') {
-        context.shadowBlur = 18;
-        context.shadowColor = '#00f3ff';
-
-        context.fillStyle = '#00f3ff';
-        context.beginPath();
-        context.moveTo(-32, 8);
-        context.lineTo(-50 - Math.random() * 8, 12);
-        context.lineTo(-32, 16);
-        context.closePath();
-        context.fill();
-
-        context.fillStyle = '#1b2a4a';
-        context.strokeStyle = '#00f3ff';
-        context.lineWidth = 2.8;
-        context.beginPath();
-        context.moveTo(-34, 4);
-        context.lineTo(42, 10);
-        context.lineTo(24, 22);
-        context.lineTo(-30, 22);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.fillStyle = '#00f3ff';
-        context.beginPath();
-        context.moveTo(-14, 6);
-        context.lineTo(-24, -12);
-        context.lineTo(4, 6);
-        context.closePath();
-        context.fill();
-
-        if (skin.shape === 'dragon') {
-            drawDragonHeadSkin(context, 5, -12, 28, skin, timeSec);
-        } else {
-            drawCubeSkin(context, -7, -25, 24, skin, maskId, timeSec);
-        }
-    } else if (shipId === 'ufo') {
-        context.shadowBlur = 22;
-        context.shadowColor = '#00f3ff';
-
-        context.fillStyle = 'rgba(0, 243, 255, 0.35)';
-        context.strokeStyle = '#00f3ff';
-        context.lineWidth = 2.5;
-        context.beginPath();
-        context.arc(0, 4, 20, Math.PI, 0);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        if (skin.shape === 'dragon') {
-            drawDragonHeadSkin(context, 0, -6, 26, skin, timeSec);
-        } else {
-            drawCubeSkin(context, -11, -17, 22, skin, maskId, timeSec);
-        }
-
-        context.fillStyle = '#1c223b';
-        context.strokeStyle = '#00ff66';
-        context.lineWidth = 3;
-        context.beginPath();
-        context.ellipse(0, 10, 38, 11, 0, 0, Math.PI * 2);
-        context.fill();
-        context.stroke();
-
-        const lightColors = ['#ff007f', '#ffea00', '#00f3ff', '#00ff66'];
-        for (let i = -2; i <= 2; i++) {
-            const cIdx = Math.abs(i + Math.floor(timeSec * 8)) % lightColors.length;
-            context.fillStyle = lightColors[cIdx];
-            context.beginPath();
-            context.arc(i * 12, 10, 3.2, 0, Math.PI * 2);
-            context.fill();
-        }
-    } else if (shipId === 'submarine') {
-        context.shadowBlur = 18;
-        context.shadowColor = '#ffea00';
-        context.fillStyle = '#f59e0b';
-        context.strokeStyle = '#fef08a';
-        context.lineWidth = 2.5;
-        context.beginPath();
-        context.ellipse(0, 10, 36, 13, 0, 0, Math.PI * 2);
-        context.fill();
-        context.stroke();
-
-        context.strokeStyle = '#fef08a';
-        context.lineWidth = 3;
-        context.beginPath();
-        context.moveTo(4, -3);
-        context.lineTo(4, -14);
-        context.lineTo(12, -14);
-        context.stroke();
-    } else if (shipId === 'starship') {
-        context.shadowBlur = 20;
-        context.shadowColor = '#a855f7';
-        context.fillStyle = '#312e81';
-        context.strokeStyle = '#e879f9';
-        context.lineWidth = 2.8;
-        context.beginPath();
-        context.moveTo(-36, 16);
-        context.lineTo(42, 8);
-        context.lineTo(-24, -4);
-        context.lineTo(-14, 10);
-        context.closePath();
-        context.fill();
-        context.stroke();
-    } else if (shipId === 'chariot') {
-        context.shadowBlur = 20;
-        context.shadowColor = '#ff5500';
-        context.fillStyle = '#7f1d1d';
-        context.strokeStyle = '#fb923c';
-        context.lineWidth = 2.8;
-        context.beginPath();
-        context.moveTo(-34, 4);
-        context.lineTo(34, 4);
-        context.lineTo(26, 20);
-        context.lineTo(-26, 20);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        const wheelRot = timeSec * 12;
-        [-16, 16].forEach(wx => {
-            context.save();
-            context.translate(wx, 20);
-            context.rotate(wheelRot);
-            context.strokeStyle = '#facc15';
-            context.lineWidth = 2.5;
-            context.beginPath();
-            context.arc(0, 0, 7, 0, Math.PI * 2);
-            context.stroke();
-            context.restore();
-        });
-    }
-
-    context.restore();
-}
-
-/**
- * RENDER SẢNH (100% FREE MỌI THỨ)
- */
-function renderLobbySelectors() {
+  async function decodeArrayBuffer(arrayBuffer, name) {
+    const t0 = performance.now();
     try {
-        const allSkins = getAllSkins();
-        if (selectedSkinIndex >= allSkins.length || selectedSkinIndex < 0) selectedSkinIndex = 0;
-        const activeSkin = allSkins[selectedSkinIndex] || allSkins[0];
+      initAudioContext();
+      stopAudio();
+      enableControls(false);
+      setStatus("⏳ Đang đọc & giải mã file nhạc...");
+      setProgress(25);
+      await yieldFrame();
 
-        const skinGrid = document.getElementById('skin-grid');
-        skinGrid.innerHTML = '';
-        allSkins.forEach((skin, idx) => {
-            const isActive = idx === selectedSkinIndex;
-            const item = document.createElement('div');
-            item.className = 'sel-item' + (isActive ? ' active' : '');
-            item.onclick = () => {
-                selectedSkinIndex = idx;
-                renderLobbySelectors();
-            };
+      const decoded = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
+      setProgress(85);
+      await yieldFrame();
 
-            const c = document.createElement('canvas');
-            c.width = 48;
-            c.height = 32;
-            drawPlayerAvatar(c.getContext('2d'), 26, 17, 22, skin, 'none', 'none', 'none', 0.25);
-
-            const lbl = document.createElement('span');
-            lbl.innerText = skin.name;
-
-            const tag = document.createElement('div');
-            tag.className = 'free-tag';
-            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
-
-            item.appendChild(c);
-            item.appendChild(lbl);
-            item.appendChild(tag);
-            skinGrid.appendChild(item);
-        });
-
-        const maskGrid = document.getElementById('mask-grid');
-        maskGrid.innerHTML = '';
-        MASKS.forEach(mask => {
-            const isActive = mask.id === selectedMaskId;
-            const item = document.createElement('div');
-            item.className = 'sel-item' + (isActive ? ' active' : '');
-            item.onclick = () => {
-                selectedMaskId = mask.id;
-                renderLobbySelectors();
-            };
-
-            const c = document.createElement('canvas');
-            c.width = 44;
-            c.height = 30;
-            drawCubeSkin(c.getContext('2d'), 10, 3, 24, BASE_SKINS[0], mask.id, 0.3);
-
-            const lbl = document.createElement('span');
-            lbl.innerText = mask.name;
-
-            const tag = document.createElement('div');
-            tag.className = 'free-tag';
-            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
-
-            item.appendChild(c);
-            item.appendChild(lbl);
-            item.appendChild(tag);
-            maskGrid.appendChild(item);
-        });
-
-        const gearGrid = document.getElementById('gear-grid');
-        gearGrid.innerHTML = '';
-        GEARS.forEach(gear => {
-            const isActive = gear.id === selectedGearId;
-            const item = document.createElement('div');
-            item.className = 'sel-item' + (isActive ? ' active' : '');
-            item.onclick = () => {
-                selectedGearId = gear.id;
-                renderLobbySelectors();
-            };
-
-            const c = document.createElement('canvas');
-            c.width = 50;
-            c.height = 30;
-            drawGearItem(c.getContext('2d'), 25, 17, 26, gear.id, 0.4);
-
-            const lbl = document.createElement('span');
-            lbl.innerText = gear.name;
-
-            const tag = document.createElement('div');
-            tag.className = 'free-tag';
-            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
-
-            item.appendChild(c);
-            item.appendChild(lbl);
-            item.appendChild(tag);
-            gearGrid.appendChild(item);
-        });
-
-        const auraGrid = document.getElementById('aura-grid');
-        auraGrid.innerHTML = '';
-        AURAS.forEach(aura => {
-            const isActive = aura.id === selectedAuraId;
-            const item = document.createElement('div');
-            item.className = 'sel-item' + (isActive ? ' active' : '');
-            item.onclick = () => {
-                selectedAuraId = aura.id;
-                renderLobbySelectors();
-            };
-
-            const c = document.createElement('canvas');
-            c.width = 42;
-            c.height = 30;
-            drawPlayerAura(c.getContext('2d'), 21, 15, 11, aura.id, 0.4);
-
-            const lbl = document.createElement('span');
-            lbl.innerText = aura.name;
-
-            const tag = document.createElement('div');
-            tag.className = 'free-tag';
-            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
-
-            item.appendChild(c);
-            item.appendChild(lbl);
-            item.appendChild(tag);
-            auraGrid.appendChild(item);
-        });
-
-        const shipGrid = document.getElementById('ship-grid');
-        shipGrid.innerHTML = '';
-        SHIP_SHAPES.forEach(ship => {
-            const isActive = ship.id === selectedShipId;
-            const item = document.createElement('div');
-            item.className = 'sel-item' + (isActive ? ' active' : '');
-            item.onclick = () => {
-                selectedShipId = ship.id;
-                renderLobbySelectors();
-            };
-
-            const c = document.createElement('canvas');
-            c.width = 76;
-            c.height = 32;
-            const sCtx = c.getContext('2d');
-            sCtx.save();
-            sCtx.translate(38, 18);
-            sCtx.scale(0.58, 0.58);
-            drawCustomShipVehicle(sCtx, ship.id, activeSkin, 'none', 'none', 'none', 0.4);
-            sCtx.restore();
-
-            const lbl = document.createElement('span');
-            lbl.innerText = ship.name;
-
-            const tag = document.createElement('div');
-            tag.className = 'free-tag';
-            tag.innerText = isActive ? '✓ Đang dùng' : 'FREE';
-
-            item.appendChild(c);
-            item.appendChild(lbl);
-            item.appendChild(tag);
-            shipGrid.appendChild(item);
-        });
-    } catch (_) {}
-}
-
-/**
- * ĐIỀU HƯỚNG SẢNH CHÍNH & SETTING
- */
-function confirmDevice(platform) {
-    currentPlatform = platform;
-    document.getElementById('device-screen').classList.add('hidden');
-    document.getElementById('lobby-screen').classList.remove('hidden');
-
-    const label = platform === 'windows' ? '💻 Đang chọn: WINDOWS (PC)' : '📱 Đang chọn: MOBILE (CẢM ỨNG)';
-    document.getElementById('lobby-device-label').innerText = label;
-    renderLobbySelectors();
-    sound.init();
-}
-
-function backToDeviceSelect() {
-    document.getElementById('lobby-screen').classList.add('hidden');
-    document.getElementById('device-screen').classList.remove('hidden');
-}
-
-function selectPlayerMode(count) {
-    playerCountMode = count;
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.toggle('active', parseInt(btn.dataset.players, 10) === count);
-    });
-}
-
-function selectTerrain(terrain) {
-    selectedTerrainChoice = terrain;
-    document.querySelectorAll('.terrain-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.terrain === terrain);
-    });
-}
-
-function selectDifficulty(diff) {
-    selectedDifficulty = diff;
-    document.querySelectorAll('.diff-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.diff === diff);
-    });
-}
-
-function updateVolume(val) {
-    const num = parseInt(val, 10);
-    document.getElementById('lobby-volume').value = num;
-    document.getElementById('pause-volume').value = num;
-    document.getElementById('lobby-vol-text').innerText = num + '%';
-    document.getElementById('pause-vol-text').innerText = num + '%';
-    sound.setVolume(num / 100);
-}
-
-function openSettings() {
-    if (gameState === 'PLAYING' || gameState === 'DEAD') {
-        gameState = 'PAUSED';
-        isHoldingJump = false;
-        jumpBufferTimer = 0;
-        document.getElementById('setting-modal').classList.remove('hidden');
+      audioBuffer = decoded;
+      const cleanName = name.replace(/\.[^/.]+$/, "");
+      currentFileName = `witersa_bút_nhạc_${cleanName}`;
+      fileZoneLabel.textContent = `🎵 ${name}`;
+      pauseOffset = 0;
+      setProgress(100);
+      enableControls(true);
+      perfBadge.textContent = `⚡ ${(performance.now() - t0).toFixed(0)}ms`;
+      setStatus(`✅ Đã nạp: ${name} (${audioBuffer.duration.toFixed(1)}s | ${audioBuffer.sampleRate}Hz)`);
+      setTimeout(() => setProgress(null), 400);
+    } catch (e) {
+      setProgress(null);
+      enableControls(Boolean(audioBuffer));
+      setStatus("❌ Lỗi giải mã file âm thanh! Hãy kiểm tra định dạng.", true);
     }
-}
+  }
 
-function closeSettings() {
-    document.getElementById('setting-modal').classList.add('hidden');
-    gameState = 'PLAYING';
-    lastTime = performance.now();
-}
-
-function restartCurrentMapFromScratch() {
-    document.getElementById('setting-modal').classList.add('hidden');
-    activeCheckpoint = null;
-    attempts = 1;
-    generateInfiniteMap(currentMap);
-    respawn();
-}
-
-function returnToLobby() {
-    isHoldingJump = false;
-    jumpBufferTimer = 0;
-    activeCheckpoint = null;
-    particles = [];
-    screenShake = 0;
-    gameState = 'LOBBY';
-
-    sound.stopMusic();
-
-    document.getElementById('setting-modal').classList.add('hidden');
-    document.getElementById('creator-modal').classList.add('hidden');
-    document.getElementById('hud').classList.add('hidden');
-    document.getElementById('mobile-controls').style.display = 'none';
-    document.getElementById('lobby-screen').classList.remove('hidden');
-
-    renderLobbySelectors();
-}
-
-/**
- * CẤU HÌNH GAME & ĐỊA HÌNH
- */
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
-
-const GAME_WIDTH = 1280;
-const GAME_HEIGHT = 720;
-canvas.width = GAME_WIDTH;
-canvas.height = GAME_HEIGHT;
-
-const GROUND_Y = 580;
-const TILE_SIZE = 50;
-
-let gameState = 'DEVICE_SELECT';
-let currentMap = 1;
-let currentTerrainType = 'LAVA';
-let attempts = 1;
-let isHoldingJump = false;
-let jumpBufferTimer = 0;
-let screenShake = 0;
-let bgHue = 12;
-let toastTimeout = null;
-let finishGridX = 280;
-let activeCheckpoint = null;
-
-const player = {
-    x: 250,
-    y: GROUND_Y - TILE_SIZE,
-    size: TILE_SIZE,
-    vy: 0,
-    rotation: 0,
-    onGround: true,
-    mode: 'CUBE',
-    trail: []
-};
-
-let ghostPlayers = [];
-let particles = [];
-let obstacles = [];
-
-function showToast(msg) {
-    const toast = document.getElementById('toast-banner');
-    toast.innerText = msg;
-    toast.style.opacity = '1';
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-        toast.style.opacity = '0';
-    }, 2200);
-}
-
-function initGhostPlayers() {
-    ghostPlayers = [];
-    if (playerCountMode <= 1) return;
-    const bots = [
-        { name: 'Player_2', skinIdx: 1, auraId: 'cyan', offsetX: -48, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true },
-        { name: 'Player_3', skinIdx: 2, auraId: 'plasma', offsetX: -92, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true },
-        { name: 'Player_4', skinIdx: 6, auraId: 'emerald', offsetX: -136, y: GROUND_Y - TILE_SIZE, vy: 0, rot: 0, onGround: true }
-    ];
-    ghostPlayers = bots.map(b => ({ ...b }));
-}
-
-function generateInfiniteMap(mapNumber) {
-    obstacles = [];
-    const diffCfg = DIFFICULTIES[selectedDifficulty];
-
-    currentTerrainType = selectedTerrainChoice || 'LAVA';
-
-    if (currentTerrainType === 'LAVA') bgHue = 12;
-    else if (currentTerrainType === 'MOUNTAIN') bgHue = 200;
-    else if (currentTerrainType === 'MONSTER_CHASE') bgHue = 340;
-    else bgHue = (210 + (mapNumber - 1) * 55) % 360;
-
-    const totalTiles = 250 + Math.min(170, (mapNumber - 1) * 25);
-    finishGridX = totalTiles;
-
-    const addSpike = (gridX, gridY = 0) => {
-        obstacles.push({
-            type: 'spike',
-            x: gridX * TILE_SIZE,
-            y: GROUND_Y - (gridY + 1) * TILE_SIZE,
-            w: TILE_SIZE,
-            h: TILE_SIZE
-        });
-    };
-
-    const addBlock = (gridX, gridY = 0, wTiles = 1, hTiles = 1) => {
-        obstacles.push({
-            type: 'block',
-            x: gridX * TILE_SIZE,
-            y: GROUND_Y - (gridY + hTiles) * TILE_SIZE,
-            w: wTiles * TILE_SIZE,
-            h: hTiles * TILE_SIZE
-        });
-    };
-
-    const addPad = (gridX, gridY = 0) => {
-        obstacles.push({
-            type: 'pad',
-            x: gridX * TILE_SIZE + 5,
-            y: GROUND_Y - gridY * TILE_SIZE - 12,
-            w: TILE_SIZE - 10,
-            h: 12,
-            triggered: false
-        });
-    };
-
-    const addCheckpointStation = (gridX, gridY = 0) => {
-        obstacles.push({
-            type: 'checkpoint',
-            x: gridX * TILE_SIZE,
-            y: GROUND_Y - (gridY + 2) * TILE_SIZE,
-            w: 40,
-            h: 2 * TILE_SIZE,
-            activated: false
-        });
-    };
-
-    let cursorX = 16;
-    let lastCheckpointX = 0;
-
-    if (currentTerrainType === 'LAVA') {
-        addBlock(0, 0, 21, 1);
-        cursorX = 22;
-    } else if (currentTerrainType === 'MOUNTAIN') {
-        addBlock(0, 0, 18, 1);
-        addBlock(18, 0, 5, 2);
-        cursorX = 24;
-    }
-
-    while (cursorX < totalTiles - 20) {
-        if (cursorX - lastCheckpointX >= diffCfg.checkpointInterval) {
-            if (currentTerrainType === 'LAVA') {
-                addBlock(cursorX - 3, 0, 8, 1);
-            }
-            addCheckpointStation(cursorX, 0);
-            lastCheckpointX = cursorX;
-            cursorX += 8;
-            continue;
-        }
-
-        if (currentTerrainType === 'LAVA') {
-            const platW = 4 + (cursorX % 3);
-            const platH = (cursorX % 4 === 0) ? 2 : 1;
-            addBlock(cursorX, 0, platW, platH);
-            if (cursorX % 8 === 0) {
-                addPad(cursorX + platW - 1, platH);
-            }
-            cursorX += platW + 4;
-        } else if (currentTerrainType === 'MOUNTAIN') {
-            const stepH = 1 + ((cursorX / 5) | 0) % 4;
-            addBlock(cursorX, 0, 4, stepH);
-            if (stepH >= 3 && cursorX % 10 === 0) {
-                addSpike(cursorX + 2, stepH);
-            }
-            cursorX += 7;
-        } else if (currentTerrainType === 'MONSTER_CHASE') {
-            addBlock(cursorX, 0, 3, 1);
-            if (cursorX % 12 === 0) {
-                addPad(cursorX, 1);
-                addSpike(cursorX + 5, 0);
-                cursorX += 9;
-            } else {
-                addSpike(cursorX + 4, 0);
-                cursorX += 8;
-            }
-        } else {
-            const chunkType = Math.floor(Math.random() * 4);
-            const gap = Math.round((selectedDifficulty === 'hard' ? 8 : 9) * diffCfg.gapScale);
-            if (chunkType === 0) {
-                addSpike(cursorX, 0);
-                cursorX += gap + 2;
-            } else if (chunkType === 1) {
-                addBlock(cursorX, 0, 3, 1);
-                addSpike(cursorX + 3, 0);
-                cursorX += 8 + gap;
-            } else if (chunkType === 2) {
-                addPad(cursorX, 0);
-                addSpike(cursorX + 3, 0);
-                addSpike(cursorX + 4, 0);
-                cursorX += 8 + gap;
-            } else {
-                addBlock(cursorX, 0, 4, 1);
-                addBlock(cursorX + 6, 0, 3, 2);
-                cursorX += 11 + gap;
-            }
-        }
-    }
-
-    obstacles.push({
-        type: 'finish',
-        x: finishGridX * TILE_SIZE,
-        y: 0,
-        w: 65,
-        h: GROUND_Y
-    });
-}
-
-/**
- * ĐIỀU KHIỂN WINDOWS VÀ MOBILE
- */
-function handleInputDown() {
-    if (gameState !== 'PLAYING') return;
-    isHoldingJump = true;
-    jumpBufferTimer = 0.15;
-}
-
-function handleInputUp() {
-    isHoldingJump = false;
-}
-
-window.addEventListener('keydown', (e) => {
-    if (e.code === 'Escape') {
-        if (gameState === 'PLAYING') openSettings();
-        else if (gameState === 'PAUSED') closeSettings();
+  // Mở hộp thoại file an toàn, không gọi initAudioContext chặn UI trước khi mở file picker
+  dropZone.addEventListener('click', (e) => {
+    e.preventDefault();
+    fileInput.value = '';
+    if (typeof fileInput.showPicker === 'function') {
+      try {
+        fileInput.showPicker();
         return;
+      } catch (_) {}
     }
-    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-        if (currentPlatform === 'windows') handleInputDown();
+    fileInput.click();
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      loadFile(file);
     }
-});
+    e.target.value = '';
+  });
 
-window.addEventListener('keyup', (e) => {
-    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
-        handleInputUp();
-    }
-});
-
-canvas.addEventListener('mousedown', (e) => {
-    if (e.button === 0 && currentPlatform === 'windows') handleInputDown();
-});
-
-window.addEventListener('mouseup', () => {
-    if (currentPlatform === 'windows') handleInputUp();
-});
-
-const mobileBtn = document.getElementById('mobile-jump-btn');
-
-mobileBtn.addEventListener('touchstart', (e) => {
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
     e.preventDefault();
-    mobileBtn.classList.add('pressed');
-    handleInputDown();
-}, { passive: false });
-
-mobileBtn.addEventListener('touchend', (e) => {
-    e.preventDefault();
-    mobileBtn.classList.remove('pressed');
-    handleInputUp();
-}, { passive: false });
-
-canvas.addEventListener('touchstart', (e) => {
-    if (currentPlatform === 'mobile' && gameState === 'PLAYING') {
-        e.preventDefault();
-        mobileBtn.classList.add('pressed');
-        handleInputDown();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+      loadFile(e.dataTransfer.files[0]);
     }
-}, { passive: false });
+  });
 
-canvas.addEventListener('touchend', (e) => {
-    if (currentPlatform === 'mobile') {
-        e.preventDefault();
-        mobileBtn.classList.remove('pressed');
-        handleInputUp();
+  window.addEventListener('paste', e => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (let item of items) {
+      if (item.kind === 'file') {
+        const file = item.getAsFile();
+        if (file) { loadFile(file); return; }
+      }
     }
-}, { passive: false });
+    const text = e.clipboardData.getData('text');
+    if (text && text.startsWith('http')) {
+      urlInput.value = text;
+      loadFromUrl(text);
+    }
+  });
 
-/**
- * LOGIC VẬT LÝ & RESPAWN
- */
-const GRAVITY = 2850;
-const JUMP_FORCE = -860;
-let cameraX = 0;
+  async function loadFile(file) {
+    setStatus(`⏳ Đang tải file: ${file.name}...`);
+    setProgress(10);
+    await yieldFrame();
+    const buf = await file.arrayBuffer();
+    await decodeArrayBuffer(buf, file.name);
+  }
 
-function getTerrainLabel() {
-    if (currentTerrainType === 'LAVA') return '🌋 LAVA';
-    if (currentTerrainType === 'MOUNTAIN') return '⛰️ LEO NÚI';
-    if (currentTerrainType === 'MONSTER_CHASE') return '👹 QUÁI ĐUỔI • 🦅 PHƯỢNG HOÀNG';
-    return '⚡ THƯỜNG';
-}
+  loadUrlBtn.addEventListener('click', () => {
+    const url = urlInput.value.trim();
+    if (url) loadFromUrl(url);
+  });
 
-function updateHudLabels() {
-    const diffLabel = DIFFICULTIES[selectedDifficulty].label;
-    const pLabel = playerCountMode > 1 ? ` • ${playerCountMode}P` : '';
-    document.getElementById('hud-map-text').innerText = `MAP ${currentMap} • ${diffLabel} • ${getTerrainLabel()}${pLabel}`;
-    document.getElementById('hud-mode-text').innerText = `MODE: ${player.mode}`;
-    document.getElementById('attempt-text').innerText = `ATTEMPT ${attempts}`;
-}
+  async function loadFromUrl(url) {
+    try {
+      setStatus("⏳ Đang tải nhạc từ link...");
+      setProgress(15);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const buf = await res.arrayBuffer();
+      const name = url.split('/').pop().split('?')[0] || "link-audio";
+      await decodeArrayBuffer(buf, name);
+    } catch (err) {
+      setProgress(null);
+      setStatus("❌ Không tải được link (server chặn CORS hoặc không phải file nhạc trực tiếp).", true);
+    }
+  }
 
-function startGame() {
-    document.getElementById('lobby-screen').classList.add('hidden');
-    document.getElementById('hud').classList.remove('hidden');
-    document.getElementById('mobile-controls').style.display = (currentPlatform === 'mobile') ? 'block' : 'none';
+  function updateDSP() {
+    syncLabels();
+    if (!audioCtx) return;
+    const g = gainSlider.value / 100;
+    if (gainNode) gainNode.gain.setValueAtTime(g, audioCtx.currentTime);
+    if (bassNode) bassNode.gain.setValueAtTime(parseFloat(bassSlider.value), audioCtx.currentTime);
+  }
+  gainSlider.addEventListener('input', updateDSP);
+  bassSlider.addEventListener('input', updateDSP);
+  limiterToggle.addEventListener('change', () => {
+    if (isPlaying) {
+      const cur = audioCtx.currentTime - startTime + pauseOffset;
+      stopAudio(false);
+      pauseOffset = cur;
+      playAudio();
+    }
+  });
 
-    currentMap = 1;
-    attempts = 1;
-    activeCheckpoint = null;
-    initGhostPlayers();
-    generateInfiniteMap(currentMap);
-    sound.startMusic();
-    respawn();
+  function playAudio() {
+    if (!audioBuffer) return;
+    initAudioContext();
+    if (isPlaying) {
+      pauseOffset += audioCtx.currentTime - startTime;
+      stopAudio(false);
+      playBtn.textContent = "▶️ Tiếp tục";
+      return;
+    }
 
-    if (currentTerrainType === 'LAVA') showToast('🌋 MAP LAVA: CÓ SÀN ĐÁ SPAWN AN TOÀN!');
-    else if (currentTerrainType === 'MOUNTAIN') showToast('⛰️ ĐỊA HÌNH LEO NÚI CAO!');
-    else if (currentTerrainType === 'MONSTER_CHASE') showToast('👹 QUÁI ĐUỔI! CƯỠI PHƯỢNG HOÀNG TĂNG TỐC!');
-}
+    sourceNode = audioCtx.createBufferSource();
+    sourceNode.buffer = audioBuffer;
 
-function advanceToNextMap() {
-    currentMap++;
-    attempts = 1;
-    activeCheckpoint = null;
-    initGhostPlayers();
-    sound.playLevelUp();
-    generateInfiniteMap(currentMap);
-    respawn();
-    showToast(`🚀 MAP ${currentMap} (${getTerrainLabel()})!`);
-}
+    bassNode = audioCtx.createBiquadFilter();
+    bassNode.type = 'lowshelf';
+    bassNode.frequency.value = 85;
+    bassNode.gain.value = parseFloat(bassSlider.value);
 
-function ensureSafeSpawnBlockAt(worldX) {
-    if (currentTerrainType !== 'LAVA') return;
-    const hasSupport = obstacles.some(o =>
-        o.type === 'block' &&
-        worldX + player.size >= o.x - 10 &&
-        worldX <= o.x + o.w + 10
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = gainSlider.value / 100;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
+
+    sourceNode.connect(bassNode);
+    bassNode.connect(gainNode);
+
+    if (limiterToggle.checked) {
+      limiterNode = audioCtx.createDynamicsCompressor();
+      limiterNode.threshold.value = -1.0;
+      limiterNode.knee.value = 0.0;
+      limiterNode.ratio.value = 20.0;
+      limiterNode.attack.value = 0.002;
+      limiterNode.release.value = 0.05;
+      gainNode.connect(limiterNode);
+      limiterNode.connect(analyser);
+    } else {
+      gainNode.connect(analyser);
+    }
+
+    analyser.connect(audioCtx.destination);
+
+    startTime = audioCtx.currentTime;
+    sourceNode.start(0, pauseOffset % audioBuffer.duration);
+    isPlaying = true;
+    playBtn.textContent = "⏸️ Tạm dừng";
+
+    sourceNode.onended = () => {
+      if (isPlaying) {
+        isPlaying = false;
+        pauseOffset = 0;
+        playBtn.textContent = "▶️ Nghe thử";
+      }
+    };
+    drawVisualizer();
+  }
+
+  function stopAudio(resetOffset = true) {
+    if (sourceNode) {
+      try { sourceNode.onended = null; sourceNode.stop(); } catch (e) {}
+      sourceNode.disconnect();
+      sourceNode = null;
+    }
+    isPlaying = false;
+    if (resetOffset) {
+      pauseOffset = 0;
+      playBtn.textContent = "▶️ Nghe thử";
+    }
+  }
+
+  playBtn.addEventListener('click', playAudio);
+  stopBtn.addEventListener('click', () => stopAudio(true));
+
+  function drawVisualizer() {
+    if (!isPlaying) return;
+    requestAnimationFrame(drawVisualizer);
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    analyser.getByteFrequencyData(dataArray);
+
+    ctx.fillStyle = 'rgba(5, 7, 13, 0.38)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const barWidth = (canvas.width / bufferLength) * 1.8;
+    let x = 0;
+    for (let i = 0; i < bufferLength; i++) {
+      const barHeight = (dataArray[i] / 255) * canvas.height;
+      const hue = 175 + (i / bufferLength) * 135;
+      ctx.fillStyle = `hsl(${hue}, 100%, 55%)`;
+      ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
+      x += barWidth;
+    }
+  }
+
+  async function renderProcessedBuffer() {
+    const offlineCtx = new OfflineAudioContext(
+      audioBuffer.numberOfChannels,
+      audioBuffer.length,
+      audioBuffer.sampleRate
     );
-    if (!hasSupport) {
-        obstacles.push({
-            type: 'block',
-            x: worldX - 100,
-            y: GROUND_Y - TILE_SIZE,
-            w: 320,
-            h: TILE_SIZE
-        });
-    }
-}
 
-function respawn() {
-    for (let obs of obstacles) {
-        if (obs.type === 'pad') obs.triggered = false;
-    }
+    const src = offlineCtx.createBufferSource();
+    src.buffer = audioBuffer;
 
-    if (activeCheckpoint) {
-        cameraX = activeCheckpoint.cameraX;
-        const spawnWorldX = cameraX + player.x;
-        ensureSafeSpawnBlockAt(spawnWorldX);
-        player.y = Math.min(GROUND_Y - player.size, activeCheckpoint.y);
-        player.vy = 0;
-        player.rotation = activeCheckpoint.rotation;
-        player.onGround = true;
-        player.mode = activeCheckpoint.mode;
-        createExplosion(player.x + player.size / 2, player.y + player.size / 2, '#00ff66');
+    const bass = offlineCtx.createBiquadFilter();
+    bass.type = 'lowshelf';
+    bass.frequency.value = 85;
+    bass.gain.value = parseFloat(bassSlider.value);
+
+    const gain = offlineCtx.createGain();
+    gain.gain.value = gainSlider.value / 100;
+
+    src.connect(bass);
+    bass.connect(gain);
+
+    if (limiterToggle.checked) {
+      const lim = offlineCtx.createDynamicsCompressor();
+      lim.threshold.value = -1.0;
+      lim.knee.value = 0.0;
+      lim.ratio.value = 20.0;
+      lim.attack.value = 0.002;
+      lim.release.value = 0.05;
+      gain.connect(lim);
+      lim.connect(offlineCtx.destination);
     } else {
-        cameraX = 0;
-        ensureSafeSpawnBlockAt(player.x);
-        player.y = GROUND_Y - player.size;
-        player.vy = 0;
-        player.rotation = 0;
-        player.onGround = true;
-        player.mode = 'CUBE';
+      gain.connect(offlineCtx.destination);
     }
 
-    ghostPlayers.forEach(g => {
-        g.y = GROUND_Y - TILE_SIZE;
-        g.vy = 0;
-        g.rot = 0;
-        g.onGround = true;
-    });
+    src.start(0);
+    return await offlineCtx.startRendering();
+  }
 
-    player.trail = [];
-    isHoldingJump = false;
-    jumpBufferTimer = 0;
-    gameState = 'PLAYING';
-    updateHudLabels();
-}
-
-function createExplosion(x, y, color) {
-    for (let i = 0; i < 30; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 440 + 100;
-        particles.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            size: Math.random() * 8 + 4,
-            alpha: 1,
-            color
-        });
+  exportWavBtn.addEventListener('click', async () => {
+    if (!audioBuffer) return;
+    const t0 = performance.now();
+    enableControls(false);
+    setProgress(30);
+    setStatus("⚡ Đang xuất WAV siêu tốc...");
+    try {
+      const rendered = await renderProcessedBuffer();
+      setProgress(80);
+      const wavBlob = fastBufferToWav(rendered);
+      setProgress(100);
+      triggerDownload(wavBlob, `${currentFileName}.wav`);
+      const dt = (performance.now() - t0).toFixed(0);
+      perfBadge.textContent = `⚡ ${dt}ms`;
+      setStatus(`✅ Đã xuất ${currentFileName}.wav (${dt}ms)`);
+    } catch (e) {
+      setStatus("❌ Lỗi khi xuất file WAV.", true);
     }
-}
+    setTimeout(() => setProgress(null), 500);
+    enableControls(true);
+  });
 
-function die() {
-    if (gameState !== 'PLAYING') return;
-    gameState = 'DEAD';
-    screenShake = 15;
-    sound.playCrash();
-    const allSkins = getAllSkins();
-    const skin = allSkins[selectedSkinIndex] || allSkins[0];
-    createExplosion(player.x + player.size / 2, player.y + player.size / 2, skin.body || skin.scale || '#00f3ff');
+  function fastBufferToWav(buffer) {
+    const numChannels = buffer.numberOfChannels;
+    const sampleRate = buffer.sampleRate;
+    const len = buffer.length;
+    const dataBytes = len * numChannels * 2;
+    const arrayBuffer = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(arrayBuffer);
 
-    setTimeout(() => {
-        if (gameState === 'DEAD') {
-            attempts++;
-            respawn();
-        }
-    }, 550);
-}
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataBytes, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * numChannels * 2, true);
+    view.setUint16(32, numChannels * 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataBytes, true);
 
-function updateGhostPlayers(dt) {
-    if (!ghostPlayers.length) return;
-    const worldX = cameraX + player.x;
-
-    ghostPlayers.forEach(g => {
-        const gWorldX = worldX + g.offsetX;
-        let floorY = GROUND_Y;
-
-        for (let obs of obstacles) {
-            if (obs.type === 'block') {
-                if (gWorldX + TILE_SIZE * 0.5 > obs.x && gWorldX + TILE_SIZE * 0.5 < obs.x + obs.w) {
-                    if (obs.y < floorY && g.y + TILE_SIZE <= obs.y + 24) {
-                        floorY = obs.y;
-                    }
-                }
-                if (gWorldX + TILE_SIZE > obs.x && gWorldX < obs.x + obs.w) {
-                    if (g.y + TILE_SIZE > obs.y && g.y < obs.y + obs.h && g.onGround) {
-                        g.vy = JUMP_FORCE;
-                        g.onGround = false;
-                    }
-                }
-            } else if (obs.type === 'spike') {
-                if (Math.abs((obs.x + obs.w * 0.5) - (gWorldX + TILE_SIZE * 0.5)) < 68 && g.onGround) {
-                    g.vy = JUMP_FORCE;
-                    g.onGround = false;
-                }
-            }
-        }
-
-        g.vy += GRAVITY * dt;
-        g.y += g.vy * dt;
-        g.onGround = false;
-
-        if (g.y + TILE_SIZE >= floorY) {
-            g.y = floorY - TILE_SIZE;
-            g.vy = 0;
-            g.onGround = true;
-            g.rot = Math.round(g.rot / 90) * 90;
-        } else {
-            g.rot += 390 * dt;
-        }
-    });
-}
-
-function update(dt) {
-    if (gameState === 'PAUSED' || gameState === 'LOBBY' || gameState === 'DEVICE_SELECT') return;
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        p.alpha -= dt * 2.2;
-        if (p.alpha <= 0) particles.splice(i, 1);
-    }
-
-    if (screenShake > 0) screenShake -= dt * 40;
-
-    if (gameState !== 'PLAYING') return;
-
-    const allSkins = getAllSkins();
-    const currentSkin = allSkins[selectedSkinIndex] || allSkins[0];
-    const chaseBoost = currentTerrainType === 'MONSTER_CHASE' ? 65 : 0;
-    const currentSpeed = DIFFICULTIES[selectedDifficulty].speed + chaseBoost;
-
-    cameraX += currentSpeed * dt;
-
-    const finishX = finishGridX * TILE_SIZE;
-    const progress = Math.min(100, Math.max(0, (cameraX / finishX) * 100));
-    document.getElementById('progress-bar').style.width = `${progress}%`;
-
-    if (jumpBufferTimer > 0) jumpBufferTimer -= dt;
-    const wantJump = currentPlatform === 'windows' ? isHoldingJump : (isHoldingJump || jumpBufferTimer > 0);
-    if (wantJump && player.onGround) {
-        player.vy = JUMP_FORCE;
-        player.onGround = false;
-        jumpBufferTimer = 0;
-        sound.playJump();
-    }
-    player.vy += GRAVITY * dt;
-    player.y += player.vy * dt;
-
-    if (currentSkin.shape === 'dragon' || currentTerrainType === 'MONSTER_CHASE') {
-        player.rotation = !player.onGround ? Math.max(-22, Math.min(22, (player.vy / JUMP_FORCE) * -20)) : 0;
+    const pcm = new Int16Array(arrayBuffer, 44);
+    if (numChannels === 2) {
+      const L = buffer.getChannelData(0);
+      const R = buffer.getChannelData(1);
+      for (let i = 0, j = 0; i < len; i++, j += 2) {
+        let sL = L[i]; if (sL > 1) sL = 1; else if (sL < -1) sL = -1;
+        let sR = R[i]; if (sR > 1) sR = 1; else if (sR < -1) sR = -1;
+        pcm[j] = sL < 0 ? (sL * 32768) | 0 : (sL * 32767) | 0;
+        pcm[j + 1] = sR < 0 ? (sR * 32768) | 0 : (sR * 32767) | 0;
+      }
     } else {
-        if (!player.onGround) {
-            player.rotation += 410 * dt;
-        } else {
-            player.rotation = Math.round(player.rotation / 90) * 90;
+      const C = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        let s = C[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
+        pcm[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
+      }
+    }
+    return new Blob([arrayBuffer], { type: 'audio/wav' });
+  }
+
+  const workerScript = `
+    importScripts('https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js');
+    self.onmessage = function(e) {
+      const { leftBuf, rightBuf, sampleRate, numChannels, bitrate } = e.data;
+      const leftF = new Float32Array(leftBuf);
+      const rightF = rightBuf ? new Float32Array(rightBuf) : null;
+      const len = leftF.length;
+      const left16 = new Int16Array(len);
+      const right16 = rightF ? new Int16Array(len) : null;
+
+      for (let i = 0; i < len; i++) {
+        let s = leftF[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
+        left16[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
+      }
+      if (right16) {
+        for (let i = 0; i < len; i++) {
+          let s = rightF[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
+          right16[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
         }
-    }
+      }
 
-    player.trail.push({
-        x: cameraX + player.x,
-        y: player.y + player.size / 2,
-        rotation: player.rotation
-    });
-    if (player.trail.length > 14) player.trail.shift();
+      const encoder = new lamejs.Mp3Encoder(numChannels, sampleRate, bitrate);
+      const chunks = [];
+      const blockSize = 1152 * 16;
+      let lastReport = 0;
 
-    player.onGround = false;
-    if (player.y + player.size >= GROUND_Y) {
-        if (currentTerrainType === 'LAVA') {
-            die();
-            return;
+      for (let i = 0; i < len; i += blockSize) {
+        const lChunk = left16.subarray(i, i + blockSize);
+        const mp3buf = numChannels === 1
+          ? encoder.encodeBuffer(lChunk)
+          : encoder.encodeBuffer(lChunk, right16.subarray(i, i + blockSize));
+        if (mp3buf.length > 0) chunks.push(mp3buf);
+
+        const pct = Math.floor((i / len) * 100);
+        if (pct - lastReport >= 12) {
+          lastReport = pct;
+          self.postMessage({ type: 'progress', pct });
         }
-        player.y = GROUND_Y - player.size;
-        player.vy = 0;
-        player.onGround = true;
+      }
+      const endBuf = encoder.flush();
+      if (endBuf.length > 0) chunks.push(endBuf);
+      self.postMessage({ type: 'done', blob: new Blob(chunks, { type: 'audio/mp3' }) });
+    };
+  `;
+
+  let mp3WorkerUrl = null;
+  function getMp3Worker() {
+    if (!mp3WorkerUrl) {
+      mp3WorkerUrl = URL.createObjectURL(new Blob([workerScript], { type: 'application/javascript' }));
     }
+    return new Worker(mp3WorkerUrl);
+  }
 
-    const pLeft = cameraX + player.x + 8;
-    const pRight = cameraX + player.x + player.size - 8;
-    const pTop = player.y + 8;
-    const pBottom = player.y + player.size - 6;
+  exportMp3Btn.addEventListener('click', async () => {
+    if (!audioBuffer) return;
+    const t0 = performance.now();
+    enableControls(false);
+    setProgress(12);
+    setStatus("⚡ Đang nén MP3 siêu tốc...");
 
-    for (let obs of obstacles) {
-        if (obs.x + obs.w < cameraX - 80 || obs.x > cameraX + GAME_WIDTH + 80) continue;
+    try {
+      const rendered = await renderProcessedBuffer();
+      const numChannels = Math.min(2, rendered.numberOfChannels);
+      const leftCopy = rendered.getChannelData(0).slice().buffer;
+      const rightCopy = numChannels > 1 ? rendered.getChannelData(1).slice().buffer : null;
+      const transfers = rightCopy ? [leftCopy, rightCopy] : [leftCopy];
 
-        if (obs.type === 'checkpoint') {
-            if (!obs.activated && pRight > obs.x && pLeft < obs.x + obs.w) {
-                obs.activated = true;
-                ensureSafeSpawnBlockAt(obs.x);
-                activeCheckpoint = {
-                    cameraX: obs.x - player.x,
-                    y: Math.min(GROUND_Y - player.size, player.y),
-                    vy: 0,
-                    rotation: (currentSkin.shape === 'dragon' || currentTerrainType === 'MONSTER_CHASE') ? 0 : Math.round(player.rotation / 90) * 90,
-                    mode: player.mode,
-                    onGround: true
-                };
-                sound.playCheckpoint();
-                createExplosion(player.x + player.size / 2, player.y + player.size / 2, '#00ff66');
-                showToast('🚩 ĐÃ LƯU ĐIỂM TẠI TRẠM CỜ!');
-            }
-        } else if (obs.type === 'spike') {
-            const sLeft = obs.x + 15;
-            const sRight = obs.x + obs.w - 15;
-            const sTop = obs.y + 16;
-            const sBottom = obs.y + obs.h - 4;
-
-            if (pRight > sLeft && pLeft < sRight && pBottom > sTop && pTop < sBottom) {
-                die();
-                return;
-            }
-        } else if (obs.type === 'block') {
-            const bLeft = obs.x;
-            const bRight = obs.x + obs.w;
-            const bTop = obs.y;
-            const bBottom = obs.y + obs.h;
-
-            if (cameraX + player.x + player.size > bLeft && cameraX + player.x < bRight &&
-                player.y + player.size > bTop && player.y < bBottom) {
-
-                const prevBottom = (player.y - player.vy * dt) + player.size;
-                if (prevBottom <= bTop + 18 && player.vy >= 0) {
-                    player.y = bTop - player.size;
-                    player.vy = 0;
-                    player.onGround = true;
-                } else {
-                    die();
-                    return;
-                }
-            }
-        } else if (obs.type === 'pad') {
-            if (!obs.triggered && pRight > obs.x && pLeft < obs.x + obs.w && pBottom >= obs.y) {
-                obs.triggered = true;
-                player.vy = JUMP_FORCE * 1.38;
-                player.onGround = false;
-                sound.playJump();
-                createExplosion(player.x + player.size / 2, player.y + player.size, '#ffea00');
-            }
-        } else if (obs.type === 'finish') {
-            if (cameraX + player.x >= obs.x) {
-                advanceToNextMap();
-                return;
-            }
+      const worker = getMp3Worker();
+      worker.onmessage = (e) => {
+        if (e.data.type === 'progress') {
+          setProgress(15 + e.data.pct * 0.85);
+        } else if (e.data.type === 'done') {
+          setProgress(100);
+          triggerDownload(e.data.blob, `${currentFileName}.mp3`);
+          const dt = (performance.now() - t0).toFixed(0);
+          perfBadge.textContent = `⚡ ${dt}ms`;
+          setStatus(`✅ Đã xuất ${currentFileName}.mp3 (${dt}ms)`);
+          worker.terminate();
+          setTimeout(() => setProgress(null), 500);
+          enableControls(true);
         }
+      };
+      worker.onerror = () => {
+        setStatus("❌ Lỗi nén MP3 (kiểm tra mạng) — hãy bấm Xuất WAV!", true);
+        worker.terminate();
+        setProgress(null);
+        enableControls(true);
+      };
+      worker.postMessage({
+        leftBuf: leftCopy,
+        rightBuf: rightCopy,
+        sampleRate: rendered.sampleRate,
+        numChannels,
+        bitrate: 192
+      }, transfers);
+    } catch (e) {
+      setStatus("❌ Lỗi khi xuất MP3: " + e.message, true);
+      setProgress(null);
+      enableControls(true);
     }
+  });
 
-    updateGhostPlayers(dt);
-}
-
-/**
- * VẼ MÀN HÌNH
- */
-function drawCheckpointStation(x, bottomY, height, isActivated) {
-    ctx.save();
-    const color = isActivated ? '#00ff66' : '#00f3ff';
-    const grad = ctx.createLinearGradient(x, bottomY - height, x, bottomY);
-    grad.addColorStop(0, 'rgba(0, 255, 102, 0)');
-    grad.addColorStop(1, isActivated ? 'rgba(0, 255, 102, 0.25)' : 'rgba(0, 243, 255, 0.15)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(x - 15, bottomY - height, 30, height);
-
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 4;
-    ctx.shadowBlur = isActivated ? 22 : 12;
-    ctx.shadowColor = color;
-    ctx.beginPath();
-    ctx.moveTo(x, bottomY);
-    ctx.lineTo(x, bottomY - height);
-    ctx.stroke();
-
-    const wave = Math.sin(performance.now() / 150) * 4;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(x, bottomY - height);
-    ctx.lineTo(x + 38, bottomY - height + 14 + wave);
-    ctx.lineTo(x, bottomY - height + 28);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-}
-
-function drawChasingMonster(nowSec) {
-    if (currentTerrainType !== 'MONSTER_CHASE') return;
-    ctx.save();
-    const bob = Math.sin(nowSec * 12) * 14;
-    const mx = 65 + bob * 0.4;
-    const my = player.y - 25 + bob;
-
-    ctx.shadowBlur = 28;
-    ctx.shadowColor = '#ff0044';
-
-    ctx.fillStyle = '#26040e';
-    ctx.strokeStyle = '#ff1744';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.ellipse(mx, my + 25, 58, 72, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#ff5252';
-    ctx.beginPath();
-    ctx.moveTo(mx + 15, my - 40);
-    ctx.lineTo(mx + 42, my - 68);
-    ctx.lineTo(mx + 34, my - 30);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = '#ffeb3b';
-    ctx.beginPath();
-    ctx.arc(mx + 32, my + 6, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#d50000';
-    ctx.beginPath();
-    ctx.arc(mx + 35, my + 6, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = '#ffffff';
-    for (let i = 0; i < 4; i++) {
-        const sy = my + 24 + i * 11;
-        ctx.beginPath();
-        ctx.moveTo(mx + 50, sy);
-        ctx.lineTo(mx + 64, sy + 5);
-        ctx.lineTo(mx + 50, sy + 10);
-        ctx.closePath();
-        ctx.fill();
-    }
-
-    ctx.restore();
-}
-
-function draw() {
-    if (gameState === 'LOBBY' || gameState === 'DEVICE_SELECT') return;
-
-    const nowSec = performance.now() / 1000;
-    ctx.save();
-
-    if (screenShake > 0) {
-        const dx = (Math.random() - 0.5) * screenShake;
-        const dy = (Math.random() - 0.5) * screenShake;
-        ctx.translate(dx, dy);
-    }
-
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
-    bgGrad.addColorStop(0, `hsl(${bgHue}, 70%, 9%)`);
-    bgGrad.addColorStop(1, `hsl(${(bgHue + 40) % 360}, 80%, 17%)`);
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
-
-    if (currentTerrainType === 'MOUNTAIN') {
-        ctx.save();
-        ctx.fillStyle = 'rgba(45, 95, 145, 0.28)';
-        const mOff = -(cameraX * 0.2) % 320;
-        for (let x = mOff - 320; x < GAME_WIDTH + 320; x += 320) {
-            ctx.beginPath();
-            ctx.moveTo(x, GROUND_Y);
-            ctx.lineTo(x + 160, 210);
-            ctx.lineTo(x + 320, GROUND_Y);
-            ctx.closePath();
-            ctx.fill();
-        }
-        ctx.restore();
-    }
-
-    ctx.strokeStyle = `hsla(${bgHue}, 100%, 60%, 0.08)`;
-    ctx.lineWidth = 2;
-    const gridOffset = -(cameraX * 0.3) % 100;
-    for (let x = gridOffset; x < GAME_WIDTH; x += 100) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, GROUND_Y);
-        ctx.stroke();
-    }
-
-    if (currentTerrainType === 'LAVA') {
-        const lavaGrad = ctx.createLinearGradient(0, GROUND_Y, 0, GAME_HEIGHT);
-        lavaGrad.addColorStop(0, '#ff5500');
-        lavaGrad.addColorStop(0.35, '#ff1744');
-        lavaGrad.addColorStop(1, '#3d0008');
-        ctx.fillStyle = lavaGrad;
-        ctx.fillRect(0, GROUND_Y, GAME_WIDTH, GAME_HEIGHT - GROUND_Y);
-
-        ctx.strokeStyle = '#ffea00';
-        ctx.lineWidth = 4;
-        ctx.shadowBlur = 20;
-        ctx.shadowColor = '#ff5500';
-        ctx.beginPath();
-        for (let x = 0; x <= GAME_WIDTH; x += 20) {
-            const wy = GROUND_Y + Math.sin((x + cameraX) * 0.05 + nowSec * 8) * 5;
-            if (x === 0) ctx.moveTo(x, wy);
-            else ctx.lineTo(x, wy);
-        }
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-    } else {
-        ctx.fillStyle = `hsl(${bgHue}, 80%, 7%)`;
-        ctx.fillRect(0, GROUND_Y, GAME_WIDTH, GAME_HEIGHT - GROUND_Y);
-
-        ctx.strokeStyle = '#00f3ff';
-        ctx.lineWidth = 4;
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = '#00f3ff';
-        ctx.beginPath();
-        ctx.moveTo(0, GROUND_Y);
-        ctx.lineTo(GAME_WIDTH, GROUND_Y);
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-    }
-
-    for (let obs of obstacles) {
-        const screenX = obs.x - cameraX;
-        if (screenX + obs.w < -60 || screenX > GAME_WIDTH + 60) continue;
-
-        if (obs.type === 'checkpoint') {
-            drawCheckpointStation(screenX + 15, obs.y + obs.h, obs.h, obs.activated);
-        } else if (obs.type === 'spike') {
-            ctx.save();
-            ctx.fillStyle = '#0a0a16';
-            ctx.strokeStyle = '#ff0055';
-            ctx.lineWidth = 3;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = '#ff0055';
-            ctx.beginPath();
-            ctx.moveTo(screenX, obs.y + obs.h);
-            ctx.lineTo(screenX + obs.w / 2, obs.y);
-            ctx.lineTo(screenX + obs.w, obs.y + obs.h);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.restore();
-        } else if (obs.type === 'block') {
-            ctx.save();
-            ctx.fillStyle = currentTerrainType === 'MOUNTAIN' ? '#1e293b' : '#11162b';
-            ctx.strokeStyle = currentTerrainType === 'LAVA' ? '#ff9100' : '#00f3ff';
-            ctx.lineWidth = 3;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = ctx.strokeStyle;
-            ctx.fillRect(screenX, obs.y, obs.w, obs.h);
-            ctx.strokeRect(screenX, obs.y, obs.w, obs.h);
-            ctx.restore();
-        } else if (obs.type === 'pad') {
-            ctx.save();
-            ctx.fillStyle = '#ffea00';
-            ctx.shadowBlur = 20;
-            ctx.shadowColor = '#ffea00';
-            ctx.beginPath();
-            ctx.arc(screenX + obs.w / 2, obs.y + obs.h, obs.w / 2, Math.PI, 0);
-            ctx.fill();
-            ctx.restore();
-        } else if (obs.type === 'finish') {
-            ctx.save();
-            const fGrad = ctx.createLinearGradient(screenX, 0, screenX + obs.w, 0);
-            fGrad.addColorStop(0, 'rgba(0, 255, 102, 0.1)');
-            fGrad.addColorStop(0.5, 'rgba(0, 255, 102, 0.5)');
-            fGrad.addColorStop(1, 'rgba(0, 255, 102, 0.1)');
-            ctx.fillStyle = fGrad;
-            ctx.fillRect(screenX, 0, obs.w, GROUND_Y);
-
-            ctx.strokeStyle = '#00ff66';
-            ctx.lineWidth = 4;
-            ctx.shadowBlur = 20;
-            ctx.shadowColor = '#00ff66';
-            ctx.strokeRect(screenX, 0, obs.w, GROUND_Y);
-
-            ctx.fillStyle = '#fff';
-            ctx.font = 'bold 18px Orbitron';
-            ctx.translate(screenX + obs.w / 2 + 6, GROUND_Y / 2);
-            ctx.rotate(-Math.PI / 2);
-            ctx.textAlign = 'center';
-            ctx.fillText(`NEXT: MAP ${currentMap + 1}`, 0, 0);
-            ctx.restore();
-        }
-    }
-
-    const allSkins = getAllSkins();
-    const currentSkin = allSkins[selectedSkinIndex] || allSkins[0];
-
-    if ((gameState === 'PLAYING' || gameState === 'PAUSED') && ghostPlayers.length) {
-        ghostPlayers.forEach(g => {
-            const gx = player.x + g.offsetX;
-            if (gx < -60) return;
-            const gSkin = BASE_SKINS[g.skinIdx] || BASE_SKINS[0];
-            ctx.save();
-            ctx.globalAlpha = 0.68;
-            ctx.translate(gx + player.size / 2, g.y + player.size / 2);
-            ctx.rotate((g.rot * Math.PI) / 180);
-            drawPlayerAvatar(ctx, 0, 0, player.size * 0.9, gSkin, 'none', 'none', g.auraId, nowSec, false);
-            ctx.restore();
-
-            ctx.save();
-            ctx.fillStyle = '#9beeff';
-            ctx.font = 'bold 11px Orbitron';
-            ctx.textAlign = 'center';
-            ctx.fillText(g.name, gx + player.size / 2, g.y - 10);
-            ctx.restore();
-        });
-    }
-
-    if (gameState === 'PLAYING' || gameState === 'PAUSED') {
-        drawChasingMonster(nowSec);
-    }
-
-    if (gameState === 'PLAYING' || gameState === 'PAUSED') {
-        for (let i = 0; i < player.trail.length; i += 2) {
-            const t = player.trail[i];
-            const tx = t.x - cameraX;
-            const ratio = i / player.trail.length;
-            ctx.save();
-            ctx.globalAlpha = ratio * 0.25;
-            ctx.translate(tx + player.size / 2, t.y);
-            ctx.rotate((t.rotation * Math.PI) / 180);
-            ctx.fillStyle = currentSkin.body || currentSkin.scale || '#00f3ff';
-            ctx.fillRect(-player.size / 2, -player.size / 2, player.size, player.size);
-            ctx.restore();
-        }
-    }
-
-    if (gameState === 'PLAYING' || gameState === 'PAUSED') {
-        const centerX = player.x + player.size / 2;
-        const centerY = player.y + player.size / 2;
-        const ridingPhoenix = currentTerrainType === 'MONSTER_CHASE';
-
-        ctx.save();
-        ctx.translate(centerX, centerY);
-        ctx.rotate((player.rotation * Math.PI) / 180);
-
-        if (player.mode === 'CUBE') {
-            ctx.shadowBlur = 15;
-            ctx.shadowColor = currentSkin.body || currentSkin.scale || '#00f3ff';
-            drawPlayerAvatar(ctx, 0, 0, player.size, currentSkin, selectedMaskId, selectedGearId, selectedAuraId, nowSec, ridingPhoenix);
-        } else {
-            drawCustomShipVehicle(ctx, selectedShipId, currentSkin, selectedMaskId, selectedGearId, selectedAuraId, nowSec);
-        }
-        ctx.restore();
-    }
-
-    for (let p of particles) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
-        ctx.restore();
-    }
-
-    ctx.restore();
-}
-
-let lastTime = performance.now();
-function gameLoop(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    update(dt);
-    draw();
-
-    requestAnimationFrame(gameLoop);
-}
-
-requestAnimationFrame(gameLoop);
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
 </script>
 </body>
 </html>
