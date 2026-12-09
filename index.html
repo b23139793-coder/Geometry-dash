@@ -1,903 +1,320 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>witersa bút nhạc cực đại - VIP Audio Booster</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WITERSA | Profile</title>
+
 <style>
-  :root {
-    --bg: #05060b;
-    --panel: rgba(12, 15, 26, 0.9);
-    --cyan: #00f5ff;
-    --purple: #b829ff;
-    --orange: #ff8c00;
-    --pink: #ff1e7a;
-    --green: #00ff9d;
-    --text: #f1f5f9;
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  }
-  html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    background:
-      radial-gradient(circle at 12% 10%, rgba(184, 41, 255, 0.22), transparent 40%),
-      radial-gradient(circle at 88% 15%, rgba(0, 245, 255, 0.20), transparent 42%),
-      radial-gradient(circle at 50% 95%, rgba(255, 140, 0, 0.16), transparent 48%),
-      var(--bg);
-    color: var(--text);
-    min-height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px;
-  }
+*{box-sizing:border-box}
+body{
+ margin:0;padding:15px;min-height:100vh;
+ background:#080810;color:white;
+ font-family:Arial,sans-serif;
+ display:flex;justify-content:center;
+}
+.container{width:100%;max-width:850px}
+.brand{text-align:center;margin-bottom:22px}
+.brand h1{font-size:32px;letter-spacing:7px;margin:0}
+.brand span{color:#a56aff}
+.card{
+ background:#10101a;
+ border:0;border-radius:18px;
+ overflow:hidden;box-shadow:none;
+}
+.banner{
+ height:190px;
+ background:url("https://cdn.discordapp.com/attachments/1576906637858443424/1580050182001926289/app-sunnybakhi-banner1-1.gif?ex=6b1a0fe7&is=6b18be67&hm=9375f301440dc682436df26c3beee29b87038daa585fa87983b878ddc59a8d5c") center/cover no-repeat;
+}
+.profile{padding:0 25px 25px}
 
-  .rgb-frame {
-    width: 100%;
-    max-width: 680px;
-    border-radius: 16px;
-    padding: 2px;
-    background: linear-gradient(125deg, #00f5ff, #b829ff, #ff1e7a, #ff8c00, #00ff9d, #00f5ff);
-    background-size: 300% 300%;
-    animation: rgbFlow 7s ease infinite;
-    box-shadow: 0 0 28px rgba(0, 245, 255, 0.2), 0 0 40px rgba(184, 41, 255, 0.16);
-    overflow: hidden;
-  }
-  @keyframes rgbFlow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
+/* AVATAR */
+.avatar-area{
+ width:120px;height:120px;
+ position:relative;margin-top:-55px;
+}
+.avatar{
+ position:absolute;width:74px;height:74px;
+ border-radius:50%;object-fit:cover;
+ background:#252034;top:23px;left:23px;
+}
+.decoration{
+ position:absolute;width:120px;height:120px;
+ object-fit:contain;top:0;left:0;
+ pointer-events:none;
+}
 
-  .container {
-    width: 100%;
-    background: var(--panel);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 14px;
-    padding: 12px;
-    overflow: hidden;
-  }
+.name{font-size:28px;font-weight:900;margin-top:12px}
+.username{color:#999;margin-top:5px}
+.badge{
+ display:inline-block;background:#34204f;
+ color:#d5b8ff;padding:8px 14px;
+ border-radius:20px;font-size:11px;margin-top:13px;
+}
+.status{color:#57e5a1;font-size:12px;margin-top:13px}
 
-  .top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 8px;
-    min-width: 0;
-  }
-  h1 {
-    font-size: clamp(0.95rem, 3.8vw, 1.2rem);
-    font-weight: 900;
-    letter-spacing: 0.4px;
-    background: linear-gradient(90deg, #ffffff, var(--cyan), var(--green));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    min-width: 0;
-  }
-  #perfBadge {
-    font-size: 0.7rem;
-    color: #fff;
-    font-family: monospace;
-    font-weight: 800;
-    background: rgba(0, 245, 255, 0.16);
-    border: 1px solid rgba(0, 245, 255, 0.45);
-    padding: 3px 8px;
-    border-radius: 999px;
-    flex-shrink: 0;
-  }
+/* MUSIC PLAYER */
+.music-player{
+ margin-top:20px;padding:16px;
+ background:#171522;border-radius:13px;
+}
+.music-heading{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:14px;
+}
+.music-icon{
+ width:45px;height:45px;flex-shrink:0;
+ border-radius:50%;background:#6535a0;
+ display:flex;align-items:center;
+ justify-content:center;font-size:24px;
+}
+.music-info{display:flex;flex-direction:column;gap:5px}
+.music-info b{color:#d5b8ff;font-size:14px}
+.music-info span{color:#888;font-size:10px}
+.music-player audio{
+ display:block;width:100%;height:42px;
+}
+.music-label{
+ color:#82718f;font-size:10px;
+ letter-spacing:2px;margin-bottom:10px;
+}
 
-  .input-zone {
-    width: 100%;
-    border: 1.5px dashed rgba(0, 245, 255, 0.5);
-    border-radius: 12px;
-    padding: 12px 10px;
-    text-align: center;
-    background: linear-gradient(135deg, rgba(0, 245, 255, 0.07), rgba(184, 41, 255, 0.09));
-    transition: 0.18s;
-    cursor: pointer;
-    margin-bottom: 8px;
-  }
-  .input-zone:hover, .input-zone.dragover {
-    border-color: var(--green);
-    background: rgba(0, 255, 157, 0.14);
-  }
-  .input-zone p {
-    font-size: 0.85rem;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .input-zone small {
-    display: block;
-    font-size: 0.7rem;
-    color: #94a3b8;
-    margin-top: 2px;
-  }
+/* TABS */
+.tabs{
+ display:flex;gap:8px;margin-top:25px;
+ padding:6px;background:#171522;
+ border-radius:12px;
+}
+.tab{
+ flex:1;padding:14px 7px;
+ background:transparent;color:#999;
+ border:0;border-radius:8px;
+ font-size:12px;font-weight:bold;
+ cursor:pointer;
+}
+.tab.active{background:#6535a0;color:white}
+.tab-content{display:none;margin-top:18px}
+.tab-content.active{display:block}
 
-  .url-box {
-    display: flex;
-    width: 100%;
-    gap: 6px;
-    margin-bottom: 8px;
-    min-width: 0;
-  }
-  .url-box input[type="text"] {
-    flex: 1;
-    min-width: 0;
-    width: 100%;
-    background: rgba(8, 10, 18, 0.95);
-    border: 1px solid rgba(0, 245, 255, 0.35);
-    border-radius: 9px;
-    padding: 9px 10px;
-    color: #fff;
-    outline: none;
-    font-size: 0.82rem;
-  }
-  .url-box input[type="text"]:focus {
-    border-color: var(--cyan);
-  }
-  .url-box button {
-    flex-shrink: 0;
-    background: linear-gradient(135deg, var(--cyan), #0077ff);
-    color: #030712;
-    font-weight: 800;
-    border: none;
-    border-radius: 9px;
-    padding: 9px 12px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
+/* SECTIONS */
+.section{
+ padding:18px;background:#171522;
+ border:0;border-radius:12px;
+}
+.section h3{
+ margin:0 0 15px;color:#bd8aff;
+ font-size:13px;letter-spacing:2px;
+}
+table{width:100%;border-collapse:collapse}
+td{
+ padding:13px 4px;
+ border-bottom:1px solid #30283c;
+ font-size:13px;
+}
+td:first-child{color:#999}
+td:last-child{text-align:right;font-weight:bold}
+.about{
+ font-size:15px;color:#d4c4e9;line-height:1.9;
+}
 
-  .status {
-    width: 100%;
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: var(--green);
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 8px;
-    padding: 5px 9px;
-    margin-bottom: 8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+/* BUTTONS */
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{
+ display:inline-flex;align-items:center;
+ justify-content:center;
+ background:#302044;color:white;
+ text-decoration:none;padding:13px 17px;
+ border-radius:9px;font-size:12px;
+ font-weight:bold;transition:.2s;
+}
+.social a:hover{background:#7543aa;transform:translateY(-2px)}
+.discord-btn{background:#5865F2!important}
+.addbot1{background:#7739bb!important}
+.addbot2{background:#35265c!important}
 
-  .progress-wrap {
-    width: 100%;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 99px;
-    overflow: hidden;
-    margin-bottom: 8px;
-    display: none;
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--cyan), var(--purple), var(--orange));
-    transition: width 0.08s linear;
-  }
+/* ACCOUNT / BOT */
+.image-panel{
+ padding:15px;background:#171522;
+ border:0;border-radius:12px;
+}
+.image-panel h3{
+ color:#bd8aff;font-size:14px;
+ letter-spacing:2px;margin:0 0 15px;
+}
+.panel-image{
+ width:100%;height:auto;
+ display:block;border:0;border-radius:9px;
+}
+.image-label{
+ color:#999;text-align:center;
+ font-size:12px;margin-top:13px;
+}
+.footer{
+ text-align:center;padding:25px;
+ color:#82718f;font-size:11px;
+ letter-spacing:2px;
+}
 
-  canvas {
-    width: 100%;
-    height: 48px;
-    background: rgba(5, 7, 13, 0.95);
-    border-radius: 10px;
-    border: 1px solid rgba(184, 41, 255, 0.3);
-    margin-bottom: 8px;
-    display: block;
-  }
-
-  .controls {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    margin-bottom: 8px;
-  }
-  @media (max-width: 500px) {
-    .controls { grid-template-columns: minmax(0, 1fr); }
-  }
-  .control-card {
-    width: 100%;
-    min-width: 0;
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(0, 245, 255, 0.25);
-    border-radius: 10px;
-    padding: 8px 10px;
-  }
-  .control-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.76rem;
-    margin-bottom: 5px;
-    font-weight: 700;
-    min-width: 0;
-  }
-  .control-header span:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .val-tag {
-    color: var(--cyan);
-    font-family: monospace;
-    font-size: 0.75rem;
-    font-weight: 800;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 1px 6px;
-    border-radius: 5px;
-    flex-shrink: 0;
-  }
-  input[type="range"] {
-    width: 100%;
-    height: 18px;
-    accent-color: var(--cyan);
-    cursor: pointer;
-    display: block;
-  }
-  #bassSlider { accent-color: var(--orange); }
-
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    background: rgba(255, 0, 127, 0.09);
-    border: 1px solid rgba(255, 0, 127, 0.35);
-    padding: 9px 11px;
-    border-radius: 10px;
-    margin-bottom: 9px;
-    min-width: 0;
-  }
-  .toggle-text {
-    min-width: 0;
-    flex: 1;
-  }
-  .toggle-text strong {
-    display: block;
-    font-size: 0.79rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .toggle-text small {
-    display: block;
-    font-size: 0.69rem;
-    color: #cbd5e1;
-    line-height: 1.25;
-  }
-  .toggle-row input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    accent-color: var(--pink);
-    cursor: pointer;
-  }
-
-  .actions {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-    width: 100%;
-  }
-  @media (max-width: 460px) {
-    .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .actions button {
-    width: 100%;
-    min-width: 0;
-    background: linear-gradient(135deg, var(--cyan), #0077ff);
-    color: #030712;
-    font-weight: 800;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 6px;
-    cursor: pointer;
-    transition: 0.15s;
-    font-size: 0.78rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .actions button:active:not(:disabled) { transform: scale(0.96); }
-  .actions button:disabled { opacity: 0.38; cursor: not-allowed; }
-  .btn-pink { background: linear-gradient(135deg, var(--pink), var(--purple)) !important; color: #fff !important; }
-  .btn-green { background: linear-gradient(135deg, var(--green), #00b359) !important; color: #030712 !important; }
-  .btn-orange { background: linear-gradient(135deg, var(--orange), #ff2a55) !important; color: #fff !important; }
+@media(max-width:600px){
+ body{padding:10px}
+ .banner{height:145px}
+ .profile{padding:0 15px 20px}
+ .tab{font-size:11px;padding:13px 4px}
+}
 </style>
 </head>
+
 <body>
+<div class="container">
 
-<div class="rgb-frame">
-  <div class="container">
-    <div class="top-header">
-      <h1>witersa bút nhạc cực đại</h1>
-      <span id="perfBadge">v5</span>
-    </div>
+<div class="brand">
+<h1>WITER<span>SA</span></h1>
+</div>
 
-    <div class="input-zone" id="dropZone">
-      <p id="fileZoneLabel">📂 <strong>Kéo thả file nhạc vào đây</strong> hoặc chạm để chọn</p>
-      <small>Hỗ trợ MP3, WAV, M4A, OGG, FLAC hoặc Ctrl+V</small>
-      <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;">
-    </div>
+<div class="card">
 
-    <div class="url-box">
-      <input type="text" id="urlInput" placeholder="Dán link nhạc trực tiếp (.mp3, .wav...)">
-      <button id="loadUrlBtn" type="button">Tải Link</button>
-    </div>
+<!-- BANNER -->
+<div class="banner"></div>
 
-    <div class="status" id="statusText">Chưa có file nhạc nào được nạp.</div>
+<div class="profile">
 
-    <div class="progress-wrap" id="progressWrap">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+<!-- AVATAR -->
+<div class="avatar-area">
+<img class="avatar"
+src="https://cdn.discordapp.com/embed/avatars/0.png"
+alt="WITERSA Avatar">
 
-    <canvas id="visualizer"></canvas>
+<img class="decoration"
+src="https://cdn.discordapp.com/attachments/1576906637858443424/1580050616238215188/discord_avatar_decoration_animated_1796781086622.gif?ex=6b1a104e&is=6b18bece&hm=07cfddfc8e2245d28e075fc578307d217ab68a123c0174896d6662342f8ec166"
+alt="Avatar Decoration">
+</div>
 
-    <div class="controls">
-      <div class="control-card">
-        <div class="control-header">
-          <span>🔊 bút cực mạnh (Boost)</span>
-          <span class="val-tag" id="gainVal">1000% (+20.0 dB)</span>
-        </div>
-        <input type="range" id="gainSlider" min="100" max="65000000000" value="65000000000" step="50">
-      </div>
+<div class="name">WITERSA</div>
+<div class="username">@witersa</div>
+<div class="badge">✦ DISCORD USER</div>
+<div class="status">● ONLINE</div>
 
-      <div class="control-card" style="border-color: rgba(255, 140, 0, 0.3);">
-        <div class="control-header">
-          <span>💣 Bass Boost (85Hz)</span>
-          <span class="val-tag" id="bassVal" style="color: var(--orange);">+8 dB</span>
-        </div>
-        <input type="range" id="bassSlider" min="0" max="24" value="8" step="1">
-      </div>
-    </div>
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+ <div class="music-label">♫ NOW PLAYING</div>
 
-    <div class="toggle-row">
-      <div class="toggle-text">
-        <strong>🛡️ Chống rè / Chống vỡ tiếng (Hard Limiter)</strong>
-        <small>Tắt nếu muốn âm thanh vỡ cực đại (Ear-rape / Cực gắt)</small>
-      </div>
-      <input type="checkbox" id="limiterToggle" checked>
-    </div>
-
-    <div class="actions">
-      <button id="playBtn" type="button" disabled>▶️ Nghe thử</button>
-      <button id="stopBtn" type="button" class="btn-pink" disabled>⏹️ Dừng</button>
-      <button id="exportWavBtn" type="button" class="btn-green" disabled>⚡ Xuất WAV</button>
-      <button id="exportMp3Btn" type="button" class="btn-orange" disabled>🚀 Xuất MP3</button>
-    </div>
+ <div class="music-heading">
+  <div class="music-icon">♫</div>
+  <div class="music-info">
+   <b>LÝ NHÂN SẦU</b>
+   <span>WITERSA MUSIC PLAYER</span>
   </div>
+ </div>
+
+ <audio controls preload="metadata">
+  <source src="./l%C3%BD%20nh%C3%A2n%20s%E1%BA%A7u.mp3" type="audio/mpeg">
+  Trình duyệt không hỗ trợ phát MP3.
+ </audio>
+</div>
+
+<!-- NAVIGATION -->
+<div class="tabs">
+<button class="tab active" onclick="openTab('profile',this)">PROFILE</button>
+<button class="tab" onclick="openTab('account',this)">ACCOUNT</button>
+<button class="tab" onclick="openTab('bot',this)">BOT</button>
+</div>
+
+<!-- PROFILE -->
+<div class="tab-content active" id="profile">
+
+<div class="section">
+<h3>DISCORD INFORMATION</h3>
+<table>
+<tr><td>Display Name</td><td>WITERSA</td></tr>
+<tr><td>Username</td><td>witersa</td></tr>
+<tr><td>User ID</td><td>Chưa cập nhật</td></tr>
+<tr><td>Status</td><td style="color:#57e5a1">ONLINE</td></tr>
+<tr><td>Platform</td><td>Discord</td></tr>
+<tr><td>Category</td><td>Security</td></tr>
+</table>
+</div>
+
+<div class="section" style="margin-top:15px">
+<h3>ABOUT ME</h3>
+<div class="about">luv tuyết mai ♡</div>
+</div>
+
+<div class="section" style="margin-top:15px">
+<h3>SOCIAL LINKS</h3>
+<div class="social">
+<a class="discord-btn"
+href="https://discord.gg/RAyjCjWZs"
+target="_blank" rel="noopener noreferrer">
+DISCORD SERVER
+</a>
+</div>
+</div>
+
+<div class="section" style="margin-top:15px">
+<h3>ADD MY BOTS</h3>
+<div class="social">
+
+<a class="addbot1"
+href="https://discord.com/oauth2/authorize?client_id=1580022795528572990&permissions=8&integration_type=0&scope=bot"
+target="_blank" rel="noopener noreferrer">
++ ADD BOT 1
+</a>
+
+<a class="addbot2"
+href="https://discord.com/oauth2/authorize?client_id=1579819518874615891&permissions=8&integration_type=0&scope=bot"
+target="_blank" rel="noopener noreferrer">
++ ADD BOT 2
+</a>
+
+</div>
+</div>
+
+</div>
+
+<!-- ACCOUNT -->
+<div class="tab-content" id="account">
+<div class="image-panel">
+<h3>✦ WITERSA ACCOUNT</h3>
+<img class="panel-image"
+src="https://cdn.discordapp.com/attachments/1576906637858443424/1580052191874519121/Screenshot_2026-12-09-09-42-49-15_572064f74bd5f9fa804b05334aa4f912.png?ex=6b1a11c6&is=6b18c046&hm=6da6bd75f412880a2afa6ec8b0752e470945bdf6cbd0ba7d6fce932790427c43"
+alt="WITERSA Account">
+<div class="image-label">WITERSA ACCOUNT INFORMATION</div>
+</div>
+</div>
+
+<!-- BOT -->
+<div class="tab-content" id="bot">
+<div class="image-panel">
+<h3>✦ WITERSA BOT</h3>
+<img class="panel-image"
+src="https://cdn.discordapp.com/attachments/1576906637858443424/1580052231065968671/Screenshot_2026-12-09-09-42-15-12.png?ex=6b1a11cf&is=6b18c04f&hm=39beed4311248f440a5c8f20d40d1fe8481339d663deb0cc8264e5d2a9303ed9"
+alt="WITERSA Bot">
+<div class="image-label">WITERSA BOT INFORMATION</div>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+WITERSA © 2026 | ALL RIGHTS RESERVED
+</div>
+
+</div>
 </div>
 
 <script>
-  let audioCtx = null;
-  let audioBuffer = null;
-  let sourceNode = null;
-  let gainNode = null;
-  let bassNode = null;
-  let limiterNode = null;
-  let analyser = null;
-  let isPlaying = false;
-  let startTime = 0;
-  let pauseOffset = 0;
-  let currentFileName = "witersa_bút_nhạc_audio";
-
-  const dropZone = document.getElementById('dropZone');
-  const fileInput = document.getElementById('fileInput');
-  const fileZoneLabel = document.getElementById('fileZoneLabel');
-  const urlInput = document.getElementById('urlInput');
-  const loadUrlBtn = document.getElementById('loadUrlBtn');
-  const statusText = document.getElementById('statusText');
-  const perfBadge = document.getElementById('perfBadge');
-  const progressWrap = document.getElementById('progressWrap');
-  const progressFill = document.getElementById('progressFill');
-
-  const gainSlider = document.getElementById('gainSlider');
-  const gainVal = document.getElementById('gainVal');
-  const bassSlider = document.getElementById('bassSlider');
-  const bassVal = document.getElementById('bassVal');
-  const limiterToggle = document.getElementById('limiterToggle');
-
-  const playBtn = document.getElementById('playBtn');
-  const stopBtn = document.getElementById('stopBtn');
-  const exportWavBtn = document.getElementById('exportWavBtn');
-  const exportMp3Btn = document.getElementById('exportMp3Btn');
-  const canvas = document.getElementById('visualizer');
-  const ctx = canvas.getContext('2d');
-
-  function syncLabels() {
-    const g = gainSlider.value / 100;
-    const db = (20 * Math.log10(g)).toFixed(1);
-    gainVal.textContent = `${gainSlider.value}% (+${db} dB)`;
-    bassVal.textContent = `+${bassSlider.value} dB`;
-  }
-  syncLabels();
-
-  function initAudioContext() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-  }
-
-  function setStatus(msg, isErr = false) {
-    statusText.style.color = isErr ? '#ff4d79' : '#00ff9d';
-    statusText.textContent = msg;
-  }
-
-  function setProgress(pct) {
-    if (pct === null) {
-      progressWrap.style.display = 'none';
-      progressFill.style.width = '0%';
-    } else {
-      progressWrap.style.display = 'block';
-      progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    }
-  }
-
-  function enableControls(enable) {
-    playBtn.disabled = !enable;
-    stopBtn.disabled = !enable;
-    exportWavBtn.disabled = !enable;
-    exportMp3Btn.disabled = !enable;
-  }
-
-  function yieldFrame() {
-    return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
-  }
-
-  async function decodeArrayBuffer(arrayBuffer, name) {
-    const t0 = performance.now();
-    try {
-      initAudioContext();
-      stopAudio();
-      enableControls(false);
-      setStatus("⏳ Đang đọc & giải mã file nhạc...");
-      setProgress(25);
-      await yieldFrame();
-
-      const decoded = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
-      setProgress(85);
-      await yieldFrame();
-
-      audioBuffer = decoded;
-      const cleanName = name.replace(/\.[^/.]+$/, "");
-      currentFileName = `witersa_bút_nhạc_${cleanName}`;
-      fileZoneLabel.textContent = `🎵 ${name}`;
-      pauseOffset = 0;
-      setProgress(100);
-      enableControls(true);
-      perfBadge.textContent = `⚡ ${(performance.now() - t0).toFixed(0)}ms`;
-      setStatus(`✅ Đã nạp: ${name} (${audioBuffer.duration.toFixed(1)}s | ${audioBuffer.sampleRate}Hz)`);
-      setTimeout(() => setProgress(null), 400);
-    } catch (e) {
-      setProgress(null);
-      enableControls(Boolean(audioBuffer));
-      setStatus("❌ Lỗi giải mã file âm thanh! Hãy kiểm tra định dạng.", true);
-    }
-  }
-
-  // Mở hộp thoại file an toàn, không gọi initAudioContext chặn UI trước khi mở file picker
-  dropZone.addEventListener('click', (e) => {
-    e.preventDefault();
-    fileInput.value = '';
-    if (typeof fileInput.showPicker === 'function') {
-      try {
-        fileInput.showPicker();
-        return;
-      } catch (_) {}
-    }
-    fileInput.click();
-  });
-
-  fileInput.addEventListener('change', (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (file) {
-      loadFile(file);
-    }
-    e.target.value = '';
-  });
-
-  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
-  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-  dropZone.addEventListener('drop', e => {
-    e.preventDefault();
-    dropZone.classList.remove('dragover');
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-      loadFile(e.dataTransfer.files[0]);
-    }
-  });
-
-  window.addEventListener('paste', e => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (let item of items) {
-      if (item.kind === 'file') {
-        const file = item.getAsFile();
-        if (file) { loadFile(file); return; }
-      }
-    }
-    const text = e.clipboardData.getData('text');
-    if (text && text.startsWith('http')) {
-      urlInput.value = text;
-      loadFromUrl(text);
-    }
-  });
-
-  async function loadFile(file) {
-    setStatus(`⏳ Đang tải file: ${file.name}...`);
-    setProgress(10);
-    await yieldFrame();
-    const buf = await file.arrayBuffer();
-    await decodeArrayBuffer(buf, file.name);
-  }
-
-  loadUrlBtn.addEventListener('click', () => {
-    const url = urlInput.value.trim();
-    if (url) loadFromUrl(url);
-  });
-
-  async function loadFromUrl(url) {
-    try {
-      setStatus("⏳ Đang tải nhạc từ link...");
-      setProgress(15);
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const buf = await res.arrayBuffer();
-      const name = url.split('/').pop().split('?')[0] || "link-audio";
-      await decodeArrayBuffer(buf, name);
-    } catch (err) {
-      setProgress(null);
-      setStatus("❌ Không tải được link (server chặn CORS hoặc không phải file nhạc trực tiếp).", true);
-    }
-  }
-
-  function updateDSP() {
-    syncLabels();
-    if (!audioCtx) return;
-    const g = gainSlider.value / 100;
-    if (gainNode) gainNode.gain.setValueAtTime(g, audioCtx.currentTime);
-    if (bassNode) bassNode.gain.setValueAtTime(parseFloat(bassSlider.value), audioCtx.currentTime);
-  }
-  gainSlider.addEventListener('input', updateDSP);
-  bassSlider.addEventListener('input', updateDSP);
-  limiterToggle.addEventListener('change', () => {
-    if (isPlaying) {
-      const cur = audioCtx.currentTime - startTime + pauseOffset;
-      stopAudio(false);
-      pauseOffset = cur;
-      playAudio();
-    }
-  });
-
-  function playAudio() {
-    if (!audioBuffer) return;
-    initAudioContext();
-    if (isPlaying) {
-      pauseOffset += audioCtx.currentTime - startTime;
-      stopAudio(false);
-      playBtn.textContent = "▶️ Tiếp tục";
-      return;
-    }
-
-    sourceNode = audioCtx.createBufferSource();
-    sourceNode.buffer = audioBuffer;
-
-    bassNode = audioCtx.createBiquadFilter();
-    bassNode.type = 'lowshelf';
-    bassNode.frequency.value = 85;
-    bassNode.gain.value = parseFloat(bassSlider.value);
-
-    gainNode = audioCtx.createGain();
-    gainNode.gain.value = gainSlider.value / 100;
-
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 128;
-
-    sourceNode.connect(bassNode);
-    bassNode.connect(gainNode);
-
-    if (limiterToggle.checked) {
-      limiterNode = audioCtx.createDynamicsCompressor();
-      limiterNode.threshold.value = -1.0;
-      limiterNode.knee.value = 0.0;
-      limiterNode.ratio.value = 20.0;
-      limiterNode.attack.value = 0.002;
-      limiterNode.release.value = 0.05;
-      gainNode.connect(limiterNode);
-      limiterNode.connect(analyser);
-    } else {
-      gainNode.connect(analyser);
-    }
-
-    analyser.connect(audioCtx.destination);
-
-    startTime = audioCtx.currentTime;
-    sourceNode.start(0, pauseOffset % audioBuffer.duration);
-    isPlaying = true;
-    playBtn.textContent = "⏸️ Tạm dừng";
-
-    sourceNode.onended = () => {
-      if (isPlaying) {
-        isPlaying = false;
-        pauseOffset = 0;
-        playBtn.textContent = "▶️ Nghe thử";
-      }
-    };
-    drawVisualizer();
-  }
-
-  function stopAudio(resetOffset = true) {
-    if (sourceNode) {
-      try { sourceNode.onended = null; sourceNode.stop(); } catch (e) {}
-      sourceNode.disconnect();
-      sourceNode = null;
-    }
-    isPlaying = false;
-    if (resetOffset) {
-      pauseOffset = 0;
-      playBtn.textContent = "▶️ Nghe thử";
-    }
-  }
-
-  playBtn.addEventListener('click', playAudio);
-  stopBtn.addEventListener('click', () => stopAudio(true));
-
-  function drawVisualizer() {
-    if (!isPlaying) return;
-    requestAnimationFrame(drawVisualizer);
-    const bufferLength = analyser.frequencyBinCount;
-    const dataArray = new Uint8Array(bufferLength);
-    analyser.getByteFrequencyData(dataArray);
-
-    ctx.fillStyle = 'rgba(5, 7, 13, 0.38)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    const barWidth = (canvas.width / bufferLength) * 1.8;
-    let x = 0;
-    for (let i = 0; i < bufferLength; i++) {
-      const barHeight = (dataArray[i] / 255) * canvas.height;
-      const hue = 175 + (i / bufferLength) * 135;
-      ctx.fillStyle = `hsl(${hue}, 100%, 55%)`;
-      ctx.fillRect(x, canvas.height - barHeight, barWidth - 2, barHeight);
-      x += barWidth;
-    }
-  }
-
-  async function renderProcessedBuffer() {
-    const offlineCtx = new OfflineAudioContext(
-      audioBuffer.numberOfChannels,
-      audioBuffer.length,
-      audioBuffer.sampleRate
-    );
-
-    const src = offlineCtx.createBufferSource();
-    src.buffer = audioBuffer;
-
-    const bass = offlineCtx.createBiquadFilter();
-    bass.type = 'lowshelf';
-    bass.frequency.value = 85;
-    bass.gain.value = parseFloat(bassSlider.value);
-
-    const gain = offlineCtx.createGain();
-    gain.gain.value = gainSlider.value / 100;
-
-    src.connect(bass);
-    bass.connect(gain);
-
-    if (limiterToggle.checked) {
-      const lim = offlineCtx.createDynamicsCompressor();
-      lim.threshold.value = -1.0;
-      lim.knee.value = 0.0;
-      lim.ratio.value = 20.0;
-      lim.attack.value = 0.002;
-      lim.release.value = 0.05;
-      gain.connect(lim);
-      lim.connect(offlineCtx.destination);
-    } else {
-      gain.connect(offlineCtx.destination);
-    }
-
-    src.start(0);
-    return await offlineCtx.startRendering();
-  }
-
-  exportWavBtn.addEventListener('click', async () => {
-    if (!audioBuffer) return;
-    const t0 = performance.now();
-    enableControls(false);
-    setProgress(30);
-    setStatus("⚡ Đang xuất WAV siêu tốc...");
-    try {
-      const rendered = await renderProcessedBuffer();
-      setProgress(80);
-      const wavBlob = fastBufferToWav(rendered);
-      setProgress(100);
-      triggerDownload(wavBlob, `${currentFileName}.wav`);
-      const dt = (performance.now() - t0).toFixed(0);
-      perfBadge.textContent = `⚡ ${dt}ms`;
-      setStatus(`✅ Đã xuất ${currentFileName}.wav (${dt}ms)`);
-    } catch (e) {
-      setStatus("❌ Lỗi khi xuất file WAV.", true);
-    }
-    setTimeout(() => setProgress(null), 500);
-    enableControls(true);
-  });
-
-  function fastBufferToWav(buffer) {
-    const numChannels = buffer.numberOfChannels;
-    const sampleRate = buffer.sampleRate;
-    const len = buffer.length;
-    const dataBytes = len * numChannels * 2;
-    const arrayBuffer = new ArrayBuffer(44 + dataBytes);
-    const view = new DataView(arrayBuffer);
-
-    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + dataBytes, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, numChannels, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * numChannels * 2, true);
-    view.setUint16(32, numChannels * 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, 'data');
-    view.setUint32(40, dataBytes, true);
-
-    const pcm = new Int16Array(arrayBuffer, 44);
-    if (numChannels === 2) {
-      const L = buffer.getChannelData(0);
-      const R = buffer.getChannelData(1);
-      for (let i = 0, j = 0; i < len; i++, j += 2) {
-        let sL = L[i]; if (sL > 1) sL = 1; else if (sL < -1) sL = -1;
-        let sR = R[i]; if (sR > 1) sR = 1; else if (sR < -1) sR = -1;
-        pcm[j] = sL < 0 ? (sL * 32768) | 0 : (sL * 32767) | 0;
-        pcm[j + 1] = sR < 0 ? (sR * 32768) | 0 : (sR * 32767) | 0;
-      }
-    } else {
-      const C = buffer.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        let s = C[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
-        pcm[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
-      }
-    }
-    return new Blob([arrayBuffer], { type: 'audio/wav' });
-  }
-
-  const workerScript = `
-    importScripts('https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js');
-    self.onmessage = function(e) {
-      const { leftBuf, rightBuf, sampleRate, numChannels, bitrate } = e.data;
-      const leftF = new Float32Array(leftBuf);
-      const rightF = rightBuf ? new Float32Array(rightBuf) : null;
-      const len = leftF.length;
-      const left16 = new Int16Array(len);
-      const right16 = rightF ? new Int16Array(len) : null;
-
-      for (let i = 0; i < len; i++) {
-        let s = leftF[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
-        left16[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
-      }
-      if (right16) {
-        for (let i = 0; i < len; i++) {
-          let s = rightF[i]; if (s > 1) s = 1; else if (s < -1) s = -1;
-          right16[i] = s < 0 ? (s * 32768) | 0 : (s * 32767) | 0;
-        }
-      }
-
-      const encoder = new lamejs.Mp3Encoder(numChannels, sampleRate, bitrate);
-      const chunks = [];
-      const blockSize = 1152 * 16;
-      let lastReport = 0;
-
-      for (let i = 0; i < len; i += blockSize) {
-        const lChunk = left16.subarray(i, i + blockSize);
-        const mp3buf = numChannels === 1
-          ? encoder.encodeBuffer(lChunk)
-          : encoder.encodeBuffer(lChunk, right16.subarray(i, i + blockSize));
-        if (mp3buf.length > 0) chunks.push(mp3buf);
-
-        const pct = Math.floor((i / len) * 100);
-        if (pct - lastReport >= 12) {
-          lastReport = pct;
-          self.postMessage({ type: 'progress', pct });
-        }
-      }
-      const endBuf = encoder.flush();
-      if (endBuf.length > 0) chunks.push(endBuf);
-      self.postMessage({ type: 'done', blob: new Blob(chunks, { type: 'audio/mp3' }) });
-    };
-  `;
-
-  let mp3WorkerUrl = null;
-  function getMp3Worker() {
-    if (!mp3WorkerUrl) {
-      mp3WorkerUrl = URL.createObjectURL(new Blob([workerScript], { type: 'application/javascript' }));
-    }
-    return new Worker(mp3WorkerUrl);
-  }
-
-  exportMp3Btn.addEventListener('click', async () => {
-    if (!audioBuffer) return;
-    const t0 = performance.now();
-    enableControls(false);
-    setProgress(12);
-    setStatus("⚡ Đang nén MP3 siêu tốc...");
-
-    try {
-      const rendered = await renderProcessedBuffer();
-      const numChannels = Math.min(2, rendered.numberOfChannels);
-      const leftCopy = rendered.getChannelData(0).slice().buffer;
-      const rightCopy = numChannels > 1 ? rendered.getChannelData(1).slice().buffer : null;
-      const transfers = rightCopy ? [leftCopy, rightCopy] : [leftCopy];
-
-      const worker = getMp3Worker();
-      worker.onmessage = (e) => {
-        if (e.data.type === 'progress') {
-          setProgress(15 + e.data.pct * 0.85);
-        } else if (e.data.type === 'done') {
-          setProgress(100);
-          triggerDownload(e.data.blob, `${currentFileName}.mp3`);
-          const dt = (performance.now() - t0).toFixed(0);
-          perfBadge.textContent = `⚡ ${dt}ms`;
-          setStatus(`✅ Đã xuất ${currentFileName}.mp3 (${dt}ms)`);
-          worker.terminate();
-          setTimeout(() => setProgress(null), 500);
-          enableControls(true);
-        }
-      };
-      worker.onerror = () => {
-        setStatus("❌ Lỗi nén MP3 (kiểm tra mạng) — hãy bấm Xuất WAV!", true);
-        worker.terminate();
-        setProgress(null);
-        enableControls(true);
-      };
-      worker.postMessage({
-        leftBuf: leftCopy,
-        rightBuf: rightCopy,
-        sampleRate: rendered.sampleRate,
-        numChannels,
-        bitrate: 192
-      }, transfers);
-    } catch (e) {
-      setStatus("❌ Lỗi khi xuất MP3: " + e.message, true);
-      setProgress(null);
-      enableControls(true);
-    }
-  });
-
-  function triggerDownload(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }
+function openTab(id,button){
+ document.querySelectorAll('.tab-content').forEach(tab=>{
+  tab.classList.remove('active');
+ });
+ document.querySelectorAll('.tab').forEach(tab=>{
+  tab.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ button.classList.add('active');
+}
 </script>
+
 </body>
 </html>
