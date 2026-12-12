@@ -1,319 +1,1182 @@
-
-<!DOCTYPE html>
-<html lang="vi">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WITERSA | Profile</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lizer Alient</title>
+<meta name="description" content="Lizer Alient - Bot protection for websites, APIs, and Discord servers. Includes live simulated traffic console, interactive risk scorer, code snippets, pricing, and FAQ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:15px;min-height:100vh;
- background:#080810;color:white;
- font-family:Arial,sans-serif;
- display:flex;justify-content:center;
+:root {
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #F2F5F7;
+  --surface: #FFFFFF;
+  --surface-2: #E8EEF2;
+  --fg: #0D1B2A;
+  --muted: #4A5B6C;
+  --line: #D3DCE3;
+  --accent: #0B6B64;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #D5EEEA;
+  --discord: #5865F2;
+  --discord-fg: #FFFFFF;
+  --ok: #1F7A43;
+  --ok-soft: #DCF1E4;
+  --warn: #8A5200;
+  --warn-soft: #FBEBCB;
+  --bad: #B42318;
+  --bad-soft: #FBDEDA;
+  --code-bg: #0D1B2A;
+  --code-fg: #D9E4EE;
+  --snow: #7FA3BF;
+  --l1: #E5484D;
+  --l2: #2FA866;
+  --l3: #F0B429;
+  --l4: #3E8EF7;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-.container{width:100%;max-width:850px}
-.brand{text-align:center;margin-bottom:22px}
-.brand h1{font-size:32px;letter-spacing:7px;margin:0}
-.brand span{color:#a56aff}
-.card{
- background:#10101a;
- border:0;border-radius:18px;
- overflow:hidden;box-shadow:none;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A131C;
+    --surface: #111E2A;
+    --surface-2: #172735;
+    --fg: #E6EEF5;
+    --muted: #9BB0C2;
+    --line: #25384A;
+    --accent: #3CCFBF;
+    --accent-fg: #06211E;
+    --accent-soft: #12332F;
+    --ok: #5AD08A;
+    --ok-soft: #123222;
+    --warn: #F0B64A;
+    --warn-soft: #3A2C0E;
+    --bad: #FF8A7A;
+    --bad-soft: #3E1814;
+    --code-bg: #060D14;
+    --code-fg: #D9E4EE;
+    --snow: #FFFFFF;
+    color-scheme: dark;
+  }
 }
-.banner{
- height:190px;
- background:url("https://cdn.discordapp.com/attachments/1576906637858443424/1580050182001926289/app-sunnybakhi-banner1-1.gif?ex=6b1a0fe7&is=6b18be67&hm=9375f301440dc682436df26c3beee29b87038daa585fa87983b878ddc59a8d5c") center/cover no-repeat;
-}
-.profile{padding:0 25px 25px}
-
-/* AVATAR */
-.avatar-area{
- width:120px;height:120px;
- position:relative;margin-top:-55px;
-}
-.avatar{
- position:absolute;width:74px;height:74px;
- border-radius:50%;object-fit:cover;
- background:#252034;top:23px;left:23px;
-}
-.decoration{
- position:absolute;width:120px;height:120px;
- object-fit:contain;top:0;left:0;
- pointer-events:none;
-}
-
-.name{font-size:28px;font-weight:900;margin-top:12px}
-.username{color:#999;margin-top:5px}
-.badge{
- display:inline-block;background:#34204f;
- color:#d5b8ff;padding:8px 14px;
- border-radius:20px;font-size:11px;margin-top:13px;
-}
-.status{color:#57e5a1;font-size:12px;margin-top:13px}
-
-/* MUSIC PLAYER */
-.music-player{
- margin-top:20px;padding:16px;
- background:#171522;border-radius:13px;
-}
-.music-heading{
- display:flex;align-items:center;gap:12px;
- margin-bottom:14px;
-}
-.music-icon{
- width:45px;height:45px;flex-shrink:0;
- border-radius:50%;background:#6535a0;
- display:flex;align-items:center;
- justify-content:center;font-size:24px;
-}
-.music-info{display:flex;flex-direction:column;gap:5px}
-.music-info b{color:#d5b8ff;font-size:14px}
-.music-info span{color:#888;font-size:10px}
-.music-player audio{
- display:block;width:100%;height:42px;
-}
-.music-label{
- color:#82718f;font-size:10px;
- letter-spacing:2px;margin-bottom:10px;
-}
-
-/* TABS */
-.tabs{
- display:flex;gap:8px;margin-top:25px;
- padding:6px;background:#171522;
- border-radius:12px;
-}
-.tab{
- flex:1;padding:14px 7px;
- background:transparent;color:#999;
- border:0;border-radius:8px;
- font-size:12px;font-weight:bold;
- cursor:pointer;
-}
-.tab.active{background:#6535a0;color:white}
-.tab-content{display:none;margin-top:18px}
-.tab-content.active{display:block}
-
-/* SECTIONS */
-.section{
- padding:18px;background:#171522;
- border:0;border-radius:12px;
-}
-.section h3{
- margin:0 0 15px;color:#bd8aff;
- font-size:13px;letter-spacing:2px;
-}
-table{width:100%;border-collapse:collapse}
-td{
- padding:13px 4px;
- border-bottom:1px solid #30283c;
- font-size:13px;
-}
-td:first-child{color:#999}
-td:last-child{text-align:right;font-weight:bold}
-.about{
- font-size:15px;color:#d4c4e9;line-height:1.9;
+:root[data-theme="dark"] {
+  --bg: #0A131C;
+  --surface: #111E2A;
+  --surface-2: #172735;
+  --fg: #E6EEF5;
+  --muted: #9BB0C2;
+  --line: #25384A;
+  --accent: #3CCFBF;
+  --accent-fg: #06211E;
+  --accent-soft: #12332F;
+  --ok: #5AD08A;
+  --ok-soft: #123222;
+  --warn: #F0B64A;
+  --warn-soft: #3A2C0E;
+  --bad: #FF8A7A;
+  --bad-soft: #3E1814;
+  --code-bg: #060D14;
+  --code-fg: #D9E4EE;
+  --snow: #FFFFFF;
+  color-scheme: dark;
 }
 
-/* BUTTONS */
-.social{display:flex;gap:10px;flex-wrap:wrap}
-.social a{
- display:inline-flex;align-items:center;
- justify-content:center;
- background:#302044;color:white;
- text-decoration:none;padding:13px 17px;
- border-radius:9px;font-size:12px;
- font-weight:bold;transition:.2s;
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
 }
-.social a:hover{background:#7543aa;transform:translateY(-2px)}
-.discord-btn{background:#5865F2!important}
-.addbot1{background:#7739bb!important}
-.addbot2{background:#35265c!important}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--bg);
+}
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+a { color: inherit; }
+h1, h2, h3 { line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+p { margin: 0; }
+code, pre { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ACCOUNT / BOT */
-.image-panel{
- padding:15px;background:#171522;
- border:0;border-radius:12px;
+.wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.image-panel h3{
- color:#bd8aff;font-size:14px;
- letter-spacing:2px;margin:0 0 15px;
+.band { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.band.alt { background: var(--surface); border-block: 1px solid var(--line); }
+.eyebrow {
+  font: 500 0.78rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
 }
-.panel-image{
- width:100%;height:auto;
- display:block;border:0;border-radius:9px;
-}
-.image-label{
- color:#999;text-align:center;
- font-size:12px;margin-top:13px;
-}
-.footer{
- text-align:center;padding:25px;
- color:#82718f;font-size:11px;
- letter-spacing:2px;
-}
+.h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 700; }
+.lead { color: var(--muted); font-size: 1.0625rem; max-width: 60ch; }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; }
 
-@media(max-width:600px){
- body{padding:10px}
- .banner{height:145px}
- .profile{padding:0 15px 20px}
- .tab{font-size:11px;padding:13px 4px}
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.65rem 1.1rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font: 600 0.9375rem var(--font-body); text-decoration: none; cursor: pointer;
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-discord { background: var(--discord); color: var(--discord-fg); border-color: var(--discord); }
+.btn-discord:hover { filter: brightness(1.08); border-color: var(--discord); }
+.btn-sm { padding: 0.45rem 0.8rem; font-size: 0.875rem; }
+
+/* Header */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; font-size: 1.125rem; text-decoration: none; letter-spacing: -0.01em; }
+.brand svg { color: var(--accent); flex: none; }
+.nav { display: none; gap: 1.35rem; margin-left: auto; }
+.nav a { text-decoration: none; color: var(--muted); font-size: 0.9375rem; font-weight: 500; }
+.nav a:hover { color: var(--fg); }
+.bar-end { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
+.nav + .bar-end { margin-left: 1.25rem; }
+@media (min-width: 900px) { .nav { display: flex; } }
+
+/* Hero */
+.hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 920px) { .hero-grid { grid-template-columns: 1.02fr 0.98fr; gap: 3rem; } }
+.hero-grid > * { min-width: 0; }
+.hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.5rem); font-weight: 800; letter-spacing: -0.025em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { margin-top: 1.25rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.hero-note { margin-top: 1rem; font: 400 0.8125rem var(--font-mono); color: var(--muted); }
+
+/* Live console */
+.console { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.console-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.console-title { display: flex; align-items: center; gap: 0.5rem; font: 500 0.8125rem var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.tally { display: flex; gap: 0.9rem; font: 500 0.78rem var(--font-mono); color: var(--muted); }
+.tally b { font-weight: 500; }
+.tally .t-allow b { color: var(--ok); }
+.tally .t-challenge b { color: var(--warn); }
+.tally .t-block b { color: var(--bad); }
+.feed { list-style: none; margin: 0; padding: 0; }
+.req {
+  display: grid; grid-template-columns: 5.8rem minmax(0, 1fr) auto; gap: 0.25rem 0.8rem; align-items: center;
+  padding: 0.7rem 1rem; border-bottom: 1px solid var(--line);
+}
+.req:last-child { border-bottom: 0; }
+.req.fresh { animation: slide 0.35s ease-out; }
+@keyframes slide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.req-main { min-width: 0; display: grid; gap: 0.1rem; }
+.req-main code { font-size: 0.8125rem; font-weight: 500; overflow-wrap: anywhere; }
+.req-why { font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
+.req-meta { text-align: right; display: grid; gap: 0.1rem; }
+.req-meta .ip { font: 400 0.72rem var(--font-mono); color: var(--muted); }
+.req-meta .sc { font: 500 0.95rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; text-align: center; font: 600 0.75rem var(--font-body); padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+.pill.allow { background: var(--ok-soft); color: var(--ok); }
+.pill.challenge { background: var(--warn-soft); color: var(--warn); }
+.pill.block { background: var(--bad-soft); color: var(--bad); }
+.console-foot { padding: 0.6rem 1rem; font: 400 0.75rem var(--font-mono); color: var(--muted); border-top: 1px solid var(--line); background: var(--surface-2); }
+
+/* Facts strip */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem 2rem; }
+.fact { display: grid; gap: 0.25rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
+.fact strong { font: 500 1.75rem var(--font-mono); letter-spacing: -0.02em; }
+.fact span { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+
+/* Threat cards */
+.threats { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.threat { display: grid; align-content: start; gap: 0.6rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.threat .tag { justify-self: start; font: 500 0.75rem var(--font-mono); color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.55rem; border-radius: 6px; max-width: 100%; overflow-wrap: anywhere; }
+.threat h3 { font-size: 1.125rem; font-weight: 700; }
+.threat p { color: var(--muted); font-size: 0.9375rem; }
+
+/* How it works */
+.how { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 920px) { .how { grid-template-columns: 0.9fr 1.1fr; gap: 3rem; } }
+.how > * { min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.25rem 1rem; }
+.steps li::before {
+  counter-increment: step; content: counter(step);
+  grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: grid; place-items: center; font: 500 0.9rem var(--font-mono);
+  border: 1px solid var(--accent); color: var(--accent);
+}
+.steps h3 { font-size: 1.0625rem; font-weight: 700; align-self: center; }
+.steps p { color: var(--muted); font-size: 0.9375rem; }
+
+/* Scorer */
+.scorer { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; display: grid; gap: 1.25rem; }
+.band.alt .scorer { background: var(--bg); }
+.scorer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.scorer-head h3 { font-size: 1.0625rem; font-weight: 700; }
+.scorer-head span { font: 400 0.78rem var(--font-mono); color: var(--muted); }
+.sigs { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.sig { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.7rem; align-items: center; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; font-size: 0.9375rem; line-height: 1.4; }
+.sig:hover { border-color: var(--accent); }
+.sig input { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; margin: 0; }
+.sig .w { font: 500 0.8125rem var(--font-mono); font-variant-numeric: tabular-nums; color: var(--bad); }
+.sig .w.neg { color: var(--ok); }
+.readout { display: grid; gap: 0.9rem; }
+.readout-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.score { font: 500 2.5rem/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.score small { font-size: 0.9rem; color: var(--muted); letter-spacing: 0; }
+.gauge { position: relative; height: 12px; border-radius: 6px; display: flex; overflow: visible; }
+.gauge i { display: block; height: 100%; }
+.gauge .z1 { width: 30%; background: var(--ok-soft); border-radius: 6px 0 0 6px; }
+.gauge .z2 { width: 40%; background: var(--warn-soft); }
+.gauge .z3 { width: 30%; background: var(--bad-soft); border-radius: 0 6px 6px 0; }
+.marker { position: absolute; top: -5px; width: 4px; height: 22px; background: var(--fg); border-radius: 2px; transform: translateX(-50%); transition: left 0.25s ease; }
+.gauge-scale { display: flex; justify-content: space-between; font: 400 0.72rem var(--font-mono); color: var(--muted); }
+.explain { color: var(--muted); font-size: 0.9375rem; min-height: 3em; }
+
+/* Code */
+.install { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 920px) { .install { grid-template-columns: 0.8fr 1.2fr; gap: 3rem; } }
+.install > * { min-width: 0; }
+.codes { display: grid; gap: 1.25rem; min-width: 0; }
+.code { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); min-width: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.5rem 0.5rem 1rem; border-bottom: 1px solid #25384A; font: 400 0.78rem var(--font-mono); color: #9BB0C2; }
+.code .btn { background: transparent; color: #D9E4EE; border-color: #35506A; }
+.code pre { margin: 0; padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.65; tab-size: 2; }
+.checks { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.checks li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+.checks svg { color: var(--accent); margin-top: 0.3rem; }
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: stretch; }
+.plan { display: grid; grid-template-rows: auto auto 1fr auto; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; }
+.plan.main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.plan h3 { font-size: 1.0625rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.plan h3 .badge { font: 500 0.7rem var(--font-mono); color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.5rem; border-radius: 6px; }
+.price { font: 500 2rem/1.1 var(--font-mono); letter-spacing: -0.03em; }
+.price small { font: 400 0.875rem var(--font-body); color: var(--muted); letter-spacing: 0; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; align-content: start; font-size: 0.9375rem; color: var(--muted); }
+.plan li { padding-left: 1.1rem; position: relative; }
+.plan li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* FAQ */
+.faq { display: grid; gap: 0.6rem; max-width: 780px; }
+.faq details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.faq summary { cursor: pointer; padding: 1rem 1.1rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 500 1.25rem var(--font-mono); color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding: 0 1.1rem 1.1rem; color: var(--muted); font-size: 0.9375rem; }
+
+/* Footer CTA */
+.final { display: grid; gap: 1.25rem; justify-items: start; }
+.foot { border-top: 1px solid var(--line); padding-block: 1.75rem; font-size: 0.875rem; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+
+/* Holiday decorations */
+.lights { position: absolute; left: 0; right: 0; top: 100%; height: 20px; overflow: hidden; pointer-events: none; background: linear-gradient(var(--line), var(--line)) top / 100% 1px no-repeat; }
+.lights::before, .lights::after { content: ""; position: absolute; inset: 0; background-repeat: repeat-x; background-size: 96px 20px; animation: twinkle 1.8s ease-in-out infinite alternate; }
+.lights::before { background-image: radial-gradient(circle at 14px 8px, var(--l1) 0 3.5px, transparent 4.5px), radial-gradient(circle at 62px 8px, var(--l3) 0 3.5px, transparent 4.5px); }
+.lights::after { background-image: radial-gradient(circle at 38px 8px, var(--l2) 0 3.5px, transparent 4.5px), radial-gradient(circle at 86px 8px, var(--l4) 0 3.5px, transparent 4.5px); animation-delay: 0.9s; }
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.season { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--muted); max-width: 56ch; }
+.season-tag { font: 500 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--bad-soft); color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .req.fresh { animation: none; }
+  .marker { transition: none; }
+  .lights::before, .lights::after { animation: none; }
+}
+@media (max-width: 540px) {
+  .btn-hide-sm { display: none; }
+}
+@media (max-width: 420px) {
+  .req { grid-template-columns: 5.2rem minmax(0, 1fr) auto; gap: 0.25rem 0.6rem; padding-inline: 0.8rem; }
 }
 </style>
 </head>
-
 <body>
-<div class="container">
 
-<div class="brand">
-<h1>WITER<span>SA</span></h1>
-</div>
-
-<div class="card">
-
-<!-- BANNER -->
-<div class="banner"></div>
-
-<div class="profile">
-
-<!-- AVATAR -->
-<div class="avatar-area">
-<img class="avatar"
-src="https://cdn.discordapp.com/embed/avatars/0.png"
-alt="WITERSA Avatar">
-
-<img class="decoration"
-src="https://cdn.discordapp.com/attachments/1576906637858443424/1580050616238215188/discord_avatar_decoration_animated_1796781086622.gif?ex=6b1a104e&is=6b18bece&hm=07cfddfc8e2245d28e075fc578307d217ab68a123c0174896d6662342f8ec166"
-alt="Avatar Decoration">
-</div>
-
-<div class="name">WITERSA</div>
-<div class="username">@witersa</div>
-<div class="badge">✦ DISCORD USER</div>
-<div class="status">● ONLINE</div>
-
-<!-- MUSIC PLAYER -->
-<div class="music-player">
- <div class="music-label">♫ NOW PLAYING</div>
-
- <div class="music-heading">
-  <div class="music-icon">♫</div>
-  <div class="music-info">
-   <b>LÝ NHÂN SẦU</b>
-   <span>WITERSA MUSIC PLAYER</span>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" data-i18n-aria="brand_aria" aria-label="Lizer Alient, back to top">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3c6 0 10 4.5 10 10 0 5-3.5 9-7 11.5-1 .7-2 1-3 1s-2-.3-3-1C7.5 22 4 18 4 13 4 7.5 8 3 14 3z" fill="currentColor"/><ellipse cx="9.6" cy="13" rx="3.3" ry="1.8" transform="rotate(25 9.6 13)" fill="var(--bg)"/><ellipse cx="18.4" cy="13" rx="3.3" ry="1.8" transform="rotate(-25 18.4 13)" fill="var(--bg)"/><path d="M4.8 9.6C6 4.2 10.2 1.4 15 1.6c3.6.2 6.6 2 8.8 4.6-4.6-1-9 .2-12.3 1.4-2.5.9-4.7 1.5-6.7 2z" fill="#D63B3B"/><path d="M3.8 10.3C9 7.7 17 6.7 24.4 8.2" fill="none" stroke="var(--line)" stroke-width="3.6" stroke-linecap="round"/><path d="M3.8 10.3C9 7.7 17 6.7 24.4 8.2" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5.8" r="2.2" fill="#FFFFFF" stroke="var(--line)" stroke-width="0.6"/></svg>
+      Lizer Alient
+    </a>
+    <nav class="nav" data-i18n-aria="nav_aria" aria-label="Main navigation">
+      <a href="#threats" data-i18n="nav_threats">Threats</a>
+      <a href="#how-it-works" data-i18n="nav_how">How it works</a>
+      <a href="#setup" data-i18n="nav_setup">Integration</a>
+      <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="bar-end">
+      <button class="btn btn-sm" id="lang" type="button" aria-label="Switch language">Tiếng Việt</button>
+      <button class="btn btn-sm" id="theme" type="button">Dark mode</button>
+      <a class="btn btn-discord btn-sm btn-hide-sm" href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <span data-i18n="nav_invite">Invite Bot</span>
+      </a>
+    </div>
   </div>
- </div>
+<div class="lights" aria-hidden="true"></div>
+</header>
 
- <audio controls preload="metadata">
-  <source src="./l%C3%BD%20nh%C3%A2n%20s%E1%BA%A7u.mp3" type="audio/mpeg">
-  Trình duyệt không hỗ trợ phát MP3.
- </audio>
-</div>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i18n="hero_eyebrow">Bot protection for websites, APIs &amp; Discord</p>
+      <h1 data-i18n-html="hero_title">Block bots at the door, let <em>real users</em> walk straight in.</h1>
+      <p class="lead" data-i18n="hero_lead">Lizer Alient scores every request in milliseconds—then allows, challenges, or blocks. Everyday users never solve CAPTCHAs, while credential stuffers, price scrapers, and raid bots stop before touching your server.</p>
+      <div class="cta-row">
+        <a class="btn btn-discord" href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span data-i18n="hero_cta_discord">Add Bot to Discord Server</span>
+        </a>
+        <a class="btn btn-primary" href="#setup" data-i18n="hero_cta_1">Embed in 5 minutes</a>
+        <a class="btn" href="#how-it-works" data-i18n="hero_cta_2">Score a request</a>
+      </div>
+      <p class="hero-note" data-i18n="hero_note">No DNS changes. No credit card required.</p>
+      <p class="season">
+        <span class="season-tag" data-i18n="season_tag">Holiday Season</span>
+        <span data-i18n="season_text">Year-end is peak season for scalper and raid bots. Enable the fair waiting room before launch day.</span>
+      </p>
+    </div>
 
-<!-- NAVIGATION -->
-<div class="tabs">
-<button class="tab active" onclick="openTab('profile',this)">PROFILE</button>
-<button class="tab" onclick="openTab('account',this)">ACCOUNT</button>
-<button class="tab" onclick="openTab('bot',this)">BOT</button>
-</div>
+    <div class="console" data-i18n-aria="console_aria" aria-label="Simulated live traffic console">
+      <div class="console-head">
+        <div class="console-title"><span class="dot" aria-hidden="true"></span><span data-i18n="console_title">Live traffic</span></div>
+        <div class="tally" aria-live="off">
+          <span class="t-allow"><span data-i18n="tally_allow">Allow</span> <b id="c-allow">0</b></span>
+          <span class="t-challenge"><span data-i18n="tally_challenge">Challenge</span> <b id="c-challenge">0</b></span>
+          <span class="t-block"><span data-i18n="tally_block">Block</span> <b id="c-block">0</b></span>
+        </div>
+      </div>
+      <ol class="feed" id="feed"></ol>
+      <div class="console-foot" data-i18n="console_foot">Simulated data. IPs drawn from documentation ranges (RFC 5737).</div>
+    </div>
+  </div>
+</section>
 
-<!-- PROFILE -->
-<div class="tab-content active" id="profile">
+<section class="band alt" data-i18n-aria="facts_aria" aria-label="Key metrics">
+  <div class="wrap facts">
+    <div class="fact"><strong>&lt; 5 ms</strong><span data-i18n="fact_1">added latency per request, computed at the network edge</span></div>
+    <div class="fact"><strong>40+</strong><span data-i18n="fact_2">device, network, and behavioral signals per session</span></div>
+    <div class="fact"><strong>3</strong><span data-i18n="fact_3">actions: allow, challenge, or block</span></div>
+    <div class="fact"><strong data-i18n="fact_4_val">1 line</strong><span data-i18n="fact_4">script tag to start collecting signals</span></div>
+  </div>
+</section>
 
-<div class="section">
-<h3>DISCORD INFORMATION</h3>
-<table>
-<tr><td>Display Name</td><td>WITERSA</td></tr>
-<tr><td>Username</td><td>witersa</td></tr>
-<tr><td>User ID</td><td>Chưa cập nhật</td></tr>
-<tr><td>Status</td><td style="color:#57e5a1">ONLINE</td></tr>
-<tr><td>Platform</td><td>Discord</td></tr>
-<tr><td>Category</td><td>Security</td></tr>
-</table>
-</div>
+<section class="band" id="threats">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="threats_eyebrow">What Lizer Alient stops</p>
+      <h2 class="h2" data-i18n="threats_title">Every bot targets a different endpoint.</h2>
+      <p class="lead" data-i18n="threats_lead">Policies are configured per route, so your login page can be stricter than your news feed without annoying readers.</p>
+    </div>
+    <div class="threats">
+      <article class="threat">
+        <span class="tag">POST /login</span>
+        <h3 data-i18n="threat_1_title">Credential stuffing</h3>
+        <p data-i18n="threat_1_desc">Bots test thousands of leaked email and password pairs. Lizer Alient spots automated cadence and stops them before real accounts get locked out.</p>
+      </article>
+      <article class="threat">
+        <span class="tag">GET /products?page=n</span>
+        <h3 data-i18n="threat_2_title">Price &amp; content scraping</h3>
+        <p data-i18n="threat_2_desc">Competitors harvest your entire catalog, pricing, and stock levels. Rate limits track behavior rather than IP alone, so rotating proxies won't bypass it.</p>
+      </article>
+      <article class="threat">
+        <span class="tag">POST /checkout</span>
+        <h3 data-i18n="threat_3_title">Card testing</h3>
+        <p data-i18n="threat_3_desc">Fraudsters use your store to validate stolen card numbers. Rapid micro-transactions are blocked before payment gateways charge dispute fees.</p>
+      </article>
+      <article class="threat">
+        <span class="tag">POST /register</span>
+        <h3 data-i18n="threat_4_title">Fake account signups</h3>
+        <p data-i18n="threat_4_desc">Spam accounts skew analytics and abuse promo codes. Challenges only appear for suspicious sessions—legitimate signups breeze right through.</p>
+      </article>
+      <article class="threat">
+        <span class="tag">POST /cart/add</span>
+        <h3 data-i18n="threat_5_title">Inventory hoarding</h3>
+        <p data-i18n="threat_5_desc">Scalper bots lock up tickets and limited drops within seconds. A fair waiting room ensures real shoppers still get a chance to buy.</p>
+      </article>
+      <article class="threat">
+        <span class="tag">DISCORD / RAID SHIELD</span>
+        <h3 data-i18n="threat_6_title">Discord raids &amp; spam</h3>
+        <p data-i18n="threat_6_desc">Invite Lizer Alient to your Discord server to auto-quarantine coordinated raid accounts, webhook spam, and suspicious join waves in real time.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<div class="section" style="margin-top:15px">
-<h3>ABOUT ME</h3>
-<div class="about">luv tuyết mai ♡</div>
-</div>
+<section class="band alt" id="how-it-works">
+  <div class="wrap how">
+    <div>
+      <p class="eyebrow" data-i18n="how_eyebrow">How it works</p>
+      <h2 class="h2" data-i18n="how_title">From signal to decision, in a single touch.</h2>
+      <ol class="steps" style="margin-top:2rem">
+        <li>
+          <h3 data-i18n="step_1_title">Collect signals</h3>
+          <p data-i18n="step_1_desc">A lightweight browser script observes device traits, typing cadence, and pointer movement. Lizer Alient never reads form values or passwords.</p>
+        </li>
+        <li>
+          <h3 data-i18n="step_2_title">Score risk</h3>
+          <p data-i18n="step_2_desc">Every request receives a score from 0 to 100 along with human-readable reasons so your ops team knows exactly why a session was held.</p>
+        </li>
+        <li>
+          <h3 data-i18n="step_3_title">Enforce policy</h3>
+          <p data-i18n="step_3_desc">Under 30 allows through, 30 to 69 triggers a challenge, and 70+ blocks at the edge. Thresholds can be tuned per route.</p>
+        </li>
+      </ol>
+    </div>
 
-<div class="section" style="margin-top:15px">
-<h3>SOCIAL LINKS</h3>
-<div class="social">
-<a class="discord-btn"
-href="https://discord.gg/RAyjCjWZs"
-target="_blank" rel="noopener noreferrer">
-DISCORD SERVER
-</a>
-</div>
-</div>
+    <div class="scorer">
+      <div class="scorer-head">
+        <h3 data-i18n="scorer_title">Score a request yourself</h3>
+        <span data-i18n="scorer_sub">Toggle signals to see how the score reacts</span>
+      </div>
+      <fieldset class="sigs">
+        <legend class="eyebrow" style="padding:0;margin-bottom:0.5rem" data-i18n="scorer_legend">Session signals</legend>
+        <label class="sig"><input type="checkbox" data-w="35" checked><span data-i18n="sig_1">Headless browser missing real user APIs</span><span class="w">+35</span></label>
+        <label class="sig"><input type="checkbox" data-w="20" checked><span data-i18n="sig_2">Data center IP address</span><span class="w">+20</span></label>
+        <label class="sig"><input type="checkbox" data-w="25"><span data-i18n="sig_3">Over 30 requests per second from one IP</span><span class="w">+25</span></label>
+        <label class="sig"><input type="checkbox" data-w="15"><span data-i18n="sig_4">Zero mouse or touch movement</span><span class="w">+15</span></label>
+        <label class="sig"><input type="checkbox" data-w="20"><span data-i18n="sig_5">Fingerprint shared across 200+ sessions</span><span class="w">+20</span></label>
+        <label class="sig"><input type="checkbox" data-w="-25"><span data-i18n="sig_6">Valid session cookie from prior visit</span><span class="w neg">−25</span></label>
+        <label class="sig"><input type="checkbox" data-w="-30"><span data-i18n="sig_7">Logged in on a recognized device</span><span class="w neg">−30</span></label>
+      </fieldset>
+      <div class="readout" aria-live="polite">
+        <div class="readout-top">
+          <div class="score"><span id="score">55</span><small> / 100</small></div>
+          <span class="pill challenge" id="verdict">Challenge</span>
+        </div>
+        <div>
+          <div class="gauge" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><span class="marker" id="marker" style="left:55%"></span></div>
+          <div class="gauge-scale" aria-hidden="true"><span>0</span><span>30</span><span>70</span><span>100</span></div>
+        </div>
+        <p class="explain" id="explain">The user sees a brief challenge—usually just a single confirmation tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="section" style="margin-top:15px">
-<h3>ADD MY BOTS</h3>
-<div class="social">
+<section class="band" id="setup">
+  <div class="wrap install">
+    <div>
+      <p class="eyebrow" data-i18n="setup_eyebrow">Integration</p>
+      <h2 class="h2" data-i18n="setup_title">Two snippets, one afternoon.</h2>
+      <p class="lead" style="margin-top:0.75rem" data-i18n="setup_lead">Add the script to your page, verify the token on your backend before sensitive actions like login or checkout—or invite our bot straight to Discord.</p>
+      <div class="cta-row" style="margin-top:1.25rem">
+        <a class="btn btn-discord btn-sm" href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          <span data-i18n="setup_discord_btn">Invite Lizer Alient Bot to Discord</span>
+        </a>
+      </div>
+      <ul class="checks">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="check_1">Runs alongside your existing CDN and WAF</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="check_2">Monitor-only mode logs traffic without blocking for safe rollouts</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="check_3">Verified search bots like Googlebot pass automatically via reverse DNS</span></li>
+      </ul>
+    </div>
 
-<a class="addbot1"
-href="https://discord.com/oauth2/authorize?client_id=1580022795528572990&permissions=8&integration_type=0&scope=bot"
-target="_blank" rel="noopener noreferrer">
-+ ADD BOT 1
-</a>
+    <div class="codes">
+      <div class="code">
+        <div class="code-head"><span data-i18n="code_1_head">1. Embed on your page (HTML)</span><button class="btn btn-sm" type="button" data-copy="code-1" data-i18n="copy_btn">Copy</button></div>
+        <pre id="code-1"><code>&lt;script
+  src="https://cdn.lizeralient.example/v1/guard.js"
+  data-site="YOUR_SITE_KEY"
+  async&gt;&lt;/script&gt;</code></pre>
+      </div>
+      <div class="code">
+        <div class="code-head"><span data-i18n="code_2_head">2. Verify on your server (Node.js)</span><button class="btn btn-sm" type="button" data-copy="code-2" data-i18n="copy_btn">Copy</button></div>
+        <pre id="code-2"><code>app.post("/login", async (req, res) =&gt; {
+  const r = await fetch("https://api.lizeralient.example/v1/verify", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + process.env.LIZER_SECRET,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ token: req.body.lizerToken })
+  });
+  const { score, action } = await r.json();
 
-<a class="addbot2"
-href="https://discord.com/oauth2/authorize?client_id=1579819518874615891&permissions=8&integration_type=0&scope=bot"
-target="_blank" rel="noopener noreferrer">
-+ ADD BOT 2
-</a>
+  if (action === "block") return res.status(403).end();
+  // action === "challenge": prompt extra verification
+  // action === "allow": proceed with normal login
+});</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
 
-</div>
-</div>
+<section class="band alt" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="pricing_eyebrow">Pricing</p>
+      <h2 class="h2" data-i18n="pricing_title">Pay only for inspected requests.</h2>
+      <p class="lead" data-i18n="pricing_lead">Sample pricing shown below for demonstration purposes.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3 data-i18n="plan_1_name">Sandbox</h3>
+        <div class="price" data-i18n-html="plan_1_price">$0<small> / month</small></div>
+        <ul>
+          <li data-i18n="plan_1_f1">100,000 requests per month</li>
+          <li data-i18n="plan_1_f2">Monitor mode &amp; basic Discord anti-raid</li>
+          <li data-i18n="plan_1_f3">7-day log retention</li>
+        </ul>
+        <a class="btn" href="#setup" data-i18n="plan_1_cta">Start for free</a>
+      </article>
+      <article class="plan main">
+        <h3><span data-i18n="plan_2_name">Growth</span> <span class="badge" data-i18n="plan_2_badge">Popular</span></h3>
+        <div class="price" data-i18n-html="plan_2_price">$79<small> / month</small></div>
+        <ul>
+          <li data-i18n="plan_2_f1">5 million requests per month</li>
+          <li data-i18n="plan_2_f2">Block, challenge &amp; fair waiting room</li>
+          <li data-i18n="plan_2_f3">Custom per-route policies</li>
+          <li data-i18n="plan_2_f4">30-day log retention</li>
+        </ul>
+        <a class="btn btn-primary" href="#setup" data-i18n="plan_2_cta">Choose Growth</a>
+      </article>
+      <article class="plan">
+        <h3 data-i18n="plan_3_name">Enterprise</h3>
+        <div class="price" data-i18n="plan_3_price">Custom</div>
+        <ul>
+          <li data-i18n="plan_3_f1">Unlimited requests</li>
+          <li data-i18n="plan_3_f2">Models tuned to your traffic patterns</li>
+          <li data-i18n="plan_3_f3">24/7 support &amp; SLA guarantee</li>
+          <li data-i18n="plan_3_f4">Log streaming to SIEM</li>
+        </ul>
+        <a class="btn" href="#faq" data-i18n="plan_3_cta">Read FAQ</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-</div>
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+      <h2 class="h2" data-i18n="faq_title">Common questions before deploying.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-i18n="faq_1_q">Does Lizer Alient slow down my website?</summary>
+        <p data-i18n="faq_1_a">The script loads asynchronously and never blocks page rendering. Risk scoring runs at the edge with under 5 ms of added latency per request.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_2_q">Will real users have to solve CAPTCHAs?</summary>
+        <p data-i18n="faq_2_a">Almost never. Only sessions scoring between 30 and 69 receive a challenge, and it is typically a single-tap verification rather than image puzzles.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_3_q">How do I add Lizer Alient to my Discord server?</summary>
+        <p data-i18n-html="faq_3_a">Click <a href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">Invite Bot to Discord</a>, select your server, and authorize permissions. Protection against raids and spam starts immediately.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq_4_q">What about good bots like Googlebot?</summary>
+        <p data-i18n="faq_4_a">Major search engine crawlers are verified via reverse DNS and allowed by default. You can also whitelist custom partner webhooks or uptime monitors.</p>
+      </details>
+    </div>
+  </div>
+</section>
 
-<!-- ACCOUNT -->
-<div class="tab-content" id="account">
-<div class="image-panel">
-<h3>✦ WITERSA ACCOUNT</h3>
-<img class="panel-image"
-src="https://cdn.discordapp.com/attachments/1576906637858443424/1580052191874519121/Screenshot_2026-12-09-09-42-49-15_572064f74bd5f9fa804b05334aa4f912.png?ex=6b1a11c6&is=6b18c046&hm=6da6bd75f412880a2afa6ec8b0752e470945bdf6cbd0ba7d6fce932790427c43"
-alt="WITERSA Account">
-<div class="image-label">WITERSA ACCOUNT INFORMATION</div>
-</div>
-</div>
+<section class="band alt">
+  <div class="wrap final">
+    <h2 class="h2" data-i18n="final_title">See which bots are knocking on your door.</h2>
+    <p class="lead" data-i18n="final_lead">Start in monitor mode, inspect a week of logs, or invite the bot to your Discord server today.</p>
+    <div class="cta-row" style="margin-top:0.25rem">
+      <a class="btn btn-discord" href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+        <span data-i18n="final_cta_discord">Invite Bot to Discord</span>
+      </a>
+      <a class="btn btn-primary" href="#setup" data-i18n="final_cta">Try the script</a>
+    </div>
+  </div>
+</section>
+</main>
 
-<!-- BOT -->
-<div class="tab-content" id="bot">
-<div class="image-panel">
-<h3>✦ WITERSA BOT</h3>
-<img class="panel-image"
-src="https://cdn.discordapp.com/attachments/1576906637858443424/1580052231065968671/Screenshot_2026-12-09-09-42-15-12.png?ex=6b1a11cf&is=6b18c04f&hm=39beed4311248f440a5c8f20d40d1fe8481339d663deb0cc8264e5d2a9303ed9"
-alt="WITERSA Bot">
-<div class="image-label">WITERSA BOT INFORMATION</div>
-</div>
-</div>
-
-</div>
-
-<div class="footer">
-WITERSA © 2026 | ALL RIGHTS RESERVED
-</div>
-
-</div>
-</div>
+<footer class="foot">
+  <div class="wrap">
+    <span data-i18n="foot_copy">© 2026 Lizer Alient. Sample showcase page; example domains are fictional. Happy Holidays!</span>
+    <div class="foot-links">
+      <a href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" data-i18n="foot_invite">Discord Bot Invite</a>
+      <a href="#top" data-i18n="foot_top">Back to top</a>
+    </div>
+  </div>
+</footer>
 
 <script>
-function openTab(id,button){
- document.querySelectorAll('.tab-content').forEach(tab=>{
-  tab.classList.remove('active');
- });
- document.querySelectorAll('.tab').forEach(tab=>{
-  tab.classList.remove('active');
- });
- document.getElementById(id).classList.add('active');
- button.classList.add('active');
-}
+(function () {
+  var root = document.documentElement;
+  var currentLang = 'en';
+
+  var i18n = {
+    en: {
+      brand_aria: 'Lizer Alient, back to top',
+      nav_aria: 'Main navigation',
+      nav_threats: 'Threats',
+      nav_how: 'How it works',
+      nav_setup: 'Integration',
+      nav_pricing: 'Pricing',
+      nav_faq: 'FAQ',
+      nav_invite: 'Invite Bot',
+      lang_btn: 'Tiếng Việt',
+      theme_dark: 'Dark mode',
+      theme_light: 'Light mode',
+      hero_eyebrow: 'Bot protection for websites, APIs & Discord',
+      hero_title: 'Block bots at the door, let <em>real users</em> walk straight in.',
+      hero_lead: 'Lizer Alient scores every request in milliseconds—then allows, challenges, or blocks. Everyday users never solve CAPTCHAs, while credential stuffers, price scrapers, and raid bots stop before touching your server.',
+      hero_cta_discord: 'Add Bot to Discord Server',
+      hero_cta_1: 'Embed in 5 minutes',
+      hero_cta_2: 'Score a request',
+      hero_note: 'No DNS changes. No credit card required.',
+      season_tag: 'Holiday Season',
+      season_text: 'Year-end is peak season for scalper and raid bots. Enable the fair waiting room before launch day.',
+      console_aria: 'Simulated live traffic console',
+      console_title: 'Live traffic',
+      tally_allow: 'Allow',
+      tally_challenge: 'Challenge',
+      tally_block: 'Block',
+      console_foot: 'Simulated data. IPs drawn from documentation ranges (RFC 5737).',
+      facts_aria: 'Key metrics',
+      fact_1: 'added latency per request, computed at the network edge',
+      fact_2: 'device, network, and behavioral signals per session',
+      fact_3: 'actions: allow, challenge, or block',
+      fact_4_val: '1 line',
+      fact_4: 'script tag to start collecting signals',
+      threats_eyebrow: 'What Lizer Alient stops',
+      threats_title: 'Every bot targets a different endpoint.',
+      threats_lead: 'Policies are configured per route, so your login page can be stricter than your news feed without annoying readers.',
+      threat_1_title: 'Credential stuffing',
+      threat_1_desc: 'Bots test thousands of leaked email and password pairs. Lizer Alient spots automated cadence and stops them before real accounts get locked out.',
+      threat_2_title: 'Price & content scraping',
+      threat_2_desc: "Competitors harvest your entire catalog, pricing, and stock levels. Rate limits track behavior rather than IP alone, so rotating proxies won't bypass it.",
+      threat_3_title: 'Card testing',
+      threat_3_desc: 'Fraudsters use your store to validate stolen card numbers. Rapid micro-transactions are blocked before payment gateways charge dispute fees.',
+      threat_4_title: 'Fake account signups',
+      threat_4_desc: 'Spam accounts skew analytics and abuse promo codes. Challenges only appear for suspicious sessions—legitimate signups breeze right through.',
+      threat_5_title: 'Inventory hoarding',
+      threat_5_desc: 'Scalper bots lock up tickets and limited drops within seconds. A fair waiting room ensures real shoppers still get a chance to buy.',
+      threat_6_title: 'Discord raids & spam',
+      threat_6_desc: 'Invite Lizer Alient to your Discord server to auto-quarantine coordinated raid accounts, webhook spam, and suspicious join waves in real time.',
+      how_eyebrow: 'How it works',
+      how_title: 'From signal to decision, in a single touch.',
+      step_1_title: 'Collect signals',
+      step_1_desc: 'A lightweight browser script observes device traits, typing cadence, and pointer movement. Lizer Alient never reads form values or passwords.',
+      step_2_title: 'Score risk',
+      step_2_desc: 'Every request receives a score from 0 to 100 along with human-readable reasons so your ops team knows exactly why a session was held.',
+      step_3_title: 'Enforce policy',
+      step_3_desc: 'Under 30 allows through, 30 to 69 triggers a challenge, and 70+ blocks at the edge. Thresholds can be tuned per route.',
+      scorer_title: 'Score a request yourself',
+      scorer_sub: 'Toggle signals to see how the score reacts',
+      scorer_legend: 'Session signals',
+      sig_1: 'Headless browser missing real user APIs',
+      sig_2: 'Data center IP address',
+      sig_3: 'Over 30 requests per second from one IP',
+      sig_4: 'Zero mouse or touch movement',
+      sig_5: 'Fingerprint shared across 200+ sessions',
+      sig_6: 'Valid session cookie from prior visit',
+      sig_7: 'Logged in on a recognized device',
+      verdict_allow: 'Allow',
+      verdict_challenge: 'Challenge',
+      verdict_block: 'Block',
+      explain_allow: 'Request goes straight to your origin server—the user notices nothing.',
+      explain_challenge: 'The user sees a brief challenge—usually just a single confirmation tap.',
+      explain_block: 'Request is blocked at the network edge and never reaches your server.',
+      setup_eyebrow: 'Integration',
+      setup_title: 'Two snippets, one afternoon.',
+      setup_lead: 'Add the script to your page, verify the token on your backend before sensitive actions like login or checkout—or invite our bot straight to Discord.',
+      setup_discord_btn: 'Invite Lizer Alient Bot to Discord',
+      check_1: 'Runs alongside your existing CDN and WAF',
+      check_2: 'Monitor-only mode logs traffic without blocking for safe rollouts',
+      check_3: 'Verified search bots like Googlebot pass automatically via reverse DNS',
+      code_1_head: '1. Embed on your page (HTML)',
+      code_2_head: '2. Verify on your server (Node.js)',
+      copy_btn: 'Copy',
+      copied_btn: 'Copied',
+      copy_fallback: 'Selected, press Ctrl+C',
+      pricing_eyebrow: 'Pricing',
+      pricing_title: 'Pay only for inspected requests.',
+      pricing_lead: 'Sample pricing shown below for demonstration purposes.',
+      plan_1_name: 'Sandbox',
+      plan_1_price: '$0<small> / month</small>',
+      plan_1_f1: '100,000 requests per month',
+      plan_1_f2: 'Monitor mode & basic Discord anti-raid',
+      plan_1_f3: '7-day log retention',
+      plan_1_cta: 'Start for free',
+      plan_2_name: 'Growth',
+      plan_2_badge: 'Popular',
+      plan_2_price: '$79<small> / month</small>',
+      plan_2_f1: '5 million requests per month',
+      plan_2_f2: 'Block, challenge & fair waiting room',
+      plan_2_f3: 'Custom per-route policies',
+      plan_2_f4: '30-day log retention',
+      plan_2_cta: 'Choose Growth',
+      plan_3_name: 'Enterprise',
+      plan_3_price: 'Custom',
+      plan_3_f1: 'Unlimited requests',
+      plan_3_f2: 'Models tuned to your traffic patterns',
+      plan_3_f3: '24/7 support & SLA guarantee',
+      plan_3_f4: 'Log streaming to SIEM',
+      plan_3_cta: 'Read FAQ',
+      faq_eyebrow: 'FAQ',
+      faq_title: 'Common questions before deploying.',
+      faq_1_q: 'Does Lizer Alient slow down my website?',
+      faq_1_a: 'The script loads asynchronously and never blocks page rendering. Risk scoring runs at the edge with under 5 ms of added latency per request.',
+      faq_2_q: 'Will real users have to solve CAPTCHAs?',
+      faq_2_a: 'Almost never. Only sessions scoring between 30 and 69 receive a challenge, and it is typically a single-tap verification rather than image puzzles.',
+      faq_3_q: 'How do I add Lizer Alient to my Discord server?',
+      faq_3_a: 'Click <a href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">Invite Bot to Discord</a>, select your server, and authorize permissions. Protection against raids and spam starts immediately.',
+      faq_4_q: 'What about good bots like Googlebot?',
+      faq_4_a: 'Major search engine crawlers are verified via reverse DNS and allowed by default. You can also whitelist custom partner webhooks or uptime monitors.',
+      final_title: 'See which bots are knocking on your door.',
+      final_lead: 'Start in monitor mode, inspect a week of logs, or invite the bot to your Discord server today.',
+      final_cta_discord: 'Invite Bot to Discord',
+      final_cta: 'Try the script',
+      foot_copy: '© 2026 Lizer Alient. Sample showcase page; example domains are fictional. Happy Holidays!',
+      foot_invite: 'Discord Bot Invite',
+      foot_top: 'Back to top',
+      feed_reasons: [
+        'Natural scrolling and mouse cadence',
+        'Leaked credential list, 41 attempts/min',
+        'Headless browser, sequential catalog crawl',
+        'New device, 3rd card tested in 10 mins',
+        'Returning session, valid cookie',
+        'Fingerprint matched across 212 sessions',
+        'Data center IP, inhuman click speed',
+        'Returning visitor, normal navigation speed',
+        'Logged in on this device last week',
+        '61 requests/sec from a single IP',
+        'Hoarded 40 promo bundles in 3 seconds',
+        'Coordinated Discord raid wave blocked'
+      ]
+    },
+    vi: {
+      brand_aria: 'Lizer Alient, về đầu trang',
+      nav_aria: 'Điều hướng chính',
+      nav_threats: 'Mối đe dọa',
+      nav_how: 'Cách hoạt động',
+      nav_setup: 'Tích hợp',
+      nav_pricing: 'Bảng giá',
+      nav_faq: 'Hỏi đáp',
+      nav_invite: 'Mời Bot',
+      lang_btn: 'English',
+      theme_dark: 'Chế độ tối',
+      theme_light: 'Chế độ sáng',
+      hero_eyebrow: 'Chống bot cho website, API & Discord',
+      hero_title: 'Chặn bot ngay tại cửa, để <em>khách thật</em> đi thẳng vào.',
+      hero_lead: 'Lizer Alient chấm điểm từng yêu cầu trong vài mili giây, rồi cho qua, thử thách hoặc chặn. Người dùng bình thường không phải giải CAPTCHA, còn bot nhồi mật khẩu, cào giá và phá Discord thì dừng lại trước khi chạm vào máy chủ của bạn.',
+      hero_cta_discord: 'Mời Bot vào Server Discord',
+      hero_cta_1: 'Nhúng thử trong 5 phút',
+      hero_cta_2: 'Tự chấm điểm một yêu cầu',
+      hero_note: 'Không cần đổi DNS. Không cần thẻ tín dụng.',
+      season_tag: 'Mùa lễ hội',
+      season_text: 'Cuối năm là lúc bot gom hàng khuyến mãi và raid server hoạt động mạnh nhất. Bật hàng đợi chờ công bằng trước ngày sale.',
+      console_aria: 'Bảng lưu lượng mô phỏng',
+      console_title: 'Lưu lượng trực tiếp',
+      tally_allow: 'Qua',
+      tally_challenge: 'Thử thách',
+      tally_block: 'Chặn',
+      console_foot: 'Dữ liệu mô phỏng. IP lấy từ dải dành cho tài liệu (RFC 5737).',
+      facts_aria: 'Số liệu chính',
+      fact_1: 'độ trễ thêm cho mỗi yêu cầu, tính tại cạnh mạng',
+      fact_2: 'tín hiệu về thiết bị, mạng và hành vi cho mỗi phiên',
+      fact_3: 'hành động: cho qua, thử thách, chặn',
+      fact_4_val: '1 dòng',
+      fact_4: 'thẻ script để bắt đầu thu tín hiệu',
+      threats_eyebrow: 'Lizer Alient chặn gì',
+      threats_title: 'Mỗi loại bot nhắm vào một đường dẫn khác nhau.',
+      threats_lead: 'Chính sách đặt theo từng đường dẫn, nên trang đăng nhập có thể nghiêm hơn trang tin tức mà không làm phiền người đọc.',
+      threat_1_title: 'Nhồi thông tin đăng nhập',
+      threat_1_desc: 'Bot thử hàng nghìn cặp email và mật khẩu bị lộ từ các vụ rò rỉ. Lizer Alient nhận ra nhịp thử đều đặn và dừng chúng trước khi tài khoản thật bị khóa nhầm.',
+      threat_2_title: 'Cào giá và nội dung',
+      threat_2_desc: 'Đối thủ hút toàn bộ giá, tồn kho và mô tả sản phẩm. Giới hạn theo hành vi thay vì chỉ theo IP, nên đổi proxy cũng không giúp bot qua được.',
+      threat_3_title: 'Thử thẻ đánh cắp',
+      threat_3_desc: 'Kẻ xấu dùng cửa hàng của bạn để kiểm tra số thẻ. Chuỗi giao dịch nhỏ liên tiếp bị chặn trước khi cổng thanh toán tính phí và phạt.',
+      threat_4_title: 'Tài khoản giả hàng loạt',
+      threat_4_desc: 'Tài khoản rác làm sai số liệu và lạm dụng mã khuyến mãi. Thử thách chỉ hiện với phiên đáng ngờ, người đăng ký thật không thấy gì.',
+      threat_5_title: 'Gom hàng giới hạn',
+      threat_5_desc: 'Bot giữ hết vé và hàng giảm giá trong vài giây đầu mở bán. Hàng đợi chờ công bằng giúp người mua thật vẫn có cơ hội.',
+      threat_6_title: 'Chống raid & spam Discord',
+      threat_6_desc: 'Mời Lizer Alient vào máy chủ Discord để tự động cách ly tài khoản raid hàng loạt, spam webhook và các đợt tham gia bất thường theo thời gian thực.',
+      how_eyebrow: 'Cách hoạt động',
+      how_title: 'Từ tín hiệu đến quyết định, trong một lần chạm.',
+      step_1_title: 'Thu thập tín hiệu',
+      step_1_desc: 'Script nhẹ chạy trong trình duyệt, ghi nhận đặc điểm thiết bị, nhịp gõ phím và chuyển động chuột. Lizer Alient không đọc nội dung biểu mẫu hay mật khẩu.',
+      step_2_title: 'Chấm điểm rủi ro',
+      step_2_desc: 'Mỗi yêu cầu nhận điểm từ 0 đến 100 kèm lý do đọc được, để đội vận hành hiểu vì sao một phiên bị giữ lại.',
+      step_3_title: 'Thực thi chính sách',
+      step_3_desc: 'Dưới 30 điểm thì cho qua, từ 30 đến 69 thì thử thách, từ 70 trở lên thì chặn. Ngưỡng chỉnh được theo từng đường dẫn.',
+      scorer_title: 'Tự chấm điểm một yêu cầu',
+      scorer_sub: 'Bật tắt các tín hiệu để xem điểm thay đổi',
+      scorer_legend: 'Tín hiệu của phiên',
+      sig_1: 'Trình duyệt headless, thiếu API của người dùng thật',
+      sig_2: 'IP thuộc trung tâm dữ liệu',
+      sig_3: 'Hơn 30 yêu cầu mỗi giây từ một IP',
+      sig_4: 'Không có chuyển động chuột hay cảm ứng',
+      sig_5: 'Dấu vân tay trùng với hơn 200 phiên khác',
+      sig_6: 'Cookie phiên hợp lệ từ lần truy cập trước',
+      sig_7: 'Đã đăng nhập trên thiết bị quen',
+      verdict_allow: 'Cho qua',
+      verdict_challenge: 'Thử thách',
+      verdict_block: 'Chặn',
+      explain_allow: 'Yêu cầu đi thẳng tới máy chủ, người dùng không thấy gì.',
+      explain_challenge: 'Người dùng gặp một thử thách ngắn, thường chỉ là một cú chạm xác nhận.',
+      explain_block: 'Yêu cầu bị chặn tại cạnh mạng và không tới máy chủ của bạn.',
+      setup_eyebrow: 'Tích hợp',
+      setup_title: 'Hai đoạn mã, một buổi chiều.',
+      setup_lead: 'Thêm script vào trang, kiểm tra token ở máy chủ trước các thao tác nhạy cảm như đăng nhập hay thanh toán—hoặc mời bot trực tiếp vào Discord.',
+      setup_discord_btn: 'Mời Bot Lizer Alient vào Discord',
+      check_1: 'Chạy song song với CDN và WAF bạn đang dùng',
+      check_2: 'Chế độ giám sát chỉ ghi nhật ký, chưa chặn, để thử an toàn',
+      check_3: 'Bot tốt như Googlebot được xác minh bằng DNS ngược và cho qua',
+      code_1_head: '1. Nhúng vào trang (HTML)',
+      code_2_head: '2. Kiểm tra ở máy chủ (Node.js)',
+      copy_btn: 'Chép',
+      copied_btn: 'Đã chép',
+      copy_fallback: 'Đã chọn, nhấn Ctrl+C',
+      pricing_eyebrow: 'Bảng giá',
+      pricing_title: 'Trả theo số yêu cầu được kiểm tra.',
+      pricing_lead: 'Giá dưới đây là ví dụ minh họa cho trang mẫu này.',
+      plan_1_name: 'Thử nghiệm',
+      plan_1_price: '0 ₫<small> / tháng</small>',
+      plan_1_f1: '100.000 yêu cầu mỗi tháng',
+      plan_1_f2: 'Chế độ giám sát & chống raid Discord cơ bản',
+      plan_1_f3: 'Nhật ký lưu 7 ngày',
+      plan_1_cta: 'Bắt đầu miễn phí',
+      plan_2_name: 'Doanh nghiệp nhỏ',
+      plan_2_badge: 'Phổ biến',
+      plan_2_price: '1.900.000 ₫<small> / tháng</small>',
+      plan_2_f1: '5 triệu yêu cầu mỗi tháng',
+      plan_2_f2: 'Chặn, thử thách và hàng đợi chờ',
+      plan_2_f3: 'Chính sách riêng cho từng đường dẫn',
+      plan_2_f4: 'Nhật ký lưu 30 ngày',
+      plan_2_cta: 'Chọn gói này',
+      plan_3_name: 'Doanh nghiệp',
+      plan_3_price: 'Liên hệ',
+      plan_3_f1: 'Không giới hạn yêu cầu',
+      plan_3_f2: 'Mô hình tinh chỉnh theo lưu lượng của bạn',
+      plan_3_f3: 'Hỗ trợ 24/7 và cam kết SLA',
+      plan_3_f4: 'Xuất nhật ký sang SIEM',
+      plan_3_cta: 'Xem hỏi đáp',
+      faq_eyebrow: 'Hỏi đáp',
+      faq_title: 'Những câu thường gặp trước khi triển khai.',
+      faq_1_q: 'Lizer Alient có làm chậm trang không?',
+      faq_1_a: 'Script tải bất đồng bộ và không chặn việc hiển thị trang. Việc chấm điểm diễn ra tại cạnh mạng với độ trễ thêm dưới 5 ms cho mỗi yêu cầu.',
+      faq_2_q: 'Người dùng thật có bị bắt giải CAPTCHA không?',
+      faq_2_a: 'Phần lớn không. Chỉ phiên có điểm từ 30 đến 69 mới gặp thử thách, và thử thách thường là một cú chạm xác nhận chứ không phải câu đố hình ảnh.',
+      faq_3_q: 'Làm sao để mời Lizer Alient vào server Discord?',
+      faq_3_a: 'Nhấn vào <a href="https://discord.com/oauth2/authorize?client_id=1581186803141050461&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline">Mời Bot vào Discord</a>, chọn máy chủ của bạn và cấp quyền. Hệ thống chống raid và spam sẽ kích hoạt ngay lập tức.',
+      faq_4_q: 'Còn bot tốt như Googlebot thì sao?',
+      faq_4_a: 'Các bot công cụ tìm kiếm phổ biến được xác minh bằng DNS ngược và cho qua theo mặc định. Bạn có thể thêm quy tắc riêng cho đối tác hoặc công cụ giám sát của mình.',
+      final_title: 'Xem bot nào đang gõ cửa trang của bạn.',
+      final_lead: 'Bật chế độ giám sát trước, xem nhật ký một tuần, hoặc mời bot vào server Discord ngay hôm nay.',
+      final_cta_discord: 'Mời Bot vào Discord',
+      final_cta: 'Nhúng script thử',
+      foot_copy: '© 2026 Lizer Alient. Trang giới thiệu mẫu, tên miền trong ví dụ không có thật. Giáng sinh an lành!',
+      foot_invite: 'Link mời Bot Discord',
+      foot_top: 'Về đầu trang',
+      feed_reasons: [
+        'Cuộn trang và chuyển động chuột tự nhiên',
+        'Danh sách mật khẩu bị lộ, 41 lần thử mỗi phút',
+        'Trình duyệt headless, quét tuần tự',
+        'Thiết bị mới, thẻ thứ ba trong 10 phút',
+        'Phiên quen, cookie hợp lệ',
+        'Dấu vân tay trùng với 212 phiên khác',
+        'IP trung tâm dữ liệu, thao tác quá nhanh',
+        'Khách quen, tốc độ bình thường',
+        'Đã đăng nhập trên thiết bị này tuần trước',
+        '61 yêu cầu mỗi giây từ một IP',
+        'Gom 40 hộp quà khuyến mãi trong 3 giây',
+        'Chặn đợt raid hàng loạt trên Discord'
+      ]
+    }
+  };
+
+  /* Theme toggle */
+  var tbtn = document.getElementById('theme');
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function themeLabel() {
+    var dict = i18n[currentLang];
+    tbtn.textContent = isDark() ? dict.theme_light : dict.theme_dark;
+  }
+  tbtn.addEventListener('click', function () {
+    root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    themeLabel();
+  });
+
+  /* Verdict helper */
+  function verdict(s) {
+    var dict = i18n[currentLang];
+    if (s >= 70) return { k: 'block', t: dict.verdict_block };
+    if (s >= 30) return { k: 'challenge', t: dict.verdict_challenge };
+    return { k: 'allow', t: dict.verdict_allow };
+  }
+
+  /* Live feed (simulated) */
+  var pool = [
+    ['GET /products?page=1', 8, 0],
+    ['POST /login', 94, 1],
+    ['GET /products?page=212', 71, 2],
+    ['POST /checkout', 47, 3],
+    ['GET /search?q=shoes', 14, 4],
+    ['POST /register', 83, 5],
+    ['POST /cart/add', 58, 6],
+    ['GET /tickets/concert-12', 22, 7],
+    ['POST /login', 5, 8],
+    ['GET /api/pricing', 88, 9],
+    ['POST /cart/add', 91, 10],
+    ['DISCORD /guild/join', 89, 11]
+  ];
+  var prefixes = ['203.0.113.', '198.51.100.', '192.0.2.'];
+  var feed = document.getElementById('feed');
+  var counts = { allow: 0, challenge: 0, block: 0 };
+  var MAX_ROWS = 7;
+
+  function randIp() {
+    return prefixes[Math.floor(Math.random() * prefixes.length)] + (1 + Math.floor(Math.random() * 253));
+  }
+  function addRow(entry, animate) {
+    var v = verdict(entry[1]);
+    var li = document.createElement('li');
+    li.className = 'req' + (animate ? ' fresh' : '');
+    li.dataset.score = entry[1];
+    li.dataset.reasonIdx = entry[2];
+
+    var pill = document.createElement('span');
+    pill.className = 'pill ' + v.k;
+    pill.textContent = v.t;
+
+    var main = document.createElement('div');
+    main.className = 'req-main';
+    var code = document.createElement('code');
+    code.textContent = entry[0];
+    var why = document.createElement('span');
+    why.className = 'req-why';
+    why.textContent = i18n[currentLang].feed_reasons[entry[2]];
+    main.appendChild(code);
+    main.appendChild(why);
+
+    var meta = document.createElement('div');
+    meta.className = 'req-meta';
+    var sc = document.createElement('b');
+    sc.className = 'sc';
+    sc.textContent = entry[1];
+    var ip = document.createElement('span');
+    ip.className = 'ip';
+    ip.textContent = randIp();
+    meta.appendChild(sc);
+    meta.appendChild(ip);
+
+    li.appendChild(pill);
+    li.appendChild(main);
+    li.appendChild(meta);
+    feed.insertBefore(li, feed.firstChild);
+    while (feed.children.length > MAX_ROWS) feed.removeChild(feed.lastChild);
+
+    counts[v.k] += 1;
+    document.getElementById('c-' + v.k).textContent = counts[v.k];
+  }
+
+  function refreshFeedLanguage() {
+    var rows = feed.querySelectorAll('.req');
+    Array.prototype.forEach.call(rows, function (li) {
+      var s = Number(li.dataset.score);
+      var rIdx = Number(li.dataset.reasonIdx);
+      var v = verdict(s);
+      var pill = li.querySelector('.pill');
+      var why = li.querySelector('.req-why');
+      if (pill) pill.textContent = v.t;
+      if (why) why.textContent = i18n[currentLang].feed_reasons[rIdx];
+    });
+  }
+
+  /* Scorer */
+  var boxes = document.querySelectorAll('.sig input');
+  var scoreEl = document.getElementById('score');
+  var verdictEl = document.getElementById('verdict');
+  var marker = document.getElementById('marker');
+  var explain = document.getElementById('explain');
+
+  function calc() {
+    var s = 0;
+    Array.prototype.forEach.call(boxes, function (b) { if (b.checked) s += Number(b.dataset.w); });
+    s = Math.max(0, Math.min(100, s));
+    var v = verdict(s);
+    var dict = i18n[currentLang];
+    scoreEl.textContent = s;
+    marker.style.left = s + '%';
+    verdictEl.textContent = v.t;
+    verdictEl.className = 'pill ' + v.k;
+    explain.textContent = dict['explain_' + v.k];
+  }
+  Array.prototype.forEach.call(boxes, function (b) { b.addEventListener('change', calc); });
+
+  /* Language switcher */
+  var langBtn = document.getElementById('lang');
+  function applyLanguage(lang) {
+    currentLang = lang;
+    root.setAttribute('lang', lang);
+    var dict = i18n[lang];
+    langBtn.textContent = dict.lang_btn;
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-html');
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+
+    themeLabel();
+    calc();
+    refreshFeedLanguage();
+  }
+
+  langBtn.addEventListener('click', function () {
+    applyLanguage(currentLang === 'en' ? 'vi' : 'en');
+  });
+
+  /* Initialize feed & language */
+  var order = pool.map(function (_, i) { return i; });
+  for (var i = order.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  order.slice(0, MAX_ROWS).forEach(function (idx) { addRow(pool[idx], false); });
+  applyLanguage('en');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    setInterval(function () {
+      if (document.hidden) return;
+      addRow(pool[Math.floor(Math.random() * pool.length)], true);
+    }, 1900);
+  }
+
+  /* Copy buttons */
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el.innerText;
+      function done(msgKey) {
+        btn.textContent = i18n[currentLang][msgKey];
+        setTimeout(function () { btn.textContent = i18n[currentLang].copy_btn; }, 1800);
+      }
+      function fallback() {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        done('copy_fallback');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done('copied_btn'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var cv = document.createElement('canvas');
+  cv.id = 'snow';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, flakes = [], raf = 0, on = false, color = '#fff';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function readColor() {
+    color = getComputedStyle(root).getPropertyValue('--snow').trim() || '#fff';
+  }
+  function make(atTop) {
+    return { x: Math.random() * W, y: atTop ? -10 : Math.random() * H, r: 1 + Math.random() * 2.6,
+             v: 0.35 + Math.random() * 0.9, s: Math.random() * 6.283, a: 0.45 + Math.random() * 0.45 };
+  }
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(40, Math.min(130, Math.round(W * H / 14000)));
+    while (flakes.length < n) flakes.push(make(false));
+    flakes.length = n;
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = color;
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * (f.r * 0.5 + 0.6);
+      f.s += 0.012;
+      f.x += Math.sin(f.s) * 0.35 + 0.12;
+      if (f.y > H + 10 || f.x > W + 10) { flakes[i] = make(true); continue; }
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.283);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+  function start() { if (!raf) raf = requestAnimationFrame(frame); }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+  function set(v) {
+    on = v;
+    cv.style.display = on ? 'block' : 'none';
+    if (on && !document.hidden) start(); else stop();
+  }
+
+  resize();
+  readColor();
+  window.addEventListener('resize', resize);
+  document.getElementById('theme').addEventListener('click', readColor);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColor);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else if (on) start();
+  });
+
+  set(!reduce);
+})();
 </script>
 
 </body>
